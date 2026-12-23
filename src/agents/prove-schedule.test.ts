@@ -119,7 +119,11 @@ describe("proveSchedule", () => {
       ],
     };
     const outcome = await run(
-      { openai: [RIGHT], anthropic: [RIGHT], google: [ruling({ wrong: "calculator" }), wrongGuess, rightGuess] },
+      {
+        openai: [RIGHT, wrongGuess, down("openai")],
+        anthropic: [RIGHT, rightGuess],
+        google: [ruling({ wrong: "calculator" })],
+      },
       overpriced,
     );
     if (outcome.decision.kind !== "disputed") throw new Error(`expected disputed, got ${outcome.decision.kind}`);
@@ -134,7 +138,7 @@ describe("proveSchedule", () => {
   it("asks a person when nothing explains the calculator", async () => {
     const guess = { changes: [{ step: "demand", formula: "billing_kw * 3", why: "A higher price" }] };
     const outcome = await run(
-      { openai: [RIGHT], anthropic: [RIGHT], google: [ruling({ wrong: "calculator" }), ...Array(5).fill(guess)] },
+      { openai: [RIGHT, ...Array(5).fill(guess)], anthropic: [RIGHT], google: [ruling({ wrong: "calculator" })] },
       CORRECT.map((total, index) => String(Number(total) + index * index)),
     );
     expect(outcome.decision).toMatchObject({ kind: "needs-person" });

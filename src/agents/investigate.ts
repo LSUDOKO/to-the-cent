@@ -1,7 +1,7 @@
 import { z } from "zod";
-import type { Ask } from "@/models/ask";
+import { type Ask, askFirstAvailable } from "@/models/ask";
 import type { Vendor } from "@/models/types";
-import { type CallRecord, callRecorder } from "@/readers/read";
+import type { CallRecord } from "@/readers/read";
 import type { WorkedExample } from "@/sources/kingsport";
 import { FormulaError } from "@/tariff/formula";
 import { dollars, matchesToTheCent } from "@/tariff/money";
@@ -38,7 +38,8 @@ export interface Explanation {
 
 export interface InvestigateRequest {
   ask: Ask;
-  vendor: Vendor;
+  /** Tried in order. Code tests every proposal, so the investigator may be a vendor that was also a reader. */
+  vendors: readonly Vendor[];
   schedule: string;
   reading: Reading;
   examples: readonly WorkedExample[];
@@ -100,8 +101,7 @@ function onlyNeeded(reading: Reading, schedule: string, changes: Change[], examp
  * whether it worked: every answer must be reproduced to the cent.
  */
 export async function investigateCalculator(request: InvestigateRequest): Promise<Explanation | null> {
-  const { ask, vendor, schedule, reading, examples, calls, mostTests = 5 } = request;
-  const call = callRecorder(ask, vendor, calls);
+  const { ask, vendors, schedule, reading, examples, calls, mostTests = 5 } = request;
   const task = `Customer class: ${schedule}
 
 These formulas follow the price book:
@@ -120,13 +120,15 @@ ${evidence(compile(schedule, reading), examples)}`;
 
   const log: string[] = [];
   for (let test = 1; test <= mostTests; test++) {
-    const { changes } = await call({
+    const { value, ...record } = await askFirstAvailable(ask, vendors, new Set(), {
       purpose: "investigator.test",
       system: SYSTEM,
       prompt: [task, ...log].join("\n\n"),
       schema: Proposal,
       effort: "medium",
     });
+    calls.push({ purpose: "investigator.test", ...record });
+    const { changes } = value;
     const proposal = `YOUR TEST ${test}\n${changes.map(({ step, formula }) => `  ${step} = ${formula}`).join("\n")}`;
     try {
       const imitation = compile(schedule, applyChanges(reading, changes));

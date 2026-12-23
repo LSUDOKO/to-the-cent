@@ -127,7 +127,7 @@ async function decide(request: ProveRequest, history: Omit<Outcome, "decision">)
     if (ruling.wrong === "calculator") {
       const explanation = await investigateCalculator({
         ask,
-        vendor: arbiter,
+        vendors,
         schedule: schedule.title,
         reading: readings[0].reading,
         examples: schedule.calibration,

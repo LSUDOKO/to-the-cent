@@ -64,7 +64,7 @@ function inspect(
   }
 }
 
-export const callRecorder =
+const callRecorder =
   (ask: Ask, vendor: Vendor, calls: CallRecord[]) =>
   async <T>(request: ModelRequest<T>): Promise<T> => {
     const { value, ...record } = await ask(vendor, request);
