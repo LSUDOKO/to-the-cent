@@ -51,7 +51,7 @@ In words: two vendors read the same pages. Code checks their quotes, compares th
 
 Code that checks a bill or writes a letter takes a `ProvenProgram`, so using an unproven reading there does not compile. A stored proof is not trusted: the website runs each proof again from the recorded answers.
 
-**What we considered instead:** letting a majority of models vote. It is simpler, but on the held-out bills both models made the same number of errors on every schedule. Agreement alone would have passed them.
+**What we considered instead:** letting a majority of models vote. It is simpler, but on Medium General Service both models agreed with each other and both got 4 of 20 held-out bills wrong. Agreement alone would have passed them.
 
 ## When something fails
 
