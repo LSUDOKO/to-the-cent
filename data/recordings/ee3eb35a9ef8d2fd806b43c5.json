@@ -1,0 +1,245 @@
+{
+ "json": {
+  "quantities": [
+   {
+    "name": "billing_demand",
+    "label": "Monthly billing demand (kW)",
+    "formula": "max(max(kw, 6), contract_demand)",
+    "cites": [
+     {
+      "page": 51,
+      "quote": "The billing\ndemand in KW shall be taken each month as the single highest 15-minute integrated peak in kilowatts as registered during the month by\na demand meter or indicator, or at the Company's option, as the highest registration of a thermal type demand meter or indicator."
+     },
+     {
+      "page": 51,
+      "quote": "For the purpose of billing, no demand shall be taken as less than 6 KW."
+     },
+     {
+      "page": 51,
+      "quote": "This tariff is also available to customers having other sources of electric energy supply."
+     },
+     {
+      "page": 52,
+      "quote": "Where service is supplied under the provisions of this paragraph, the billing demand defined under paragraph ”Measurement of Energy\nand Determination of Demand” shall not be less than the Contract Demand."
+     }
+    ]
+   },
+   {
+    "name": "first_block_kwh",
+    "label": "First 200 kWh per kW of billing demand",
+    "formula": "min(kwh, 200 * billing_demand)",
+    "cites": [
+     {
+      "page": 50,
+      "quote": "For all KWH equal to the first 200 times the\n   KW of monthly billing demand . . . . . . . . . . . . . . . . . . . . . 3.438 cents   2.927 cents"
+     }
+    ]
+   },
+   {
+    "name": "excess_kwh",
+    "label": "Energy exceeding 200 kWh per kW of billing demand",
+    "formula": "kwh - first_block_kwh",
+    "cites": [
+     {
+      "page": 50,
+      "quote": "For all KWH in excess of 200 times the\n   KW of monthly billing demand . . . . . . . . . . . . . . . . . . . . . 0.000 cents   0.000 cents"
+     }
+    ]
+   },
+   {
+    "name": "minimum",
+    "label": "Minimum monthly base charge ($)",
+    "formula": "69.28 + 3.54 * billing_demand",
+    "cites": [
+     {
+      "page": 50,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the sum of the service charge and the product of the demand\ncharge and the monthly billing demand."
+     },
+     {
+      "page": 50,
+      "quote": "MONTHLY RATE   Service Voltage\n   Secondary   Primary"
+     },
+     {
+      "page": 50,
+      "quote": "Per Customer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $69.28   $216.28"
+     },
+     {
+      "page": 50,
+      "quote": "Per KW . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $3.54   $3.49"
+     }
+    ]
+   }
+  ],
+  "charges": [
+   {
+    "name": "service_charge",
+    "label": "Monthly service charge",
+    "formula": "69.28",
+    "cites": [
+     {
+      "page": 50,
+      "quote": "TARIFF M. G. S.\n   (Medium General Service)"
+     },
+     {
+      "page": 50,
+      "quote": "MONTHLY RATE   Service Voltage\n   Secondary   Primary"
+     },
+     {
+      "page": 50,
+      "quote": "Per Customer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $69.28   $216.28"
+     }
+    ]
+   },
+   {
+    "name": "energy_charge_first_block",
+    "label": "Base energy charge for first 200 kWh per kW",
+    "formula": "0.03438 * first_block_kwh",
+    "cites": [
+     {
+      "page": 50,
+      "quote": "TARIFF M. G. S.\n   (Medium General Service)"
+     },
+     {
+      "page": 50,
+      "quote": "MONTHLY RATE   Service Voltage\n   Secondary   Primary"
+     },
+     {
+      "page": 50,
+      "quote": "For all KWH equal to the first 200 times the\n   KW of monthly billing demand . . . . . . . . . . . . . . . . . . . . . 3.438 cents   2.927 cents"
+     }
+    ]
+   },
+   {
+    "name": "demand_charge",
+    "label": "Base demand charge",
+    "formula": "3.54 * billing_demand",
+    "cites": [
+     {
+      "page": 50,
+      "quote": "TARIFF M. G. S.\n   (Medium General Service)"
+     },
+     {
+      "page": 50,
+      "quote": "MONTHLY RATE   Service Voltage\n   Secondary   Primary"
+     },
+     {
+      "page": 50,
+      "quote": "Per KW . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $3.54   $3.49"
+     }
+    ]
+   },
+   {
+    "name": "fuel_purchased_power_first_block",
+    "label": "Fuel and Purchased Power Adjustment Rider for first 200 kWh per kW",
+    "formula": "0.09573 * first_block_kwh",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "Pursuant to the provisions of this Rider, a Fuel and Purchased Power Adjustment Rider charge will be applied to each\n   kilowatt-hour, kilowatt or lamp as billed under the Company’s filed tariffs."
+     },
+     {
+      "page": 33,
+      "quote": "Tariff   Energy Rate   Demand Rate   Lamp Rate\n   (¢) / kWh   ($) / KW   ($) / Lamp"
+     },
+     {
+      "page": 33,
+      "quote": "Medium General Service (MGS) Secondary"
+     },
+     {
+      "page": 33,
+      "quote": "First 200 kWh per kW   9.573"
+     }
+    ]
+   },
+   {
+    "name": "fuel_purchased_power_excess",
+    "label": "Fuel and Purchased Power Adjustment Rider for excess energy",
+    "formula": "0.09233 * excess_kwh",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "Pursuant to the provisions of this Rider, a Fuel and Purchased Power Adjustment Rider charge will be applied to each\n   kilowatt-hour, kilowatt or lamp as billed under the Company’s filed tariffs."
+     },
+     {
+      "page": 33,
+      "quote": "Tariff   Energy Rate   Demand Rate   Lamp Rate\n   (¢) / kWh   ($) / KW   ($) / Lamp"
+     },
+     {
+      "page": 33,
+      "quote": "Medium General Service (MGS) Secondary"
+     },
+     {
+      "page": 33,
+      "quote": "Over 200 kWh per kW   9.233"
+     }
+    ]
+   },
+   {
+    "name": "administrative_cost_rider",
+    "label": "Administrative Cost Rider",
+    "formula": "0.00011 * kwh",
+    "cites": [
+     {
+      "page": 79,
+      "quote": "ADMINISTRATIVE COST RIDER"
+     },
+     {
+      "page": 79,
+      "quote": "The charge is 0.011¢/kWh and is in effect until modified by the T.P.U.C."
+     }
+    ]
+   },
+   {
+    "name": "trp_ms_rider",
+    "label": "Targeted Reliability Plan and Major Storm Rider",
+    "formula": "4.95 * billing_demand",
+    "cites": [
+     {
+      "page": 81,
+      "quote": "TRP & MS RIDER"
+     },
+     {
+      "page": 81,
+      "quote": "Tariff   Energy Rate   Demand Rate\n   Rate\n   (¢) / kWh   ($) / KW or *KVA   ($) /Customer"
+     },
+     {
+      "page": 81,
+      "quote": "Medium General Service (MGS) Secondary   $4.95"
+     }
+    ]
+   }
+  ],
+  "minimum": [
+   {
+    "name": "minimum",
+    "label": "Minimum monthly base charge",
+    "formula": "69.28 + 3.54 * billing_demand",
+    "cites": [
+     {
+      "page": 50,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the sum of the service charge and the product of the demand\ncharge and the monthly billing demand."
+     },
+     {
+      "page": 50,
+      "quote": "MONTHLY RATE   Service Voltage\n   Secondary   Primary"
+     },
+     {
+      "page": 50,
+      "quote": "Per Customer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $69.28   $216.28"
+     },
+     {
+      "page": 50,
+      "quote": "Per KW . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $3.54   $3.49"
+     }
+    ]
+   }
+  ]
+ },
+ "model": "codex default",
+ "inputTokens": 25019,
+ "outputTokens": 1733,
+ "purpose": "reader.compile",
+ "vendor": "openai",
+ "milliseconds": 41958,
+ "recordedAt": "2026-12-23T13:09:13.288Z"
+}
