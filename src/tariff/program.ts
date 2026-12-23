@@ -1,0 +1,101 @@
+import { z } from "zod";
+import { type Expr, evaluate, FormulaError, parseFormula, walk } from "./formula";
+import { type Amount, D, toCents, ZERO } from "./money";
+
+/** What a meter and an account can tell us. A reading may use these names and no others. */
+export const USAGE_NAMES = {
+  kwh: "total energy used in the month, in kWh",
+  on_peak_kwh: "energy used in on-peak hours, in kWh",
+  off_peak_kwh: "energy used in off-peak hours, in kWh",
+  kw: "highest metered demand in the month, in kW",
+  off_peak_kw: "highest metered demand in off-peak hours, in kW",
+  kvar: "highest metered lagging reactive demand, in kVAR",
+  power_factor: "average monthly power factor, from 0 to 1",
+  contract_demand: "contracted capacity, in kW or kVA as the schedule states (0 if none)",
+  prior_peak_demand: "highest billing demand of the past 11 months, in kW or kVA (0 if none)",
+} as const;
+export type UsageName = keyof typeof USAGE_NAMES;
+export type Usage = Partial<Record<UsageName, string>>;
+const isUsageName = (name: string): name is UsageName => Object.hasOwn(USAGE_NAMES, name);
+
+const Citation = z.object({ page: z.number().int().positive(), quote: z.string().min(3).max(400) });
+export type Citation = z.infer<typeof Citation>;
+const Name = z.string().regex(/^[a-z][a-z0-9_]{1,40}$/);
+const Step = z.object({
+  name: Name,
+  label: z.string().min(2).max(120),
+  formula: z.string().min(1).max(600),
+  cites: z.array(Citation).min(1).max(8),
+});
+
+/** What a reader agent returns. Plain data: it becomes a program only through `compile`. */
+export const Reading = z.object({
+  quantities: z.array(Step).max(8).describe("Billing quantities worked out before any charge, such as billing demand"),
+  charges: z.array(Step).min(1).max(20).describe("One entry per charge line, in dollars"),
+  minimum: z.array(Step).max(1).describe("The minimum bill before riders, or an empty list"),
+});
+export type Reading = z.infer<typeof Reading>;
+
+type CompiledStep = z.infer<typeof Step> & { expr: Expr };
+export interface Program {
+  schedule: string;
+  quantities: CompiledStep[];
+  charges: CompiledStep[];
+  minimum: CompiledStep | null;
+  /** Usage names the formulas read, so a missing input is an error and never a silent zero. */
+  needs: UsageName[];
+}
+
+export function compile(schedule: string, reading: Reading): Program {
+  const known = new Set<string>();
+  const needs = new Set<UsageName>();
+  const step = (raw: z.infer<typeof Step>, register: boolean): CompiledStep => {
+    const expr = parseFormula(raw.formula);
+    walk(expr, (node) => {
+      if (node.op !== "name" || known.has(node.name)) return;
+      if (!isUsageName(node.name)) throw new FormulaError(`"${raw.name}" uses unknown quantity "${node.name}"`);
+      needs.add(node.name);
+    });
+    if (register) {
+      if (known.has(raw.name) || isUsageName(raw.name))
+        throw new FormulaError(`Quantity "${raw.name}" is defined twice`);
+      known.add(raw.name);
+    }
+    return { ...raw, expr };
+  };
+  const quantities = reading.quantities.map((raw) => step(raw, true));
+  const charges = reading.charges.map((raw) => step(raw, false));
+  if (new Set(charges.map((charge) => charge.name)).size !== charges.length)
+    throw new FormulaError("Two charges share a name");
+  const minimum = reading.minimum[0] ? step(reading.minimum[0], false) : null;
+  return { schedule, quantities, charges, minimum, needs: [...needs] };
+}
+
+export interface PricedBill {
+  quantities: { name: string; label: string; value: Amount }[];
+  lines: { name: string; label: string; amount: Amount }[];
+  total: Amount;
+}
+
+export function price(program: Program, usage: Usage): PricedBill {
+  const names = new Map<string, Amount>();
+  for (const name of program.needs) {
+    const value = usage[name];
+    if (value === undefined)
+      throw new FormulaError(`${program.schedule} needs "${name}", which this bill does not have`);
+    names.set(name, new D(value));
+  }
+  const quantities = program.quantities.map(({ name, label, expr }) => {
+    const value = evaluate(expr, names);
+    names.set(name, value);
+    return { name, label, value };
+  });
+  const lines = program.charges.map(({ name, label, expr }) => ({
+    name,
+    label,
+    amount: toCents(evaluate(expr, names)),
+  }));
+  const sum = lines.reduce((total, line) => total.plus(line.amount), ZERO);
+  const floor = program.minimum ? toCents(evaluate(program.minimum.expr, names)) : ZERO;
+  return { quantities, lines, total: D.max(sum, floor) };
+}
