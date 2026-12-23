@@ -40,11 +40,11 @@ export function quoteExists(book: PriceBook, { page, quote }: Citation): boolean
   return pieces.length > 0;
 }
 
-const numbersIn = (text: string) =>
+export const numbersIn = (text: string) =>
   [...normalize(text).matchAll(/\d[\d,]*(?:\.\d+)?|\.\d+/g)].map((match) => new D(match[0].replaceAll(",", "")));
 
 /** 0 and 1 are structure. Any other number in a formula is a claim about the price book. */
-export function uncitedNumbers(expr: Expr, quotes: string): string[] {
+function uncitedNumbers(expr: Expr, quotes: string): string[] {
   const cited = numbersIn(quotes);
   const missing: string[] = [];
   walk(expr, (node) => {

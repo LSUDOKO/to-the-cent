@@ -18,7 +18,7 @@ To The Cent makes the agents earn the right to an opinion.
 2. **Code looks for a bill they disagree on** and shrinks it to the smallest one. **Gemini** reads the pages again for that one bill.
 3. **The program must reproduce 20 answers from the utility's own bill calculator**, each within one cent. If it cannot, no bill on that schedule is judged.
 4. A proven program checks the bill. The example bill is $988.25 too high.
-5. Code finds the mistake that gives exactly the billed amount. Here, the wrong rate schedule was applied. If no common mistake fits, an agent proposes one idea at a time and code tests it. An idea may use only numbers that the price book prints, because a price worked out backwards from the total would "explain" any bill.
+5. Code finds the mistake that gives exactly the billed amount. Here, the wrong rate schedule was applied. If no common mistake fits, code replaces every number in the formulas with every other number that the price book prints, one at a time.
 6. An agent writes the letter, and code rejects any number that is not in the evidence.
 7. A named person approves the letter. The case stays open until the credit arrives.
 
@@ -76,12 +76,13 @@ Cases go to a temporary SQLite file. The live site keeps them in Postgres. To pu
 - The wrong bills in the benchmark are planted. We did not measure how often real bills are wrong.
 - When a calculator disagrees with both readings, we do not know who is right.
 - Cases belong to a browser, known by a cookie. Signing in is optional and only adds a verified email to an approval. It does not carry cases to another device.
-- The live site uses a development instance of Clerk and the free daily allowance of Workers AI. When the allowance is used up, a bill that code cannot explain stays unexplained.
+- The live site uses a development instance of Clerk and the free daily allowance of Workers AI. When the allowance is used up, code writes the letter from a template.
+- Code finds one mistake at a time. A bill with two mistakes stays unexplained, and the site says so.
 - This project is not connected to Kingsport Power, the New York City Housing Authority or the New York Power Authority.
 
 ## Credits
 
-Built during the Zyrelyx Global AI Hackathon, with Claude Code as a coding assistant. The running system uses OpenAI Codex (`gpt-6.3-astra`), Claude (`claude-opus-5-6`) and Gemini (`gemini-helium`). On the live site, bills without a recorded answer go to the open model `gpt-oss-120b` on Cloudflare Workers AI.
+Built during the Zyrelyx Global AI Hackathon, with Claude Code as a coding assistant. The running system uses OpenAI Codex (`gpt-6.3-astra`), Claude (`claude-opus-5-6`) and Gemini (`gemini-helium`). On the live site, the letter for a bill without a recorded answer comes from the open model `gpt-oss-120b` on Cloudflare Workers AI.
 
 Hosting: Cloudflare Workers, Workers AI and Neon Postgres. Error reports: Sentry. Sign-in: Clerk. Libraries: Next.js, React, zod, decimal.js, the Neon driver, Bun, Biome, Wrangler and TypeScript. Font: Barlow by Jeremy Tribby, SIL Open Font License.
 

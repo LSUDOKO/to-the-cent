@@ -11,7 +11,7 @@ import { Amounts } from "./amounts";
 
 /** What the machine is doing in the states it can leave on its own. */
 const WORKING: Partial<Record<CaseState["status"], string>> = {
-  differs: "Code tries the common mistakes. If none fits, an agent proposes one idea at a time and code tests it.",
+  differs: "Code tries every single mistake it knows.",
   explained: "Writing the letter and checking every number in it.",
 };
 
@@ -24,16 +24,12 @@ function describeEvent(event: CaseEvent): string {
       return "The case was opened";
     case "audited":
       return `The bill was compared with the proven price book. It should be ${dollars(new D(event.expected))}`;
-    case "tested":
-      return `An agent proposed ${event.step} = ${event.formula}. ${event.result}`;
     case "explained":
-      return event.causes.length === 0
-        ? event.agent === "searched"
-          ? "Neither the common mistakes nor an agent's search gave the billed amount"
-          : "None of the common mistakes gives the billed amount"
-        : event.agent === "searched"
-          ? "An agent proposed a change that gives exactly the billed amount"
-          : `${event.causes.length} ${event.causes.length === 1 ? "mistake gives" : "mistakes give"} exactly the billed amount`;
+      return `Code tried ${event.tried} single mistakes. ${
+        event.causes.length === 0
+          ? "None gives the billed amount"
+          : `${event.causes.length} ${event.causes.length === 1 ? "gives" : "give"} exactly the billed amount`
+      }`;
     case "drafted":
       return event.author === "agent"
         ? "An agent wrote the letter, and code checked every number in it"
@@ -226,10 +222,8 @@ export function CasePage({ titles }: { titles: Readonly<Record<string, string>> 
               )}
               {state.status === "unexplained" && (
                 <p>
-                  {state.agent === "unavailable" &&
-                    "The live agent was not available, so nobody looked further at these numbers. "}
-                  No letter was written, because a letter must say what went wrong. Ask the utility how it worked out
-                  this bill.
+                  Code tried {state.tried} single mistakes and none gives this amount. No letter was written, because a
+                  letter must say what went wrong. Ask the utility how it worked out this bill.
                 </p>
               )}
             </div>

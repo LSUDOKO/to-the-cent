@@ -33,7 +33,7 @@ beforeEach(async () => {
   await sql.file("migrations/0001_case_events.sql");
   services = {
     programs,
-    investigator: { ask: replayAsk(readRecording), vendor: "anthropic", mostTests: 5 },
+    writer: { ask: replayAsk(readRecording), vendor: "anthropic" },
     store: new CaseStore(sql),
     allow: async () => true,
     verifiedEmail: (token, site) => verifiedEmail(token, site, publicKey),
@@ -94,7 +94,7 @@ describe("published proofs", () => {
     expect(authors).toEqual(Array(8).fill(["agent"]));
   });
 
-  it("carries an agent's search for a price from the wrong column", async () => {
+  it("carries the letter for a price from the wrong column", async () => {
     const { body } = await browser().open({
       schedule: WRONG_COLUMN.schedule,
       usage: { kw: WRONG_COLUMN.kw, kwh: WRONG_COLUMN.kwh },

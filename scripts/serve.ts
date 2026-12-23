@@ -12,7 +12,7 @@ await sql.file("migrations/0001_case_events.sql");
 const { programs, readRecording } = openPublished(published);
 const services = {
   programs,
-  investigator: { ask: replayAsk(readRecording), vendor: "anthropic", mostTests: 5 } as const,
+  writer: { ask: replayAsk(readRecording), vendor: "anthropic" } as const,
   store: new CaseStore(sql),
   verifiedEmail,
   allow: async () => true,

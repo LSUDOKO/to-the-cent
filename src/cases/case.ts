@@ -30,15 +30,11 @@ export const Cause = z.discriminatedUnion("kind", [
 ]);
 export type Cause = z.infer<typeof Cause>;
 
-/** Whether an agent looked for a cause. "unavailable" means the search did not finish, so nothing is ruled out. */
-const Search = z.enum(["not-needed", "searched", "unavailable"]);
-
 export const CaseEvent = z.discriminatedUnion("type", [
   z.object({ type: z.literal("opened"), bill: Bill }),
   z.object({ type: z.literal("audited"), expected: Money, difference: Money, proof: z.string() }),
-  /** One idea of an agent, and what code said about it. */
-  z.object({ type: z.literal("tested"), step: z.string(), formula: z.string(), result: z.string() }),
-  z.object({ type: z.literal("explained"), causes: z.array(Cause), agent: Search }),
+  /** `tried` counts the single mistakes that code tested, so "no cause" says how much was ruled out. */
+  z.object({ type: z.literal("explained"), causes: z.array(Cause), tried: z.number().int().default(0) }),
   z.object({ type: z.literal("drafted"), letter: z.string(), author: z.enum(["agent", "template"]) }),
   z.object({
     type: z.literal("decided"),
@@ -66,9 +62,9 @@ export type CaseState =
   | { status: "opened"; bill: Bill }
   | ({ status: "correct" } & Audited)
   | ({ status: "wait-for-reading" } & Audited)
-  | ({ status: "differs"; tests: Of<"tested">[] } & Audited)
+  | ({ status: "differs" } & Audited)
   /** The bill is wrong but nothing reproduces it. No letter is written on a guess. */
-  | ({ status: "unexplained"; agent: z.infer<typeof Search> } & Audited)
+  | ({ status: "unexplained"; tried: number } & Audited)
   | ({ status: "explained"; causes: Cause[] } & Audited)
   | ({ status: "awaiting-approval" } & Drafted)
   | ({ status: "rejected"; decision: Of<"decided"> } & Drafted)

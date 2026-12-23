@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { SQL } from "bun";
 import type { Ask } from "@/models/ask";
-import { ModelError, type ModelRequest } from "@/models/types";
+import type { ModelRequest } from "@/models/types";
 import { type ProvenProgram, prove } from "@/proof/prove";
 import { D } from "@/tariff/money";
 import { compile } from "@/tariff/program";
@@ -83,7 +83,7 @@ beforeEach(async () => {
   await sql`delete from case_events`;
   prompts = [];
   answers = {};
-  tools = { store, programs, investigator: { ask, vendor: "openai", mostTests: 3 } };
+  tools = { store, programs, writer: { ask, vendor: "openai" } };
 });
 
 afterEach(() => sql.close());
@@ -125,7 +125,7 @@ describe("a case", () => {
     });
   });
 
-  it("finds a slip of the hand without an agent", async () => {
+  it("finds a slip of the hand", async () => {
     answers = { "letter.write": [goodLetter("$18.00"), goodLetter("$10.00")] };
     const swapped = bill({ usage: { kw: "45" }, billed: "118" }); // 54 kW instead of 45.
     await openCase(tools, ref, swapped);
@@ -142,31 +142,22 @@ describe("a case", () => {
     });
   });
 
-  it("accepts an agent's explanation only with printed numbers that give the billed amount", async () => {
-    answers = {
-      "bill.investigate": [
-        { step: "demand", formula: "110 / 44 * kw" },
-        { step: "service", formula: "2.5" },
-        { step: "demand", formula: "kw * 2.5" },
-      ],
-      "letter.write": [goodLetter("$22.00")],
-    };
+  it("finds a price that was taken from the wrong place in the price book", async () => {
+    answers = { "letter.write": [goodLetter("$22.00")] };
     await openCase(tools, ref, bill({ usage: { kw: "44" }, billed: "120" }));
     expect((await advance(tools, ref)).state).toMatchObject({
-      causes: [{ kind: "wrong-formula", used: "kw * 2.5", proven: "kw * 2" }],
+      causes: [
+        { kind: "wrong-formula", used: "kw * 2.5", proven: "kw * 2", why: "The price book prints 2.5 on page 1" },
+      ],
     });
-    expect(prompts[1]).toContain("RESULT: Refused. The quotes do not contain 110.");
-    expect(prompts[2]).toContain("RESULT: It gives $90.50, and the bill says $120.00.");
   });
 
-  it("writes no letter without a cause, and says whether an agent finished looking", async () => {
-    const wrong = { step: "demand", formula: "kw * 2.5" };
-    answers = { "bill.investigate": [wrong, wrong, wrong, new ModelError("down", "openai", false)] };
+  it("writes no letter without a cause, and says how many mistakes were ruled out", async () => {
     await openCase(tools, ref, bill({ billed: "111.11" }));
-    expect((await advance(tools, ref)).state).toMatchObject({ status: "unexplained", agent: "searched" });
-    const outage = { ...ref, caseId: "case-2" };
-    await openCase(tools, outage, bill({ billed: "111.11" }));
-    expect((await advance(tools, outage)).state).toMatchObject({ status: "unexplained", agent: "unavailable" });
+    const { state } = await advance(tools, ref);
+    if (state.status !== "unexplained") throw new Error(state.status);
+    expect(state.tried).toBeGreaterThan(20);
+    expect(prompts).toHaveLength(0);
   });
 
   it("does not claim on an estimated reading or judge a schedule that is not proven", async () => {

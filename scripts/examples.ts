@@ -19,7 +19,7 @@ await sql.file("migrations/0001_case_events.sql");
 const tools = {
   store: new CaseStore(sql),
   programs,
-  investigator: { ask: localAsk("record"), vendor: "anthropic", mostTests: 4 } as const,
+  writer: { ask: localAsk("record"), vendor: "anthropic" } as const,
 };
 const known = [...new Set([...programs.values()].flatMap(({ needs }) => needs))];
 async function record(name: string, schedule: Schedule, fields: Fields): Promise<void> {

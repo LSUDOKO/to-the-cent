@@ -1,0 +1,12 @@
+{
+ "json": {
+  "letter": "Re: Request for bill correction, account [ACCOUNT], bill month 2026-11\n\nDear Customer Service,\n\nI am writing to ask for a review and correction of the 2026-11 bill for account [ACCOUNT]. The account is on Medium General Service (M.G.S.), Secondary voltage. The metered demand for the month was 32 kW and the metered energy was 8320 kWh.\n\nThe bill shows $1,498.85 before discount and taxes. Using the price book, I arrive at $1,351.85, a difference of $147.00:\n\n- Monthly service charge (page 50): $69.28\n- Energy charge for first 200 kWh per kW (page 50, 3.438 cents): $220.03\n- Monthly demand charge (page 50, $3.54 per kW): $113.28\n- Fuel and purchased power adjustment for first 200 kWh per kW (page 33, 9.573): $612.67\n- Fuel and purchased power adjustment over 200 kWh per kW (page 33, 9.233): $177.27\n- Administrative cost rider (page 79, 0.011¢/kWh): $0.92\n- Targeted Reliability Plan and Major Storm rider demand charge (page 81, $4.95): $158.40\n- Correct total: $1,351.85\n\nThe difference appears to come from the monthly service charge. Page 50 of the price book lists two amounts on the \"Per Customer\" line, $69.28 and $216.28. The billed amount is exactly what results if $216.28 is used in place of $69.28. My understanding is that $69.28 is the amount that applies to this account.\n\nWould you please review the service charge and, if you agree, correct the bill by $147.00 before discount and taxes, with any related adjustment to the discount and taxes? If I have misunderstood how the charge applies, I would be grateful for an explanation.\n\nThank you for your time and help.\n\nSincerely,\n[NAME]"
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 1963,
+ "outputTokens": 677,
+ "purpose": "letter.write",
+ "vendor": "anthropic",
+ "milliseconds": 7904,
+ "recordedAt": "2026-12-23T17:39:09.006Z"
+}
