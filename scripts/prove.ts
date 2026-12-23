@@ -1,11 +1,9 @@
 import { parseArgs } from "node:util";
 import { type Outcome, proveSchedule } from "@/agents/prove-schedule";
-import { createAsk } from "@/models/ask";
-import { claudeCli, codexCli, geminiCli } from "@/models/cli";
-import { Recordings } from "@/models/recordings";
 import { loadKingsportBook, loadKingsportSchedules, type Schedule } from "@/sources/kingsport";
 import { dollars, matchesToTheCent } from "@/tariff/money";
 import { type Program, price } from "@/tariff/program";
+import { localAsk } from "./local-ask";
 
 /** Run the whole proof for one schedule, then score it on bills no agent and no gate has seen. */
 const { values } = parseArgs({
@@ -14,16 +12,7 @@ const { values } = parseArgs({
 const schedule = (await loadKingsportSchedules()).find(({ id }) => id === values.schedule);
 if (!schedule) throw new Error("usage: bun scripts/prove.ts --schedule mgs-secondary [--replay]");
 
-const ask = createAsk(
-  { openai: codexCli(), anthropic: claudeCli(), google: geminiCli() },
-  {
-    mode: values.replay ? "replay" : "record",
-    recordings: new Recordings("data/recordings"),
-    timeoutMs: 180_000,
-    attempts: 2,
-    backoffMs: 1000,
-  },
-);
+const ask = localAsk(values.replay ? "replay" : "record");
 
 const heldOutScore = (program: Program, { heldOut }: Schedule): string => {
   const right = heldOut.filter(({ usage, total }) => matchesToTheCent(price(program, usage).total, total)).length;
