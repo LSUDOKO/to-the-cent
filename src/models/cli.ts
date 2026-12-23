@@ -76,6 +76,15 @@ function parse(vendor: Vendor, text: string): Record<string, unknown> {
 
 const count = (value: unknown): number => (typeof value === "number" ? value : 0);
 
+/**
+ * Readers need no tools. With them on, Codex can wander for minutes, and text hidden in a price
+ * book could ask it to open local files. The sandbox stops writes, not reads.
+ */
+const CODEX_TOOLS_OFF = ["shell_tool", "unified_exec", "apps", "plugins", "hooks", "multi_agent"].flatMap((feature) => [
+  "--disable",
+  feature,
+]);
+
 export function codexCli(model: string | null = null): Transport {
   return {
     vendor: "openai",
@@ -93,6 +102,7 @@ export function codexCli(model: string | null = null): Transport {
           "--sandbox",
           "read-only",
           "--json",
+          ...CODEX_TOOLS_OFF,
           "-c",
           `model_reasoning_effort="${request.effort}"`,
           "--output-schema",
