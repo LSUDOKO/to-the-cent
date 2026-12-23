@@ -1,0 +1,45 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 58,
+    "why": "Tariff I.P. rate sheet: availability, monthly rates by voltage, and likely billing demand and minimum charge provisions"
+   },
+   {
+    "page": 59,
+    "why": "Tariff I.P. continuation: metered voltage adjustment, and remaining demand determination, payment and contract terms"
+   },
+   {
+    "page": 32,
+    "why": "Fuel and Purchased Power Adjustment Rider explanation of how the charge applies"
+   },
+   {
+    "page": 34,
+    "why": "Fuel and Purchased Power Adjustment Rider price table containing Industrial Power (IP) Secondary demand and energy rates"
+   },
+   {
+    "page": 40,
+    "why": "Federal Tax Rate Adjustment Rider, applicability and any credit or charge by tariff"
+   },
+   {
+    "page": 79,
+    "why": "Administrative Cost Rider, 0.011 cents/kWh charge"
+   },
+   {
+    "page": 80,
+    "why": "TRP & MS Rider explanation and applicability to all customer bills"
+   },
+   {
+    "page": 81,
+    "why": "TRP & MS Rider charge table by tariff"
+   }
+  ]
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 9999,
+ "outputTokens": 397,
+ "purpose": "reader.locate",
+ "vendor": "anthropic",
+ "milliseconds": 10556,
+ "recordedAt": "2026-12-23T13:38:35.732Z"
+}

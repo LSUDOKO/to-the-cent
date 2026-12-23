@@ -1,0 +1,49 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 53,
+    "why": "G.S.-T.O.D. rate sheet: availability, monthly rate, on/off-peak hours, and any billing demand or minimum charge terms"
+   },
+   {
+    "page": 54,
+    "why": "Continuation of the G.S.-T.O.D. tariff: special terms and conditions"
+   },
+   {
+    "page": 32,
+    "why": "Fuel and Purchased Power Adjustment Rider: explanation and how it applies"
+   },
+   {
+    "page": 33,
+    "why": "Fuel and Purchased Power Adjustment Rider price table, first part (residential and likely general service classes, including G.S.-T.O.D.)"
+   },
+   {
+    "page": 34,
+    "why": "Fuel and Purchased Power Adjustment Rider price table, continuation; included in case the G.S.-T.O.D. row falls here"
+   },
+   {
+    "page": 40,
+    "why": "Federal Tax Rate Adjustment Rider: applicability and any charge or credit by class"
+   },
+   {
+    "page": 79,
+    "why": "Administrative Cost Rider: 0.011¢/kWh charge"
+   },
+   {
+    "page": 80,
+    "why": "TRP & MS Rider: explanation, applies to all customer bills"
+   },
+   {
+    "page": 81,
+    "why": "TRP & MS Rider: charge table by tariff"
+   }
+  ]
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 10003,
+ "outputTokens": 451,
+ "purpose": "reader.locate",
+ "vendor": "anthropic",
+ "milliseconds": 6752,
+ "recordedAt": "2026-12-23T13:39:15.673Z"
+}

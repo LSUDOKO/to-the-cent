@@ -1,0 +1,23 @@
+{
+ "json": {
+  "changes": [
+   {
+    "step": "billing_demand",
+    "formula": "round(max(on_peak_kw, 0.60 * max(contract_demand, prior_peak_demand)), 0)",
+    "why": "The calculator omits the 3000 kW minimum and rounds billing demand to whole kW. Bills 20 and 36 use 2795 and 2829 kW, while bills 30, 32 and 34 use 5548, 7281 and 6108 kW."
+   },
+   {
+    "step": "excess_reactive_demand",
+    "formula": "round(max(0, kvar - 0.50 * kw), 0)",
+    "why": "The calculator rounds excess reactive demand to whole kVAR. Bills 10 and 34 use 339 and 1222 kVAR, producing charges of $254.25 and $916.50."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 19120,
+ "outputTokens": 185,
+ "purpose": "investigator.test",
+ "vendor": "openai",
+ "milliseconds": 22686,
+ "recordedAt": "2026-12-23T13:49:20.817Z"
+}

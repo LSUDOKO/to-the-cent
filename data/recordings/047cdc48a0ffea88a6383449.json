@@ -1,0 +1,95 @@
+{
+ "json": {
+  "quantities": [],
+  "charges": [
+   {
+    "name": "service_charge",
+    "label": "Monthly service charge",
+    "formula": "69.16",
+    "cites": [
+     {
+      "page": 62,
+      "quote": "Service Charge . . . . . . . . . . . . . . . . . . $69.16 per customer"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "energy_charge",
+    "label": "Energy charge",
+    "formula": "0.03011 * kwh",
+    "cites": [
+     {
+      "page": 62,
+      "quote": "Energy Charge. . . . . . . . . . . . . . . . . . . 3.011 cents per KWH"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "fuel_purchased_power",
+    "label": "Fuel and Purchased Power Adjustment Rider",
+    "formula": "0.09776 * kwh",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "Pursuant to the provisions of this Rider, a Fuel and Purchased Power Adjustment Rider charge will be applied to each\n   kilowatt-hour, kilowatt or lamp as billed under the Company’s filed tariffs."
+     },
+     {
+      "page": 35,
+      "quote": "Tariff   Energy Rate   Demandate   Lamp Rate\n   (¢) / kWh   ($) / KW   ($) / Lamp"
+     },
+     {
+      "page": 35,
+      "quote": "Church Service\n   All kWh   9.776"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "administrative_cost",
+    "label": "Administrative Cost Rider",
+    "formula": "0.00011 * kwh",
+    "cites": [
+     {
+      "page": 79,
+      "quote": "Kingsport Power is authorized under the terms of this rider to apply a charge to all customer bills rendered by the Company to"
+     },
+     {
+      "page": 79,
+      "quote": "The charge is 0.011¢/kWh and is in effect until modified by the T.P.U.C."
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "trp_ms",
+    "label": "Targeted Reliability Plan and Major Storm Rider",
+    "formula": "0.0195100 * kwh",
+    "cites": [
+     {
+      "page": 81,
+      "quote": "TRP & MS RIDER"
+     },
+     {
+      "page": 81,
+      "quote": "Tariff   Energy Rate   Demand Rate\n   Rate\n   (¢) / kWh   ($) / KW or *KVA   ($) /Customer"
+     },
+     {
+      "page": 81,
+      "quote": "Church Service   1.95100"
+     }
+    ],
+    "part": "rider"
+   }
+  ],
+  "minimum": []
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 19953,
+ "outputTokens": 502,
+ "purpose": "reader.compile",
+ "vendor": "openai",
+ "milliseconds": 23065,
+ "recordedAt": "2026-12-23T13:46:56.568Z"
+}

@@ -1,0 +1,33 @@
+{
+ "json": {
+  "changes": [
+   {
+    "step": "billing_demand",
+    "formula": "round(max(on_peak_kw, 0.60 * max(contract_demand, prior_peak_demand)), 0)",
+    "why": "The calculator omits the 3000 kW floor and rounds billing demand to whole kW before calculating demand and fuel charges."
+   },
+   {
+    "step": "excess_reactive_demand",
+    "formula": "round(kvar - 0.50 * kw, 0)",
+    "why": "The calculator allows negative reactive demand and rounds the difference to whole kVAR, as shown by bills 18 and 26."
+   },
+   {
+    "step": "demand_charge",
+    "formula": "7.25 * billing_demand",
+    "why": "The calculator charges $7.25 per billing kW."
+   },
+   {
+    "step": "trp_ms",
+    "formula": "2.60 * on_peak_kw",
+    "why": "The rider uses unrounded on-peak demand, independent of the billing demand ratchet."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 21195,
+ "outputTokens": 220,
+ "purpose": "investigator.test",
+ "vendor": "openai",
+ "milliseconds": 20697,
+ "recordedAt": "2026-12-23T13:44:49.606Z"
+}

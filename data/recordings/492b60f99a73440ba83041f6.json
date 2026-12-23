@@ -1,0 +1,49 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 50,
+    "why": "M.G.S. tariff: availability, monthly rates by voltage, likely start of billing demand provisions"
+   },
+   {
+    "page": 51,
+    "why": "M.G.S. continued: applicable riders, prompt payment discount, demand measurement terms"
+   },
+   {
+    "page": 52,
+    "why": "M.G.S. continued: contract demand minimum on billing demand"
+   },
+   {
+    "page": 32,
+    "why": "Fuel and Purchased Power Adjustment Rider explanation"
+   },
+   {
+    "page": 33,
+    "why": "Fuel and Purchased Power Adjustment Rider rate table, first part, expected to include M.G.S. Secondary"
+   },
+   {
+    "page": 40,
+    "why": "Federal Tax Rate Adjustment Rider: applicability and factor"
+   },
+   {
+    "page": 79,
+    "why": "Administrative Cost Rider: 0.011 cents/kWh charge"
+   },
+   {
+    "page": 80,
+    "why": "TRP & MS Rider explanation and applicability to all customer bills"
+   },
+   {
+    "page": 81,
+    "why": "TRP & MS Rider charge table by tariff"
+   }
+  ]
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 20450,
+ "outputTokens": 811,
+ "purpose": "reader.locate",
+ "vendor": "anthropic",
+ "milliseconds": 13321,
+ "recordedAt": "2026-12-23T13:38:38.490Z"
+}

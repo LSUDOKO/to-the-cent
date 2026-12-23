@@ -1,0 +1,183 @@
+{
+ "json": {
+  "quantities": [],
+  "charges": [
+   {
+    "name": "service_charge",
+    "label": "Monthly service charge",
+    "formula": "22.03",
+    "cites": [
+     {
+      "page": 49,
+      "quote": "TARIFF S. G. S."
+     },
+     {
+      "page": 49,
+      "quote": "Service Charge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   $ 22.03 per customer"
+     },
+     {
+      "page": 49,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the service charge."
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "energy_first_600",
+    "label": "Energy charge – first 600 kWh",
+    "formula": "min(kwh, 600) * 0.03225",
+    "cites": [
+     {
+      "page": 49,
+      "quote": "TARIFF S. G. S."
+     },
+     {
+      "page": 49,
+      "quote": "For the first 600 KWH used per month . . . . . . . . . . . . .   3.225 cents per KWH"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "energy_over_600",
+    "label": "Energy charge – over 600 kWh",
+    "formula": "max(kwh - 600, 0) * 0.02076",
+    "cites": [
+     {
+      "page": 49,
+      "quote": "TARIFF S. G. S."
+     },
+     {
+      "page": 49,
+      "quote": "For all over 600 KWH used per month . . . . . . . . . . . . .   2.076 cents per KWH"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "fuel_purchased_power_first_600",
+    "label": "Fuel and Purchased Power Adjustment Rider – first 600 kWh",
+    "formula": "min(kwh, 600) * 0.08601",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "The Fuel and Purchased Power Adjustment Rider charge applicable to each tariff is set below:"
+     },
+     {
+      "page": 33,
+      "quote": "Tariff   Energy Rate   Demand Rate   Lamp Rate"
+     },
+     {
+      "page": 33,
+      "quote": "(¢) / kWh   ($) / KW   ($) / Lamp"
+     },
+     {
+      "page": 33,
+      "quote": "Small General Service (SGS)"
+     },
+     {
+      "page": 33,
+      "quote": "First 600 kWh   8.601"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "fuel_purchased_power_over_600",
+    "label": "Fuel and Purchased Power Adjustment Rider – over 600 kWh",
+    "formula": "max(kwh - 600, 0) * 0.08601",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "The Fuel and Purchased Power Adjustment Rider charge applicable to each tariff is set below:"
+     },
+     {
+      "page": 33,
+      "quote": "Tariff   Energy Rate   Demand Rate   Lamp Rate"
+     },
+     {
+      "page": 33,
+      "quote": "(¢) / kWh   ($) / KW   ($) / Lamp"
+     },
+     {
+      "page": 33,
+      "quote": "Small General Service (SGS)"
+     },
+     {
+      "page": 33,
+      "quote": "Over 600 kWh   8.601"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "administrative_cost",
+    "label": "Administrative Cost Rider",
+    "formula": "kwh * 0.00011",
+    "cites": [
+     {
+      "page": 79,
+      "quote": "ADMINISTRATIVE COST RIDER"
+     },
+     {
+      "page": 79,
+      "quote": "Kingsport Power is authorized under the terms of this rider to apply a charge to all customer bills rendered by the Company to"
+     },
+     {
+      "page": 79,
+      "quote": "The charge is 0.011¢/kWh and is in effect until modified by the T.P.U.C."
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "trp_ms",
+    "label": "Targeted Reliability Plan and Major Storm Rider",
+    "formula": "13.94",
+    "cites": [
+     {
+      "page": 81,
+      "quote": "TRP & MS RIDER"
+     },
+     {
+      "page": 81,
+      "quote": "Pursuant to the provisions of this Rider, a TRP & MS Rider charge will be applied to each account under the Company’s\n   filed tariffs."
+     },
+     {
+      "page": 81,
+      "quote": "(¢) / kWh   ($) / KW or *KVA   ($) /Customer"
+     },
+     {
+      "page": 81,
+      "quote": "Small General Service (SGS)   $13.94"
+     }
+    ],
+    "part": "rider"
+   }
+  ],
+  "minimum": [
+   {
+    "name": "minimum_monthly_charge",
+    "label": "Minimum monthly charge equal to the service charge",
+    "formula": "22.03",
+    "cites": [
+     {
+      "page": 49,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the service charge."
+     },
+     {
+      "page": 49,
+      "quote": "Service Charge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   $ 22.03 per customer"
+     }
+    ]
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 19838,
+ "outputTokens": 992,
+ "purpose": "reader.compile",
+ "vendor": "openai",
+ "milliseconds": 28787,
+ "recordedAt": "2026-12-23T13:39:08.817Z"
+}

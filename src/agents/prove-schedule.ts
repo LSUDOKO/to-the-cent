@@ -63,7 +63,6 @@ async function firstDrafts({ ask, book, schedule, vendors }: ProveRequest, histo
   const read = async (vendor: Vendor): Promise<CheckedReading | null> => {
     try {
       const draft = await readSchedule({ ask, vendor, book, schedule: schedule.title });
-      history.drafts.push(draft);
       history.calls.push(...draft.calls);
       return draft;
     } catch (error) {
@@ -76,6 +75,7 @@ async function firstDrafts({ ask, book, schedule, vendors }: ProveRequest, histo
   const pair = await Promise.all([read(one), read(two)]);
   const answered = pair.filter((draft) => draft !== null);
   if (answered.length === 1) answered.push(...[await read(three)].filter((draft) => draft !== null));
+  history.drafts.push(...answered); // In vendor order, not in the order they happened to finish.
   const [a, b] = answered;
   return a && b ? ([a, b] satisfies [CheckedReading, CheckedReading]) : null;
 }

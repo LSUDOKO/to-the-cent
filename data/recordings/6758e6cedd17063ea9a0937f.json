@@ -1,0 +1,216 @@
+{
+ "json": {
+  "quantities": [
+   {
+    "name": "measured_kva",
+    "label": "Monthly measured demand in kVA",
+    "formula": "round(kw / power_factor, 0)",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Billing\ndemand in KVA shall be taken each month as the single highest 15-minute integrated peak in KW as registered during the month by 15-\nminute integrating demand meter or indicator, or at the Company's option as the highest registration of a thermal type demand meter or\nindicator, divided by the average monthly power factor established during the month, corrected to the nearest KVA."
+     }
+    ]
+   },
+   {
+    "name": "minimum_demand",
+    "label": "Standard minimum monthly billing demand in kVA",
+    "formula": "0.60 * max(max(contract_demand, prior_peak_demand), 100)",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Monthly billing\ndemand established hereunder shall not be less than 60 percent of the greater of (a) the customer's contract capacity, (b) the customer's\nhighest previously established monthly billing demand during the past 11 months or (c) 100 KVA."
+     }
+    ]
+   },
+   {
+    "name": "billing_demand",
+    "label": "Monthly billing demand in kVA",
+    "formula": "max(measured_kva, minimum_demand)",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Monthly billing\ndemand established hereunder shall not be less than 60 percent of the greater of (a) the customer's contract capacity, (b) the customer's\nhighest previously established monthly billing demand during the past 11 months or (c) 100 KVA."
+     }
+    ]
+   },
+   {
+    "name": "minimum",
+    "label": "Minimum monthly base bill in dollars",
+    "formula": "1113.49 + 4.43 * billing_demand",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the sum of the service charge and the product of the demand\ncharge and the monthly billing demand."
+     },
+     {
+      "page": 55,
+      "quote": "Demand   Energy\n   Tariff   Service   Charge   Charge   Service\n   Code   Voltage   per KVA   per KWH   Charge"
+     },
+     {
+      "page": 55,
+      "quote": "248   Subtransmission/Transmission   $ 4.43   0.835 cents   $1,113.49"
+     }
+    ]
+   }
+  ],
+  "charges": [
+   {
+    "name": "service_charge",
+    "label": "Monthly service charge",
+    "formula": "1113.49",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Demand   Energy\n   Tariff   Service   Charge   Charge   Service\n   Code   Voltage   per KVA   per KWH   Charge"
+     },
+     {
+      "page": 55,
+      "quote": "248   Subtransmission/Transmission   $ 4.43   0.835 cents   $1,113.49"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "demand_charge",
+    "label": "Demand charge",
+    "formula": "4.43 * billing_demand",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Demand   Energy\n   Tariff   Service   Charge   Charge   Service\n   Code   Voltage   per KVA   per KWH   Charge"
+     },
+     {
+      "page": 55,
+      "quote": "248   Subtransmission/Transmission   $ 4.43   0.835 cents   $1,113.49"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "energy_charge",
+    "label": "Energy charge",
+    "formula": "0.00835 * kwh",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Demand   Energy\n   Tariff   Service   Charge   Charge   Service\n   Code   Voltage   per KVA   per KWH   Charge"
+     },
+     {
+      "page": 55,
+      "quote": "248   Subtransmission/Transmission   $ 4.43   0.835 cents   $1,113.49"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "fuel_purchased_power_demand",
+    "label": "Fuel and Purchased Power Adjustment Rider demand charge",
+    "formula": "6.22 * billing_demand",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "Pursuant to the provisions of this Rider, a Fuel and Purchased Power Adjustment Rider charge will be applied to each\n   kilowatt-hour, kilowatt or lamp as billed under the Company’s filed tariffs."
+     },
+     {
+      "page": 34,
+      "quote": "LGS Subtransmission/Transmission"
+     },
+     {
+      "page": 34,
+      "quote": "Demand - kVA   $6.22"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "fuel_purchased_power_energy",
+    "label": "Fuel and Purchased Power Adjustment Rider energy charge",
+    "formula": "0.05798 * kwh",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "Pursuant to the provisions of this Rider, a Fuel and Purchased Power Adjustment Rider charge will be applied to each\n   kilowatt-hour, kilowatt or lamp as billed under the Company’s filed tariffs."
+     },
+     {
+      "page": 34,
+      "quote": "LGS Subtransmission/Transmission"
+     },
+     {
+      "page": 34,
+      "quote": "All kWh   5.798"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "administrative_cost",
+    "label": "Administrative Cost Rider",
+    "formula": "0.00011 * kwh",
+    "cites": [
+     {
+      "page": 79,
+      "quote": "ADMINISTRATIVE COST RIDER"
+     },
+     {
+      "page": 79,
+      "quote": "Kingsport Power is authorized under the terms of this rider to apply a charge to all customer bills rendered by the Company to\nrecover certain costs associated with the COVID-19 pandemic and costs incurred to prepare its general base rate case [Docket No. 21-\n00107]."
+     },
+     {
+      "page": 79,
+      "quote": "The charge is 0.011¢/kWh and is in effect until modified by the T.P.U.C."
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "trp_ms_demand",
+    "label": "Targeted Reliability Plan and Major Storm Rider demand charge",
+    "formula": "4.45 * billing_demand",
+    "cites": [
+     {
+      "page": 81,
+      "quote": "TRP & MS RIDER"
+     },
+     {
+      "page": 81,
+      "quote": "Customer\n   Tariff   Energy Rate   Demand Rate\n   Rate\n   (¢) / kWh   ($) / KW or *KVA   ($) /Customer"
+     },
+     {
+      "page": 81,
+      "quote": "LGS Subtransmission/Transmission*   $4.45"
+     }
+    ],
+    "part": "rider"
+   }
+  ],
+  "minimum": [
+   {
+    "name": "minimum_bill",
+    "label": "Minimum monthly base bill",
+    "formula": "1113.49 + 4.43 * billing_demand",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the sum of the service charge and the product of the demand\ncharge and the monthly billing demand."
+     },
+     {
+      "page": 55,
+      "quote": "Demand   Energy\n   Tariff   Service   Charge   Charge   Service\n   Code   Voltage   per KVA   per KWH   Charge"
+     },
+     {
+      "page": 55,
+      "quote": "248   Subtransmission/Transmission   $ 4.43   0.835 cents   $1,113.49"
+     }
+    ]
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 22183,
+ "outputTokens": 1442,
+ "purpose": "reader.repair",
+ "vendor": "openai",
+ "milliseconds": 36578,
+ "recordedAt": "2026-12-23T13:48:04.436Z"
+}

@@ -1,0 +1,53 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 60,
+    "why": "E.H.G. tariff: availability, monthly rate, and likely billing demand determination"
+   },
+   {
+    "page": 61,
+    "why": "E.H.G. continuation: remaining terms, including no demand charge for separately metered church buildings"
+   },
+   {
+    "page": 32,
+    "why": "Fuel and Purchased Power Adjustment Rider explanation"
+   },
+   {
+    "page": 33,
+    "why": "Fuel and Purchased Power Adjustment Rider rate table, first page; E.H.G. row may be here"
+   },
+   {
+    "page": 34,
+    "why": "Fuel and Purchased Power Adjustment Rider rate table continued; E.H.G. row may be here"
+   },
+   {
+    "page": 35,
+    "why": "Fuel and Purchased Power Adjustment Rider rate table continued (Church Service, Public Schools); E.H.G. row may be here"
+   },
+   {
+    "page": 40,
+    "why": "Federal Tax Rate Adjustment Rider, applicability and factors"
+   },
+   {
+    "page": 79,
+    "why": "Administrative Cost Rider, 0.011 cents/kWh"
+   },
+   {
+    "page": 80,
+    "why": "TRP & MS Rider explanation, applies to all customer bills"
+   },
+   {
+    "page": 81,
+    "why": "TRP & MS Rider charges by tariff"
+   }
+  ]
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 9997,
+ "outputTokens": 453,
+ "purpose": "reader.locate",
+ "vendor": "anthropic",
+ "milliseconds": 6963,
+ "recordedAt": "2026-12-23T13:40:25.991Z"
+}

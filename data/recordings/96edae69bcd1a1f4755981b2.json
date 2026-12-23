@@ -1,0 +1,45 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 49,
+    "why": "Tariff S.G.S. rate page: availability, monthly rate (tariff codes 231-233), minimum charge, applicable riders and discount"
+   },
+   {
+    "page": 32,
+    "why": "Fuel and Purchased Power Adjustment Rider explanation"
+   },
+   {
+    "page": 33,
+    "why": "Fuel and Purchased Power Adjustment Rider price table, first page, which starts with Residential and likely includes S.G.S."
+   },
+   {
+    "page": 40,
+    "why": "Federal Tax Rate Adjustment Rider: applicability and rate by tariff"
+   },
+   {
+    "page": 79,
+    "why": "Administrative Cost Rider: 0.011 cents/kWh charge"
+   },
+   {
+    "page": 80,
+    "why": "TRP & MS Rider explanation, applied to all customer bills"
+   },
+   {
+    "page": 81,
+    "why": "TRP & MS Rider charge table by tariff"
+   },
+   {
+    "page": 8,
+    "why": "Terms and Conditions on metering and how charges are calculated from meter readings"
+   }
+  ]
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 9992,
+ "outputTokens": 373,
+ "purpose": "reader.locate",
+ "vendor": "anthropic",
+ "milliseconds": 9322,
+ "recordedAt": "2026-12-23T13:38:34.498Z"
+}

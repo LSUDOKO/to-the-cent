@@ -1,0 +1,23 @@
+{
+ "json": {
+  "changes": [
+   {
+    "step": "trp_ms_rider",
+    "formula": "3.41 * billing_demand",
+    "why": "The calculator applies $3.41 per kW to all billing demand, including the first 30 kW."
+   },
+   {
+    "step": "minimum_monthly_charge",
+    "formula": "0",
+    "why": "The calculator applies no minimum-bill adjustment, even when the base charges fall below the published minimum."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 18093,
+ "outputTokens": 93,
+ "purpose": "investigator.test",
+ "vendor": "openai",
+ "milliseconds": 10150,
+ "recordedAt": "2026-12-23T13:46:53.270Z"
+}
