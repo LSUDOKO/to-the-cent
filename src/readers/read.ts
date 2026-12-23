@@ -20,6 +20,8 @@ export interface CallRecord extends Omit<Reply<unknown>, "value"> {
 /** One vendor's reading of one schedule, compiled and with every citation checked. */
 export interface CheckedReading {
   vendor: Vendor;
+  /** What the model said first, before any check. This is what a single model would have used. */
+  firstAnswer: Reading;
   reading: Reading;
   program: Program;
   pages: number[];
@@ -62,7 +64,7 @@ function inspect(
   }
 }
 
-const recorder =
+export const callRecorder =
   (ask: Ask, vendor: Vendor, calls: CallRecord[]) =>
   async <T>(request: ModelRequest<T>): Promise<T> => {
     const { value, ...record } = await ask(vendor, request);
@@ -73,7 +75,7 @@ const recorder =
 export async function readSchedule(request: ReadRequest): Promise<CheckedReading> {
   const { ask, vendor, book, schedule } = request;
   const calls: CallRecord[] = [];
-  const located = await recorder(
+  const located = await callRecorder(
     ask,
     vendor,
     calls,
@@ -111,8 +113,9 @@ async function compileUntilSupported(
   calls: CallRecord[],
   rejected: Rejected | null,
 ): Promise<CheckedReading> {
-  const call = recorder(ask, vendor, calls);
+  const call = callRecorder(ask, vendor, calls);
   const original = compilePrompt(book, schedule, pages);
+  let firstAnswer: Reading | null = null;
   for (let round = 0; ; round++) {
     const reading = await call({
       purpose: rejected ? "reader.repair" : "reader.compile",
@@ -121,8 +124,9 @@ async function compileUntilSupported(
       schema: Reading,
       effort: "medium",
     });
+    firstAnswer ??= reading;
     const result = inspect(book, schedule, reading);
-    if ("program" in result) return { vendor, reading, program: result.program, pages, calls };
+    if ("program" in result) return { vendor, firstAnswer, reading, program: result.program, pages, calls };
     if (round === repairs) throw new ReadingRejected(vendor, result.problems, calls);
     rejected = { reading, problems: result.problems };
   }
