@@ -86,6 +86,7 @@ describe("published proofs", () => {
       status: "awaiting-approval",
       causes: [{ step: "service_charge", used: "216.28", proven: "69.28" }],
     });
+    expect(body.history.at(-1).event).toMatchObject({ type: "drafted", author: "agent" });
   });
 });
 
