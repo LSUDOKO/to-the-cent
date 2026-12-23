@@ -185,6 +185,50 @@ main.wrap {
   font-size: clamp(1.3rem, 4vw, 1.9rem);
 }
 
+/* One square for each right bill. */
+.tally {
+  margin-bottom: 0;
+}
+.tally > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem 1rem;
+}
+.tally > div + div {
+  border-top: 1px solid var(--paper);
+}
+.tally dt {
+  font-weight: 600;
+}
+.tally dd {
+  margin: 0;
+}
+.squares {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(40, 1fr);
+  gap: 3px;
+}
+.squares span {
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+}
+.squares .accused {
+  background: var(--mark);
+  border-color: var(--ink);
+}
+@media (max-width: 40rem) {
+  .squares {
+    grid-template-columns: repeat(20, 1fr);
+  }
+  .masthead .name {
+    flex-basis: 100%;
+  }
+  .masthead .wrap {
+    column-gap: 1.25rem;
+  }
+}
+
 .fields {
   display: grid;
   gap: 1rem;

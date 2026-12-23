@@ -8,7 +8,7 @@ function Digits({ text, other }: { text: string; other: string }) {
     <>
       {[...text.padStart(width)].map((digit, place) => {
         const key = width - place;
-        const differs = digit !== " " && digit !== compare[place];
+        const differs = /\d/.test(digit) && digit !== compare[place];
         return differs ? <mark key={key}>{digit}</mark> : digit;
       })}
     </>

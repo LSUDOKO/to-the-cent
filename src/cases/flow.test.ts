@@ -228,7 +228,7 @@ describe("crashes and conflicts", () => {
     await openCase(tools, ref, bill({ billed: "190" }));
     await expect(decide(store, ref, "Dana", true)).rejects.toThrow(/cannot take "decided"/);
     await advance(tools, ref);
-    await decide(store, ref, "Dana", false, "Wrong account");
+    await decide(store, ref, "Dana", false, { note: "Wrong account" });
     await expect(decide(store, ref, "Dana", true)).rejects.toThrow(/"rejected" cannot take "decided"/);
   });
   it("never shows one tenant another tenant's case", async () => {

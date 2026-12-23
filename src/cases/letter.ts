@@ -26,7 +26,7 @@ export function describeCause(cause: Cause): string {
     case "wrong-input":
       return `The billed amount is exactly what ${cause.used} would give in place of the metered ${cause.metered} for ${cause.input}. ${cause.why}.`;
     case "wrong-formula":
-      return `The billed amount is exactly what "${cause.used}" would give in place of "${cause.proven}" for ${cause.step}. ${cause.why}`;
+      return `The billed amount is exactly what "${cause.used}" would give in place of "${cause.proven}" for the ${cause.step.replaceAll("_", " ")}. ${cause.why}.`;
     default: {
       const unknown: never = cause;
       return unknown;

@@ -100,6 +100,7 @@ The live investigator is a weaker model than the readers. That is safe, because 
 - A model never receives the account number. It sees `[ACCOUNT]`, and code puts the real number into the finished letter.
 - Text from price books and bills is data. A model can only return typed values, and a formula cannot do anything except arithmetic.
 - Every read and write of a case names its tenant. The website gives each visitor a tenant of their own.
+- Anyone may approve with a typed name, and the log says that nobody verified it. A person who signs in adds an email that Clerk verified. The server checks the signature, the age and the site of each sign-in token, and refuses a bad one instead of ignoring it (`src/api/sign-in.ts`).
 - An error report to Sentry says what broke in the code. It carries no name, letter, amount, address or cookie (`src/web/privacy.ts`).
 - The case log is the audit trail: who approved, when, and with which note. The website's database role may add and read events. Postgres refuses a change or a deletion, even if the code is wrong (`migrations/0002_website_role.sql`).
 

@@ -40,7 +40,15 @@ export const CaseEvent = z.discriminatedUnion("type", [
   z.object({ type: z.literal("tested"), step: z.string(), formula: z.string(), result: z.string() }),
   z.object({ type: z.literal("explained"), causes: z.array(Cause), agent: Search }),
   z.object({ type: z.literal("drafted"), letter: z.string(), author: z.enum(["agent", "template"]) }),
-  z.object({ type: z.literal("decided"), by: z.string().min(1), approve: z.boolean(), note: z.string().max(500) }),
+  z.object({
+    type: z.literal("decided"),
+    /** The name as it was typed. Nobody checked it. */
+    by: z.string().min(1),
+    /** Only when the person was signed in: the email that the sign-in service verified. */
+    email: z.email().optional(),
+    approve: z.boolean(),
+    note: z.string().max(500),
+  }),
   z.object({ type: z.literal("credited"), amount: Money, onBill: z.string() }),
 ]);
 export type CaseEvent = z.infer<typeof CaseEvent>;

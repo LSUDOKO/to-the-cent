@@ -8,6 +8,8 @@ import { USAGE_NAMES } from "@/tariff/program";
 export interface Services extends FlowTools {
   /** False when this caller has asked too often. */
   allow(caller: string): Promise<boolean>;
+  /** The email a sign-in token proves for this site. Throws when it proves nothing. */
+  verifiedEmail(token: string, site: string): Promise<string>;
 }
 export interface CaseView extends StoredCase {
   id: string;
@@ -67,6 +69,17 @@ async function bodyOf<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
   }
 }
 
+/** Signing in is optional. But a sign-in that does not check out is refused, never dropped in silence. */
+async function emailOf(request: Request, { verifiedEmail }: Services): Promise<string | undefined> {
+  const token = request.headers.get("authorization")?.replace(/^Bearer /, "");
+  if (token === undefined) return undefined;
+  try {
+    return await verifiedEmail(token, new URL(request.url).origin);
+  } catch {
+    throw new Refused(401, "Your sign-in could not be checked. Sign in again, or sign out and approve without it.");
+  }
+}
+
 async function route(request: Request, services: Services): Promise<Response> {
   const { pathname } = new URL(request.url);
   const [, area, caseId, action, ...rest] = pathname.split("/").filter(Boolean);
@@ -112,7 +125,8 @@ async function route(request: Request, services: Services): Promise<Response> {
       return view(caseId, await takeStep(services, ref));
     case "POST decision": {
       const { by, approve, note } = await bodyOf(request, Decision);
-      return view(caseId, await decide(services.store, ref, by, approve, note));
+      const email = await emailOf(request, services);
+      return view(caseId, await decide(services.store, ref, by, approve, { note, email }));
     }
     case "POST credit": {
       const { amount, month } = await bodyOf(request, Credit);

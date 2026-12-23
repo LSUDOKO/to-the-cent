@@ -49,6 +49,27 @@ function Audit({ results, pick }: { results: ApproachResult[]; pick: (result: Ap
   );
 }
 
+/** One square for each right bill. A marked square is a bill that was called wrong. */
+function Tally({ results }: { results: ApproachResult[] }) {
+  return (
+    <dl className="bill tally">
+      {results.map(({ name, auditProven: { accused, rightBills } }) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>
+            {accused} of {rightBills} accused
+          </dd>
+          <dd className="squares" aria-hidden="true">
+            {Array.from({ length: rightBills }, (_, index) => (
+              <span key={index} className={index < accused ? "accused" : undefined} />
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 const pricing = (results: ApproachResult[], pick: (result: ApproachResult) => PricingScore) =>
   results.map((result) => {
     const { right, wrong, noAnswer } = pick(result);
@@ -72,6 +93,14 @@ export default async function Results() {
           Cent cannot prove a rate schedule it gives no answer, and those bills are counted below.
         </p>
       </header>
+      <section className="stack">
+        <h2>The same {ours.auditProven.rightBills} right bills, judged three ways</h2>
+        <p>
+          Each square is a bill with no mistake on it, from the {proven} rate schedules that To The Cent proved. A
+          marked square is a customer sent to argue about nothing.
+        </p>
+        <Tally results={results} />
+      </section>
       <section className="stack">
         <h2>Finding wrong bills</h2>
         <p>Half of these bills are right. The other half carry one mistake each, planted by this project.</p>

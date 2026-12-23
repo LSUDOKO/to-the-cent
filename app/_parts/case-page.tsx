@@ -1,10 +1,11 @@
 "use client";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { type SubmitEvent, useEffect, useState } from "react";
+import { type SubmitEvent, useEffect, useRef, useState } from "react";
 import type { CaseEvent, CaseState } from "@/cases/case";
 import { describeCause, NAME_TOKEN } from "@/cases/letter";
 import { D, dollars } from "@/tariff/money";
-import { ApiProblem, type CaseRecord, postCase, problemText, readCase } from "@/web/api";
+import { ApiProblem, type CaseRecord, type GetToken, postCase, problemText, readCase } from "@/web/api";
 import { STATUS } from "@/web/status";
 import { Amounts } from "./amounts";
 
@@ -13,6 +14,9 @@ const WORKING: Partial<Record<CaseState["status"], string>> = {
   differs: "Code tries the common mistakes. If none fits, an agent proposes one idea at a time and code tests it.",
   explained: "Writing the letter and checking every number in it.",
 };
+
+/** Loaded only when there is something to approve. If it cannot load, approving still works without it. */
+const SignIn = dynamic(() => import("./sign-in"), { ssr: false });
 
 function describeEvent(event: CaseEvent): string {
   switch (event.type) {
@@ -35,7 +39,9 @@ function describeEvent(event: CaseEvent): string {
         ? "An agent wrote the letter, and code checked every number in it"
         : "Code wrote the letter from the facts";
     case "decided":
-      return `${event.by} ${event.approve ? "approved" : "rejected"} the letter${event.note ? `: ${event.note}` : ""}`;
+      return `${event.by} ${event.approve ? "approved" : "rejected"} the letter${event.note ? `: ${event.note}` : ""}. ${
+        event.email ? `Signed in as ${event.email}` : "The name was typed, not verified"
+      }`;
     case "credited":
       return `${dollars(new D(event.amount))} was credited on the ${event.onBill} bill`;
     default: {
@@ -68,16 +74,18 @@ function History({ history, state }: CaseRecord) {
 
 interface Answer {
   /** Sends the visitor's answer. The case on the page is replaced by what the server recorded. */
-  send(step: "decision" | "credit", body: unknown): Promise<void>;
+  send(step: "decision" | "credit", body: unknown, token?: GetToken | null): Promise<void>;
   busy: boolean;
 }
 
 function Approval({ send, busy }: Answer) {
+  const token = useRef<GetToken | null>(null);
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const { submitter } = event.nativeEvent;
     const form = new FormData(event.currentTarget, submitter);
-    void send("decision", { by: form.get("by"), note: form.get("note"), approve: form.get("decision") === "approve" });
+    const approve = form.get("decision") === "approve";
+    void send("decision", { by: form.get("by"), note: form.get("note"), approve }, token.current);
   };
   return (
     <form onSubmit={submit} className="fields">
@@ -89,6 +97,7 @@ function Approval({ send, busy }: Answer) {
         Note <span className="quiet">Optional</span>
         <input name="note" maxLength={500} />
       </label>
+      <SignIn token={token} />
       <div className="row">
         <button type="submit" name="decision" value="approve" disabled={busy}>
           Approve letter
@@ -175,10 +184,10 @@ export function CasePage({ titles }: { titles: Readonly<Record<string, string>> 
     return <h1>{problem ? problem.text : "Opening the case…"}</h1>;
   }
   const { id, state } = found;
-  const send: Answer["send"] = async (step, body) => {
+  const send: Answer["send"] = async (step, body, token) => {
     setBusy(true);
     setProblem(null);
-    await postCase(`cases/${id}/${step}`, body).then(setFound, failed);
+    await postCase(`cases/${id}/${step}`, body, token).then(setFound, failed);
     setBusy(false);
   };
   return (
