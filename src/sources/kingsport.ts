@@ -47,6 +47,7 @@ const AnswersFile = z.object({
 export interface WorkedExample {
   id: string;
   usage: Usage;
+  lines: { label: string; amount: Amount }[];
   total: Amount;
 }
 
@@ -67,7 +68,12 @@ export async function loadKingsportBook(): Promise<PriceBook> {
 export async function loadKingsportSchedules(): Promise<Schedule[]> {
   const file = AnswersFile.parse(JSON.parse(await readFile(new URL("answers.json", FOLDER), "utf8")));
   return Object.entries(file.schedules).map(([id, { title, cases }]) => {
-    const examples = cases.map((example) => ({ id: example.id, usage: example.usage, total: new D(example.total) }));
+    const examples = cases.map((example) => ({
+      id: example.id,
+      usage: example.usage,
+      lines: example.lines.map(({ label, amount }) => ({ label, amount: new D(amount) })),
+      total: new D(example.total),
+    }));
     return {
       id,
       title,

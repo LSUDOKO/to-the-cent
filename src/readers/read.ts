@@ -62,15 +62,22 @@ function inspect(
   }
 }
 
-export async function readSchedule({ ask, vendor, book, schedule, repairs = 2 }: ReadRequest): Promise<CheckedReading> {
-  const calls: CallRecord[] = [];
-  const call = async <T>(request: ModelRequest<T>): Promise<T> => {
+const recorder =
+  (ask: Ask, vendor: Vendor, calls: CallRecord[]) =>
+  async <T>(request: ModelRequest<T>): Promise<T> => {
     const { value, ...record } = await ask(vendor, request);
     calls.push({ purpose: request.purpose, ...record });
     return value;
   };
 
-  const located = await call({
+export async function readSchedule(request: ReadRequest): Promise<CheckedReading> {
+  const { ask, vendor, book, schedule } = request;
+  const calls: CallRecord[] = [];
+  const located = await recorder(
+    ask,
+    vendor,
+    calls,
+  )({
     purpose: "reader.locate",
     system: READER_SYSTEM,
     prompt: locatePrompt(book, schedule),
@@ -80,15 +87,43 @@ export async function readSchedule({ ask, vendor, book, schedule, repairs = 2 }:
   const pages = [...new Set(located.pages.map(({ page }) => page))]
     .filter((page) => book.pages.has(page))
     .sort((a, b) => a - b);
+  return compileUntilSupported(request, pages, calls, null);
+}
 
+/** Send a reading back to the vendor that wrote it, with evidence of what is wrong. */
+export function repairReading(
+  request: Omit<ReadRequest, "vendor">,
+  previous: CheckedReading,
+  problem: CitationProblem,
+): Promise<CheckedReading> {
+  const start = { reading: previous.reading, problems: [problem] };
+  return compileUntilSupported({ ...request, vendor: previous.vendor }, previous.pages, [], start);
+}
+
+interface Rejected {
+  reading: Reading;
+  problems: CitationProblem[];
+}
+
+async function compileUntilSupported(
+  { ask, vendor, book, schedule, repairs = 2 }: ReadRequest,
+  pages: number[],
+  calls: CallRecord[],
+  rejected: Rejected | null,
+): Promise<CheckedReading> {
+  const call = recorder(ask, vendor, calls);
   const original = compilePrompt(book, schedule, pages);
-  let prompt = original;
   for (let round = 0; ; round++) {
-    const purpose = round === 0 ? "reader.compile" : "reader.repair";
-    const reading = await call({ purpose, system: READER_SYSTEM, prompt, schema: Reading, effort: "medium" });
+    const reading = await call({
+      purpose: rejected ? "reader.repair" : "reader.compile",
+      system: READER_SYSTEM,
+      prompt: rejected ? repairPrompt(original, rejected.reading, rejected.problems) : original,
+      schema: Reading,
+      effort: "medium",
+    });
     const result = inspect(book, schedule, reading);
     if ("program" in result) return { vendor, reading, program: result.program, pages, calls };
     if (round === repairs) throw new ReadingRejected(vendor, result.problems, calls);
-    prompt = repairPrompt(original, reading, result.problems);
+    rejected = { reading, problems: result.problems };
   }
 }

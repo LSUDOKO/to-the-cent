@@ -37,6 +37,14 @@ export const Reading = z.object({
 export type Reading = z.infer<typeof Reading>;
 
 type CompiledStep = z.infer<typeof Step> & { expr: Expr };
+/** How a utility rounds a meter reading before it bills on it. Price books often leave this out. */
+export type RoundingMode = "nearest" | "up" | "down";
+const ROUND: Record<RoundingMode, (value: Amount) => Amount> = {
+  nearest: (value) => value.toDecimalPlaces(0),
+  up: (value) => value.ceil(),
+  down: (value) => value.floor(),
+};
+
 export interface Program {
   schedule: string;
   quantities: CompiledStep[];
@@ -44,6 +52,8 @@ export interface Program {
   minimum: CompiledStep | null;
   /** Usage names the formulas read, so a missing input is an error and never a silent zero. */
   needs: UsageName[];
+  /** Set only by the proof gate, when the utility's own answers show rounding the book never states. */
+  rounding: Partial<Record<UsageName, RoundingMode>>;
 }
 
 export function compile(schedule: string, reading: Reading): Program {
@@ -68,7 +78,7 @@ export function compile(schedule: string, reading: Reading): Program {
   if (new Set(charges.map((charge) => charge.name)).size !== charges.length)
     throw new FormulaError("Two charges share a name");
   const minimum = reading.minimum[0] ? step(reading.minimum[0], false) : null;
-  return { schedule, quantities, charges, minimum, needs: [...needs] };
+  return { schedule, quantities, charges, minimum, needs: [...needs], rounding: {} };
 }
 
 export interface PricedBill {
@@ -83,7 +93,8 @@ export function price(program: Program, usage: Usage): PricedBill {
     const value = usage[name];
     if (value === undefined)
       throw new FormulaError(`${program.schedule} needs "${name}", which this bill does not have`);
-    names.set(name, new D(value));
+    const mode = program.rounding[name];
+    names.set(name, mode ? ROUND[mode](new D(value)) : new D(value));
   }
   const quantities = program.quantities.map(({ name, label, expr }) => {
     const value = evaluate(expr, names);
