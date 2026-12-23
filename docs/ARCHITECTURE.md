@@ -1,0 +1,83 @@
+# Architecture
+
+## The path from price book to credit
+
+```mermaid
+flowchart TD
+  P[Price book pages] --> A[Reader A: Codex]
+  P --> B[Reader B: Claude]
+  A --> C[Citation check]
+  B --> C
+  C --> D{Do they agree on every tested bill?}
+  D -- no --> E[Arbiter: Gemini rules on the smallest such bill]
+  E --> F[The wrong reader repairs its reading]
+  F --> C
+  D -- yes --> G{All 20 outside answers within a cent?}
+  G -- yes --> H[Proven program]
+  G -- no --> E
+  E -- blames the calculator --> I[Investigator proposes, code tests]
+  I --> J[Disputed or needs a person: no bill is judged]
+  H --> K[Check a bill]
+  K --> L[Find the mistake that gives the billed amount]
+  L --> M[Letter, numbers checked]
+  M --> N[A person approves]
+  N --> O[Open until the credit arrives]
+```
+
+In words: two vendors read the same pages. Code checks their quotes, compares their programs and compares both with the utility's calculator. Only a program that passes everything may judge a bill. Agents propose, and code or a person decides.
+
+## Parts
+
+| Part             | Folder           | Job                                                                                     |
+| ---------------- | ---------------- | --------------------------------------------------------------------------------------- |
+| Billing language | `src/tariff`     | Formulas with exact decimals. No loops, no input or output, no code execution           |
+| Sources          | `src/sources`    | Price book pages, calculator answers, New York bills and prices                         |
+| Models           | `src/models`     | One interface over three command line tools, with limits, retries, recording and replay |
+| Readers          | `src/readers`    | Find the pages, write the program, repair it when a citation fails                      |
+| Proof            | `src/proof`      | Smallest bill that splits two readings, and the gate                                    |
+| Agents           | `src/agents`     | Arbiter, investigator and the loop that connects them                                   |
+| Real bills       | `src/replay`     | Sort real charges into matches, price list suspects and single cases                    |
+| Cases            | `src/cases`      | Event log, cause, letter, approval and credit                                           |
+| Benchmark        | `src/bench`      | One model alone against the gated system                                                |
+| Website          | `app`, `src/web` | Pages, and replay of recorded answers                                                   |
+
+## The decision everything rests on
+
+`ProvenProgram` is a branded TypeScript type. Only `prove` in `src/proof/prove.ts` makes one, and it refuses to unless:
+
+- the two readings come from two different vendors,
+- the two programs agree on every bill that the search tries,
+- the program matches every outside answer within one cent. The gate refuses fewer than 8 answers. These proofs use 20 each.
+
+Code that checks a bill or writes a letter takes a `ProvenProgram`, so using an unproven reading there does not compile. A stored proof is not trusted: the website runs each proof again from the recorded answers.
+
+**What we considered instead:** letting a majority of models vote. It is simpler, but on Medium General Service both models agreed with each other and both got 4 of 20 held-out bills wrong. Agreement alone would have passed them.
+
+## When something fails
+
+| Failure                                                      | What happens                                                                                                      | Test                                |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| A model call hangs                                           | Stopped after 90 seconds with all its child processes, then tried again, up to 4 times                            | `src/models/cli.test.ts`            |
+| A model returns the wrong shape                              | It is told what was wrong and asked again, up to a limit                                                          | `src/models/ask.test.ts`            |
+| A vendor is down                                             | The third vendor reads instead. If an independent arbiter is then needed, the proof stops, because nobody is left | `src/agents/prove-schedule.test.ts` |
+| A quote is not on its page, or a number is not in a quote    | The reading is rejected and repaired, or the proof stops                                                          | `src/tariff/tariff.test.ts`         |
+| Both readers share a mistake                                 | The outside answers do not match, so there is no proof                                                            | `src/agents/prove-schedule.test.ts` |
+| The calculator rounds in a way the price book does not state | Accepted only if exactly one rounding rule fits every answer                                                      | `src/proof/prove.test.ts`           |
+| No single mistake gives the billed amount                    | The case stays unexplained and no letter is written                                                               | `src/cases/flow.test.ts`            |
+| A letter contains an invented number                         | Rejected once with the reason, then code writes the letter                                                        | `src/cases/flow.test.ts`            |
+| The server stops in the middle of a case                     | Finished steps are read from the log and the next step runs                                                       | `src/cases/flow.test.ts`            |
+| Two workers run one case, or a person clicks twice           | The log accepts each step number once                                                                             | `src/cases/flow.test.ts`            |
+
+## Data and privacy
+
+- A model never receives the account number. It sees `[ACCOUNT]`, and code puts the real number into the finished letter.
+- Text from price books and bills is data. A model can only return typed values, and a formula cannot do anything except arithmetic.
+- Every read and write of a case names its tenant. The website gives each visitor a tenant of their own.
+- The case log is the audit trail: who approved, when, and with which note.
+
+## Scale and cost
+
+- Reading 12 schedules took 60 model calls and 22.3 minutes of model time, once for each edition of the price book.
+- Checking a bill uses no model. On one laptop 100,000 bills on one schedule took 1.3 seconds.
+- One more schedule costs about 5 calls. Schedules are proven independently, so they can run side by side.
+- Cases use one table that only grows. The same SQL runs on SQLite and Postgres, and CI tests both.

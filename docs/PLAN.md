@@ -1,5 +1,7 @@
 # Build plan
 
+Written before the build. What changed since then is at the end.
+
 ## Goal
 
 An energy manager at a city or public agency pays thousands of electricity bills and cannot check them against the utility's price book. To The Cent reads the price book, proves its reading against outside answers, finds the bills that do not fit, and follows each refund until the credit arrives.
@@ -72,3 +74,10 @@ Runtime, package manager and test runner: Bun. Each pull request must pass type 
 | Innovation & Originality                   | Agents that must earn permission to advise; disagreement turned into one tiny example bill |
 | Real-World Utility & Scalability           | Real price book, real bills, cost per thousand bills, privacy and approval controls        |
 | Execution & Demo Clarity                   | One case followed from price book to closed credit, with no account needed                 |
+
+## What changed during the build
+
+- **A third outcome.** The plan had "proven" and "ask a person". Four of the twelve schedules turned out to have a calculator that disagrees with both readings. They end as `disputed`, with changes that code has tested against every calibration answer.
+- **The investigator has no tools of its own.** It proposes one change and code runs it. That gives the same evidence with less to attack.
+- **The New York bills cannot lead to a claim.** New York publishes no calculator, so nothing there is proven. Those bills use a separate result type.
+- **The MCP server was not built.** The website and the scripts cover the same steps.

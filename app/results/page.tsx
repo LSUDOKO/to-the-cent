@@ -65,7 +65,7 @@ export default async function Results() {
     <div className="gap-large">
       <header className="stack">
         <h1>
-          {ours.audit.accused} right bills accused out of {ours.audit.rightBills}
+          {ours.auditProven.accused} of the {ours.auditProven.rightBills} right bills it judged were accused
         </h1>
         <p>
           The same two models were scored twice: alone, using their first answer, and inside To The Cent. When To The
