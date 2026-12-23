@@ -55,7 +55,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "35.970000"
+     "total": "35.970000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "69.160000"
+      }
+     }
     },
     {
      "id": "sgs-01",
@@ -105,7 +111,19 @@
        "amount": "0.070000"
       }
      ],
-     "total": "106.880000"
+     "total": "106.880000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "157.512380"
+      },
+      "energyTwice": {
+       "total": "170.900000"
+      },
+      "oldPeak": {
+       "total": "106.880000"
+      }
+     }
     },
     {
      "id": "sgs-02",
@@ -155,7 +173,13 @@
        "amount": "0.070000"
       }
      ],
-     "total": "107.000000"
+     "total": "107.000000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "157.662000"
+      }
+     }
     },
     {
      "id": "sgs-03",
@@ -205,7 +229,19 @@
        "amount": "0.070000"
       }
      ],
-     "total": "107.110000"
+     "total": "107.110000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "157.801620"
+      },
+      "energyTwice": {
+       "total": "171.340000"
+      },
+      "oldPeak": {
+       "total": "107.110000"
+      }
+     }
     },
     {
      "id": "sgs-04",
@@ -255,7 +291,13 @@
        "amount": "0.020000"
       }
      ],
-     "total": "59.640000"
+     "total": "59.640000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "98.654000"
+      }
+     }
     },
     {
      "id": "sgs-05",
@@ -305,7 +347,19 @@
        "amount": "0.200000"
       }
      ],
-     "total": "235.360000"
+     "total": "235.360000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "334.795620"
+      },
+      "energyTwice": {
+       "total": "427.850000"
+      },
+      "oldPeak": {
+       "total": "235.360000"
+      }
+     }
     },
     {
      "id": "sgs-06",
@@ -355,7 +409,13 @@
        "amount": "0.020000"
       }
      ],
-     "total": "59.640000"
+     "total": "59.640000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "98.654000"
+      }
+     }
     },
     {
      "id": "sgs-07",
@@ -405,7 +465,19 @@
        "amount": "0.040000"
       }
      ],
-     "total": "83.670000"
+     "total": "83.670000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "128.596860"
+      },
+      "energyTwice": {
+       "total": "129.020000"
+      },
+      "oldPeak": {
+       "total": "83.670000"
+      }
+     }
     },
     {
      "id": "sgs-08",
@@ -455,7 +527,13 @@
        "amount": "0.110000"
       }
      ],
-     "total": "149.740000"
+     "total": "149.740000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "216.650000"
+      }
+     }
     },
     {
      "id": "sgs-09",
@@ -505,7 +583,19 @@
        "amount": "0.040000"
       }
      ],
-     "total": "82.960000"
+     "total": "82.960000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "127.709140"
+      },
+      "energyTwice": {
+       "total": "127.740000"
+      },
+      "oldPeak": {
+       "total": "82.960000"
+      }
+     }
     },
     {
      "id": "sgs-10",
@@ -555,7 +645,13 @@
        "amount": "0.040000"
       }
      ],
-     "total": "83.200000"
+     "total": "83.200000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "128.008380"
+      }
+     }
     },
     {
      "id": "sgs-11",
@@ -605,7 +701,19 @@
        "amount": "0.050000"
       }
      ],
-     "total": "89.350000"
+     "total": "89.350000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "135.678620"
+      },
+      "energyTwice": {
+       "total": "139.280000"
+      },
+      "oldPeak": {
+       "total": "89.350000"
+      }
+     }
     },
     {
      "id": "sgs-12",
@@ -655,7 +763,13 @@
        "amount": "0.020000"
       }
      ],
-     "total": "57.160000"
+     "total": "57.160000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "95.561980"
+      }
+     }
     },
     {
      "id": "sgs-13",
@@ -705,7 +819,19 @@
        "amount": "0.330000"
       }
      ],
-     "total": "363.610000"
+     "total": "363.610000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "511.779620"
+      },
+      "energyTwice": {
+       "total": "684.370000"
+      },
+      "oldPeak": {
+       "total": "363.610000"
+      }
+     }
     },
     {
      "id": "sgs-14",
@@ -755,7 +881,13 @@
        "amount": "0.140000"
       }
      ],
-     "total": "179.570000"
+     "total": "179.570000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "257.803980"
+      }
+     }
     },
     {
      "id": "sgs-15",
@@ -805,7 +937,19 @@
        "amount": "0.020000"
       }
      ],
-     "total": "59.640000"
+     "total": "59.640000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "98.654000"
+      },
+      "energyTwice": {
+       "total": "83.310000"
+      },
+      "oldPeak": {
+       "total": "59.640000"
+      }
+     }
     },
     {
      "id": "sgs-16",
@@ -855,7 +999,13 @@
        "amount": "0.060000"
       }
      ],
-     "total": "95.170000"
+     "total": "95.170000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "142.910000"
+      }
+     }
     },
     {
      "id": "sgs-17",
@@ -905,7 +1055,19 @@
        "amount": "0.320000"
       }
      ],
-     "total": "350.790000"
+     "total": "350.790000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "494.085220"
+      },
+      "energyTwice": {
+       "total": "658.700000"
+      },
+      "oldPeak": {
+       "total": "350.790000"
+      }
+     }
     },
     {
      "id": "sgs-18",
@@ -955,7 +1117,13 @@
        "amount": "0.140000"
       }
      ],
-     "total": "179.680000"
+     "total": "179.680000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "257.943600"
+      }
+     }
     },
     {
      "id": "sgs-19",
@@ -1005,7 +1173,19 @@
        "amount": "0.060000"
       }
      ],
-     "total": "99.900000"
+     "total": "99.900000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "148.804800"
+      },
+      "energyTwice": {
+       "total": "158.290000"
+      },
+      "oldPeak": {
+       "total": "99.900000"
+      }
+     }
     },
     {
      "id": "sgs-20",
@@ -1055,7 +1235,13 @@
        "amount": "0.130000"
       }
      ],
-     "total": "170.480000"
+     "total": "170.480000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "245.266280"
+      }
+     }
     },
     {
      "id": "sgs-21",
@@ -1105,7 +1291,19 @@
        "amount": "0.010000"
       }
      ],
-     "total": "42.950000"
+     "total": "42.950000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "77.867580"
+      },
+      "energyTwice": {
+       "total": "49.940000"
+      },
+      "oldPeak": {
+       "total": "42.950000"
+      }
+     }
     },
     {
      "id": "sgs-22",
@@ -1155,7 +1353,13 @@
        "amount": "0.050000"
       }
      ],
-     "total": "89.230000"
+     "total": "89.230000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "135.529000"
+      }
+     }
     },
     {
      "id": "sgs-23",
@@ -1205,7 +1409,19 @@
        "amount": "0.250000"
       }
      ],
-     "total": "282.180000"
+     "total": "282.180000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "399.389180"
+      },
+      "energyTwice": {
+       "total": "521.480000"
+      },
+      "oldPeak": {
+       "total": "282.180000"
+      }
+     }
     },
     {
      "id": "sgs-24",
@@ -1255,7 +1471,13 @@
        "amount": "0.070000"
       }
      ],
-     "total": "107.320000"
+     "total": "107.320000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "158.100860"
+      }
+     }
     },
     {
      "id": "sgs-25",
@@ -1305,7 +1527,19 @@
        "amount": "0.010000"
       }
      ],
-     "total": "50.170000"
+     "total": "50.170000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "86.854400"
+      },
+      "energyTwice": {
+       "total": "64.380000"
+      },
+      "oldPeak": {
+       "total": "50.170000"
+      }
+     }
     },
     {
      "id": "sgs-26",
@@ -1355,7 +1589,13 @@
        "amount": "0.150000"
       }
      ],
-     "total": "192.500000"
+     "total": "192.500000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "275.638000"
+      }
+     }
     },
     {
      "id": "sgs-27",
@@ -1405,7 +1645,19 @@
        "amount": "0.110000"
       }
      ],
-     "total": "145.370000"
+     "total": "145.370000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "210.605580"
+      },
+      "energyTwice": {
+       "total": "247.860000"
+      },
+      "oldPeak": {
+       "total": "145.370000"
+      }
+     }
     },
     {
      "id": "sgs-28",
@@ -1455,7 +1707,13 @@
        "amount": "0.110000"
       }
      ],
-     "total": "150.390000"
+     "total": "150.390000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "217.537720"
+      }
+     }
     },
     {
      "id": "sgs-29",
@@ -1505,7 +1763,19 @@
        "amount": "0.210000"
       }
      ],
-     "total": "248.180000"
+     "total": "248.180000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "352.490020"
+      },
+      "energyTwice": {
+       "total": "453.490000"
+      },
+      "oldPeak": {
+       "total": "248.180000"
+      }
+     }
     },
     {
      "id": "sgs-30",
@@ -1555,7 +1825,13 @@
        "amount": "0.040000"
       }
      ],
-     "total": "82.960000"
+     "total": "82.960000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "127.709140"
+      }
+     }
     },
     {
      "id": "sgs-31",
@@ -1605,7 +1881,19 @@
        "amount": "0.070000"
       }
      ],
-     "total": "107.420000"
+     "total": "107.420000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "158.250480"
+      },
+      "energyTwice": {
+       "total": "171.970000"
+      },
+      "oldPeak": {
+       "total": "107.420000"
+      }
+     }
     },
     {
      "id": "sgs-32",
@@ -1655,7 +1943,13 @@
        "amount": "0.220000"
       }
      ],
-     "total": "256.730000"
+     "total": "256.730000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "364.289620"
+      }
+     }
     },
     {
      "id": "sgs-33",
@@ -1705,7 +1999,19 @@
        "amount": "0.070000"
       }
      ],
-     "total": "107.320000"
+     "total": "107.320000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "158.100860"
+      },
+      "energyTwice": {
+       "total": "171.760000"
+      },
+      "oldPeak": {
+       "total": "107.320000"
+      }
+     }
     },
     {
      "id": "sgs-34",
@@ -1755,7 +2061,13 @@
        "amount": "0.030000"
       }
      ],
-     "total": "71.600000"
+     "total": "71.600000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "113.555620"
+      }
+     }
     },
     {
      "id": "sgs-35",
@@ -1805,7 +2117,19 @@
        "amount": "0.180000"
       }
      ],
-     "total": "213.880000"
+     "total": "213.880000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "305.152000"
+      },
+      "energyTwice": {
+       "total": "384.890000"
+      },
+      "oldPeak": {
+       "total": "213.880000"
+      }
+     }
     },
     {
      "id": "sgs-36",
@@ -1855,7 +2179,13 @@
        "amount": "0.020000"
       }
      ],
-     "total": "59.640000"
+     "total": "59.640000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "98.654000"
+      }
+     }
     },
     {
      "id": "sgs-37",
@@ -1905,7 +2235,19 @@
        "amount": "0.040000"
       }
      ],
-     "total": "83.430000"
+     "total": "83.430000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "128.297620"
+      },
+      "energyTwice": {
+       "total": "128.580000"
+      },
+      "oldPeak": {
+       "total": "83.430000"
+      }
+     }
     },
     {
      "id": "sgs-38",
@@ -1955,7 +2297,13 @@
        "amount": "0.020000"
       }
      ],
-     "total": "59.640000"
+     "total": "59.640000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "98.654000"
+      }
+     }
     },
     {
      "id": "sgs-39",
@@ -2005,7 +2353,19 @@
        "amount": "0.280000"
       }
      ],
-     "total": "316.480000"
+     "total": "316.480000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "church",
+       "total": "446.737200"
+      },
+      "energyTwice": {
+       "total": "590.100000"
+      },
+      "oldPeak": {
+       "total": "316.480000"
+      }
+     }
     }
    ]
   },
@@ -2065,7 +2425,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "120.220000"
+     "total": "120.220000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1436.380000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-01",
@@ -2119,7 +2485,19 @@
        "amount": "0.070000"
       }
      ],
-     "total": "198.220000"
+     "total": "198.220000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1480.945890"
+      },
+      "energyTwice": {
+       "total": "276.220000"
+      },
+      "oldPeak": {
+       "total": "894.400000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-02",
@@ -2173,7 +2551,13 @@
        "amount": "0.070000"
       }
      ],
-     "total": "631.350000"
+     "total": "631.350000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1481.016000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-03",
@@ -2227,7 +2611,19 @@
        "amount": "0.070000"
       }
      ],
-     "total": "1081.440000"
+     "total": "1081.440000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2504.096110"
+      },
+      "energyTwice": {
+       "total": "1159.700000"
+      },
+      "oldPeak": {
+       "total": "894.660000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-04",
@@ -2281,7 +2677,13 @@
        "amount": "0.090000"
       }
      ],
-     "total": "224.390000"
+     "total": "224.390000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1495.908000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-05",
@@ -2335,7 +2737,19 @@
        "amount": "2.420000"
       }
      ],
-     "total": "3868.110000"
+     "total": "3868.110000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "4096.260110"
+      },
+      "energyTwice": {
+       "total": "5901.880000"
+      },
+      "oldPeak": {
+       "total": "3515.100000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-06",
@@ -2389,7 +2803,13 @@
        "amount": "3.240000"
       }
      ],
-     "total": "4266.850000"
+     "total": "4266.850000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "4322.278290"
+      }
+     }
     },
     {
      "id": "mgs-secondary-07",
@@ -2443,7 +2863,19 @@
        "amount": "1.580000"
       }
      ],
-     "total": "2122.390000"
+     "total": "2122.390000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2630.423890"
+      },
+      "energyTwice": {
+       "total": "3453.440000"
+      },
+      "oldPeak": {
+       "total": "2122.390000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-08",
@@ -2497,7 +2929,13 @@
        "amount": "1.720000"
       }
      ],
-     "total": "2304.890000"
+     "total": "2304.890000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2602.894690"
+      }
+     }
     },
     {
      "id": "mgs-secondary-09",
@@ -2551,7 +2989,19 @@
        "amount": "0.210000"
       }
      ],
-     "total": "590.980000"
+     "total": "590.980000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1579.231200"
+      },
+      "energyTwice": {
+       "total": "841.000000"
+      },
+      "oldPeak": {
+       "total": "1066.420000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-10",
@@ -2605,7 +3055,13 @@
        "amount": "0.460000"
       }
      ],
-     "total": "853.790000"
+     "total": "853.790000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1748.791890"
+      }
+     }
     },
     {
      "id": "mgs-secondary-11",
@@ -2659,7 +3115,19 @@
        "amount": "0.660000"
       }
      ],
-     "total": "816.470000"
+     "total": "816.470000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1882.780000"
+      },
+      "energyTwice": {
+       "total": "1371.110000"
+      },
+      "oldPeak": {
+       "total": "816.470000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-12",
@@ -2713,7 +3181,13 @@
        "amount": "1.330000"
       }
      ],
-     "total": "2146.780000"
+     "total": "2146.780000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2354.026490"
+      }
+     }
     },
     {
      "id": "mgs-secondary-13",
@@ -2767,7 +3241,19 @@
        "amount": "0.140000"
       }
      ],
-     "total": "283.790000"
+     "total": "283.790000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1531.540690"
+      },
+      "energyTwice": {
+       "total": "402.020000"
+      },
+      "oldPeak": {
+       "total": "982.950000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-14",
@@ -2821,7 +3307,13 @@
        "amount": "1.300000"
       }
      ],
-     "total": "2106.870000"
+     "total": "2106.870000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2314.368110"
+      }
+     }
     },
     {
      "id": "mgs-secondary-15",
@@ -2875,7 +3367,19 @@
        "amount": "1.310000"
       }
      ],
-     "total": "2133.510000"
+     "total": "2133.510000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2447.473400"
+      },
+      "energyTwice": {
+       "total": "3239.510000"
+      },
+      "oldPeak": {
+       "total": "2371.230000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-16",
@@ -2929,7 +3433,13 @@
        "amount": "5.120000"
       }
      ],
-     "total": "5860.120000"
+     "total": "5860.120000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "5612.155110"
+      }
+     }
     },
     {
      "id": "mgs-secondary-17",
@@ -2983,7 +3493,19 @@
        "amount": "1.630000"
       }
      ],
-     "total": "2624.790000"
+     "total": "2624.790000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2823.948000"
+      },
+      "energyTwice": {
+       "total": "3992.900000"
+      },
+      "oldPeak": {
+       "total": "2624.790000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-18",
@@ -3037,7 +3559,13 @@
        "amount": "1.610000"
       }
      ],
-     "total": "2597.100000"
+     "total": "2597.100000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2814.564140"
+      }
+     }
     },
     {
      "id": "mgs-secondary-19",
@@ -3091,7 +3619,19 @@
        "amount": "1.120000"
       }
      ],
-     "total": "1824.010000"
+     "total": "1824.010000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2314.296500"
+      },
+      "energyTwice": {
+       "total": "2764.160000"
+      },
+      "oldPeak": {
+       "total": "1824.010000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-20",
@@ -3145,7 +3685,13 @@
        "amount": "0.310000"
       }
      ],
-     "total": "552.750000"
+     "total": "552.750000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1644.708000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-21",
@@ -3199,7 +3745,19 @@
        "amount": "0.390000"
       }
      ],
-     "total": "571.280000"
+     "total": "571.280000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1698.337310"
+      },
+      "energyTwice": {
+       "total": "896.750000"
+      },
+      "oldPeak": {
+       "total": "1274.910000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-22",
@@ -3253,7 +3811,13 @@
        "amount": "0.880000"
       }
      ],
-     "total": "1445.310000"
+     "total": "1445.310000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2151.295490"
+      }
+     }
     },
     {
      "id": "mgs-secondary-23",
@@ -3307,7 +3871,19 @@
        "amount": "3.240000"
       }
      ],
-     "total": "3742.870000"
+     "total": "3742.870000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "3631.104890"
+      },
+      "energyTwice": {
+       "total": "6469.760000"
+      },
+      "oldPeak": {
+       "total": "4208.210000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-24",
@@ -3361,7 +3937,13 @@
        "amount": "2.090000"
       }
      ],
-     "total": "3350.100000"
+     "total": "3350.100000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "3566.160110"
+      }
+     }
     },
     {
      "id": "mgs-secondary-25",
@@ -3415,7 +3997,19 @@
        "amount": "2.340000"
       }
      ],
-     "total": "3739.690000"
+     "total": "3739.690000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "3962.703660"
+      },
+      "energyTwice": {
+       "total": "5709.220000"
+      },
+      "oldPeak": {
+       "total": "3739.690000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-26",
@@ -3469,7 +4063,13 @@
        "amount": "2.420000"
       }
      ],
-     "total": "3868.020000"
+     "total": "3868.020000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "4137.100000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-27",
@@ -3523,7 +4123,19 @@
        "amount": "0.440000"
       }
      ],
-     "total": "1145.290000"
+     "total": "1145.290000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1874.225600"
+      },
+      "energyTwice": {
+       "total": "1660.960000"
+      },
+      "oldPeak": {
+       "total": "1332.070000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-28",
@@ -3577,7 +4189,13 @@
        "amount": "1.620000"
       }
      ],
-     "total": "2815.540000"
+     "total": "2815.540000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "3553.057000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-29",
@@ -3631,7 +4249,19 @@
        "amount": "1.580000"
       }
      ],
-     "total": "2122.570000"
+     "total": "2122.570000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2507.814110"
+      },
+      "energyTwice": {
+       "total": "3453.810000"
+      },
+      "oldPeak": {
+       "total": "2122.570000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-30",
@@ -3685,7 +4315,13 @@
        "amount": "1.870000"
       }
      ],
-     "total": "3013.290000"
+     "total": "3013.290000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "3233.220110"
+      }
+     }
     },
     {
      "id": "mgs-secondary-31",
@@ -3739,7 +4375,19 @@
        "amount": "0.380000"
       }
      ],
-     "total": "722.300000"
+     "total": "722.300000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1693.059500"
+      },
+      "energyTwice": {
+       "total": "1092.210000"
+      },
+      "oldPeak": {
+       "total": "722.300000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-32",
@@ -3793,7 +4441,13 @@
        "amount": "0.860000"
       }
      ],
-     "total": "1419.610000"
+     "total": "1419.610000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2142.292180"
+      }
+     }
     },
     {
      "id": "mgs-secondary-33",
@@ -3847,7 +4501,19 @@
        "amount": "0.950000"
       }
      ],
-     "total": "1562.600000"
+     "total": "1562.600000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2076.145890"
+      },
+      "energyTwice": {
+       "total": "2365.080000"
+      },
+      "oldPeak": {
+       "total": "1562.600000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-34",
@@ -3901,7 +4567,13 @@
        "amount": "2.780000"
       }
      ],
-     "total": "3689.840000"
+     "total": "3689.840000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "3910.550800"
+      }
+     }
     },
     {
      "id": "mgs-secondary-35",
@@ -3955,7 +4627,19 @@
        "amount": "0.140000"
       }
      ],
-     "total": "283.890000"
+     "total": "283.890000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1531.610800"
+      },
+      "energyTwice": {
+       "total": "402.210000"
+      },
+      "oldPeak": {
+       "total": "283.890000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-36",
@@ -4009,7 +4693,13 @@
        "amount": "2.970000"
       }
      ],
-     "total": "3431.540000"
+     "total": "3431.540000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "3567.859890"
+      }
+     }
     },
     {
      "id": "mgs-secondary-37",
@@ -4063,7 +4753,19 @@
        "amount": "1.100000"
       }
      ],
-     "total": "1796.070000"
+     "total": "1796.070000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2303.220110"
+      },
+      "energyTwice": {
+       "total": "2720.560000"
+      },
+      "oldPeak": {
+       "total": "1796.070000"
+      }
+     }
     },
     {
      "id": "mgs-secondary-38",
@@ -4117,7 +4819,13 @@
        "amount": "0.420000"
       }
      ],
-     "total": "722.960000"
+     "total": "722.960000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "1717.685910"
+      }
+     }
     },
     {
      "id": "mgs-secondary-39",
@@ -4171,7 +4879,19 @@
        "amount": "1.820000"
       }
      ],
-     "total": "2140.100000"
+     "total": "2140.100000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-secondary",
+       "total": "2786.745000"
+      },
+      "energyTwice": {
+       "total": "3665.360000"
+      },
+      "oldPeak": {
+       "total": "2140.100000"
+      }
+     }
     }
    ]
   },
@@ -4231,7 +4951,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "266.260000"
+     "total": "266.260000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1573.240000"
+      }
+     }
     },
     {
      "id": "mgs-primary-01",
@@ -4285,7 +5011,19 @@
        "amount": "0.065890"
       }
      ],
-     "total": "341.205890"
+     "total": "341.205890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1613.795890"
+      },
+      "energyTwice": {
+       "total": "416.161780"
+      },
+      "oldPeak": {
+       "total": "341.205890"
+      }
+     }
     },
     {
      "id": "mgs-primary-02",
@@ -4339,7 +5077,13 @@
        "amount": "0.066000"
       }
      ],
-     "total": "766.156000"
+     "total": "766.156000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1727.026000"
+      }
+     }
     },
     {
      "id": "mgs-primary-03",
@@ -4393,7 +5137,19 @@
        "amount": "0.066110"
       }
      ],
-     "total": "1207.776110"
+     "total": "1207.776110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2594.646110"
+      },
+      "energyTwice": {
+       "total": "1282.972220"
+      },
+      "oldPeak": {
+       "total": "1207.776110"
+      }
+     }
     },
     {
      "id": "mgs-primary-04",
@@ -4447,7 +5203,13 @@
        "amount": "0.088000"
       }
      ],
-     "total": "366.358000"
+     "total": "366.358000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1627.398000"
+      }
+     }
     },
     {
      "id": "mgs-primary-05",
@@ -4501,7 +5263,19 @@
        "amount": "2.420110"
       }
      ],
-     "total": "3885.310110"
+     "total": "3885.310110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "4043.430110"
+      },
+      "energyTwice": {
+       "total": "5795.210220"
+      },
+      "oldPeak": {
+       "total": "3533.480110"
+      }
+     }
     },
     {
      "id": "mgs-primary-06",
@@ -4555,7 +5329,13 @@
        "amount": "2.750110"
       }
      ],
-     "total": "3186.220110"
+     "total": "3186.220110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "3378.970110"
+      }
+     }
     },
     {
      "id": "mgs-primary-07",
@@ -4609,7 +5389,19 @@
        "amount": "0.277090"
       }
      ],
-     "total": "881.317090"
+     "total": "881.317090",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1743.777090"
+      },
+      "energyTwice": {
+       "total": "1196.494180"
+      },
+      "oldPeak": {
+       "total": "881.317090"
+      }
+     }
     },
     {
      "id": "mgs-primary-08",
@@ -4663,7 +5455,13 @@
        "amount": "1.760000"
       }
      ],
-     "total": "2884.600000"
+     "total": "2884.600000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "3033.640000"
+      }
+     }
     },
     {
      "id": "mgs-primary-09",
@@ -4717,7 +5515,19 @@
        "amount": "0.660110"
       }
      ],
-     "total": "1300.330110"
+     "total": "1300.330110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2092.670110"
+      },
+      "energyTwice": {
+       "total": "1897.850220"
+      },
+      "oldPeak": {
+       "total": "1300.330110"
+      }
+     }
     },
     {
      "id": "mgs-primary-10",
@@ -4771,7 +5581,13 @@
        "amount": "1.795200"
       }
      ],
-     "total": "2448.605200"
+     "total": "2448.605200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2791.265200"
+      }
+     }
     },
     {
      "id": "mgs-primary-11",
@@ -4825,7 +5641,19 @@
        "amount": "3.904890"
       }
      ],
-     "total": "4433.374890"
+     "total": "4433.374890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "4334.864890"
+      },
+      "energyTwice": {
+       "total": "7515.049780"
+      },
+      "oldPeak": {
+       "total": "4433.374890"
+      }
+     }
     },
     {
      "id": "mgs-primary-12",
@@ -4879,7 +5707,13 @@
        "amount": "0.744260"
       }
      ],
-     "total": "1346.064260"
+     "total": "1346.064260",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2031.304260"
+      }
+     }
     },
     {
      "id": "mgs-primary-13",
@@ -4933,7 +5767,19 @@
        "amount": "1.088890"
       }
      ],
-     "total": "2004.618890"
+     "total": "2004.618890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2375.418890"
+      },
+      "energyTwice": {
+       "total": "2990.417780"
+      },
+      "oldPeak": {
+       "total": "2004.618890"
+      }
+     }
     },
     {
      "id": "mgs-primary-14",
@@ -4987,7 +5833,13 @@
        "amount": "0.574970"
       }
      ],
-     "total": "1085.824970"
+     "total": "1085.824970",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1927.104970"
+      }
+     }
     },
     {
      "id": "mgs-primary-15",
@@ -5041,7 +5893,19 @@
        "amount": "1.958000"
       }
      ],
-     "total": "3184.788000"
+     "total": "3184.788000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "3362.958000"
+      },
+      "energyTwice": {
+       "total": "4730.006000"
+      },
+      "oldPeak": {
+       "total": "3184.788000"
+      }
+     }
     },
     {
      "id": "mgs-primary-16",
@@ -5095,7 +5959,13 @@
        "amount": "0.422400"
       }
      ],
-     "total": "741.542400"
+     "total": "741.542400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1833.212400"
+      }
+     }
     },
     {
      "id": "mgs-primary-17",
@@ -5149,7 +6019,19 @@
        "amount": "0.026510"
       }
      ],
-     "total": "296.406510"
+     "total": "296.406510",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1589.556510"
+      },
+      "energyTwice": {
+       "total": "326.573020"
+      },
+      "oldPeak": {
+       "total": "296.406510"
+      }
+     }
     },
     {
      "id": "mgs-primary-18",
@@ -5203,7 +6085,13 @@
        "amount": "0.994950"
       }
      ],
-     "total": "1721.114950"
+     "total": "1721.114950",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2185.584950"
+      }
+     }
     },
     {
      "id": "mgs-primary-19",
@@ -5257,7 +6145,19 @@
        "amount": "5.224890"
       }
      ],
-     "total": "5858.904890"
+     "total": "5858.904890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "5449.024890"
+      },
+      "energyTwice": {
+       "total": "9982.299780"
+      },
+      "oldPeak": {
+       "total": "5858.904890"
+      }
+     }
     },
     {
      "id": "mgs-primary-20",
@@ -5311,7 +6211,13 @@
        "amount": "0.766150"
       }
      ],
-     "total": "1379.296150"
+     "total": "1379.296150",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2157.926150"
+      }
+     }
     },
     {
      "id": "mgs-primary-21",
@@ -5365,7 +6271,19 @@
        "amount": "1.335290"
       }
      ],
-     "total": "2243.245290"
+     "total": "2243.245290",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2413.905290"
+      },
+      "energyTwice": {
+       "total": "3299.360580"
+      },
+      "oldPeak": {
+       "total": "2243.245290"
+      }
+     }
     },
     {
      "id": "mgs-primary-22",
@@ -5419,7 +6337,13 @@
        "amount": "1.402500"
       }
      ],
-     "total": "2519.612500"
+     "total": "2519.612500",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2945.632500"
+      }
+     }
     },
     {
      "id": "mgs-primary-23",
@@ -5473,7 +6397,19 @@
        "amount": "0.178090"
       }
      ],
-     "total": "643.758090"
+     "total": "643.758090",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1682.848090"
+      },
+      "energyTwice": {
+       "total": "846.336180"
+      },
+      "oldPeak": {
+       "total": "1151.888090"
+      }
+     }
     },
     {
      "id": "mgs-primary-24",
@@ -5527,7 +6463,13 @@
        "amount": "1.466630"
       }
      ],
-     "total": "2442.616630"
+     "total": "2442.616630",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2758.776630"
+      }
+     }
     },
     {
      "id": "mgs-primary-25",
@@ -5581,7 +6523,19 @@
        "amount": "1.155000"
       }
      ],
-     "total": "1463.615000"
+     "total": "1463.615000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2397.255000"
+      },
+      "energyTwice": {
+       "total": "2375.120000"
+      },
+      "oldPeak": {
+       "total": "1463.615000"
+      }
+     }
     },
     {
      "id": "mgs-primary-26",
@@ -5635,7 +6589,13 @@
        "amount": "4.620000"
       }
      ],
-     "total": "5205.630000"
+     "total": "5205.630000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "4869.280000"
+      }
+     }
     },
     {
      "id": "mgs-primary-27",
@@ -5689,7 +6649,19 @@
        "amount": "1.614030"
       }
      ],
-     "total": "2657.454030"
+     "total": "2657.454030",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2830.644030"
+      },
+      "energyTwice": {
+       "total": "3931.218060"
+      },
+      "oldPeak": {
+       "total": "2657.454030"
+      }
+     }
     },
     {
      "id": "mgs-primary-28",
@@ -5743,7 +6715,13 @@
        "amount": "1.815110"
       }
      ],
-     "total": "2176.465110"
+     "total": "2176.465110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2803.515110"
+      }
+     }
     },
     {
      "id": "mgs-primary-29",
@@ -5797,7 +6775,19 @@
        "amount": "1.666610"
       }
      ],
-     "total": "2953.306610"
+     "total": "2953.306610",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "3598.546610"
+      },
+      "energyTwice": {
+       "total": "4461.983220"
+      },
+      "oldPeak": {
+       "total": "2953.306610"
+      }
+     }
     },
     {
      "id": "mgs-primary-30",
@@ -5851,7 +6841,13 @@
        "amount": "0.112310"
       }
      ],
-     "total": "493.962310"
+     "total": "493.962310",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1642.362310"
+      }
+     }
     },
     {
      "id": "mgs-primary-31",
@@ -5905,7 +6901,19 @@
        "amount": "0.109450"
       }
      ],
-     "total": "390.749450"
+     "total": "390.749450",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1640.599450"
+      },
+      "energyTwice": {
+       "total": "484.978900"
+      },
+      "oldPeak": {
+       "total": "390.749450"
+      }
+     }
     },
     {
      "id": "mgs-primary-32",
@@ -5959,7 +6967,13 @@
        "amount": "0.809820"
       }
      ],
-     "total": "1445.629820"
+     "total": "1445.629820",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2071.649820"
+      }
+     }
     },
     {
      "id": "mgs-primary-33",
@@ -6013,7 +7027,19 @@
        "amount": "0.079200"
       }
      ],
-     "total": "406.319200"
+     "total": "406.319200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1621.989200"
+      },
+      "energyTwice": {
+       "total": "496.418400"
+      },
+      "oldPeak": {
+       "total": "1039.399200"
+      }
+     }
     },
     {
      "id": "mgs-primary-34",
@@ -6067,7 +7093,13 @@
        "amount": "2.745490"
       }
      ],
-     "total": "3630.345490"
+     "total": "3630.345490",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "3640.165490"
+      }
+     }
     },
     {
      "id": "mgs-primary-35",
@@ -6121,7 +7153,19 @@
        "amount": "0.613800"
       }
      ],
-     "total": "1697.473800"
+     "total": "1697.473800",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2592.253800"
+      },
+      "energyTwice": {
+       "total": "2395.637600"
+      },
+      "oldPeak": {
+       "total": "1697.473800"
+      }
+     }
     },
     {
      "id": "mgs-primary-36",
@@ -6175,7 +7219,13 @@
        "amount": "2.090000"
       }
      ],
-     "total": "3393.240000"
+     "total": "3393.240000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "3538.500000"
+      }
+     }
     },
     {
      "id": "mgs-primary-37",
@@ -6229,7 +7279,19 @@
        "amount": "0.178200"
       }
      ],
-     "total": "652.218200"
+     "total": "652.218200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1682.918200"
+      },
+      "energyTwice": {
+       "total": "854.906400"
+      },
+      "oldPeak": {
+       "total": "1152.018200"
+      }
+     }
     },
     {
      "id": "mgs-primary-38",
@@ -6283,7 +7345,13 @@
        "amount": "1.422960"
       }
      ],
-     "total": "2376.282960"
+     "total": "2376.282960",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2562.172960"
+      }
+     }
     },
     {
      "id": "mgs-primary-39",
@@ -6337,7 +7405,19 @@
        "amount": "0.610390"
       }
      ],
-     "total": "1227.110390"
+     "total": "1227.110390",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "1948.900390"
+      },
+      "energyTwice": {
+       "total": "1787.390780"
+      },
+      "oldPeak": {
+       "total": "1643.610390"
+      }
+     }
     }
    ]
   },
@@ -6393,7 +7473,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "72.230000"
+     "total": "72.230000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "154.180000"
+      }
+     }
     },
     {
      "id": "gs-tod-01",
@@ -6443,7 +7529,19 @@
        "amount": "0.065890"
       }
      ],
-     "total": "144.120550"
+     "total": "144.120550",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "240.670000"
+      },
+      "energyTwice": {
+       "total": "216.001100"
+      },
+      "oldPeak": {
+       "total": "144.120550"
+      }
+     }
     },
     {
      "id": "gs-tod-02",
@@ -6493,7 +7591,13 @@
        "amount": "0.066000"
       }
      ],
-     "total": "144.477880"
+     "total": "144.477880",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "614.370000"
+      }
+     }
     },
     {
      "id": "gs-tod-03",
@@ -6543,7 +7647,19 @@
        "amount": "0.066110"
       }
      ],
-     "total": "145.425210"
+     "total": "145.425210",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "996.540000"
+      },
+      "energyTwice": {
+       "total": "218.640420"
+      },
+      "oldPeak": {
+       "total": "145.425210"
+      }
+     }
     },
     {
      "id": "gs-tod-04",
@@ -6593,7 +7709,13 @@
        "amount": "0.220000"
       }
      ],
-     "total": "324.669600"
+     "total": "324.669600",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "414.620000"
+      }
+     }
     },
     {
      "id": "gs-tod-05",
@@ -6643,7 +7765,19 @@
        "amount": "2.200110"
       }
      ],
-     "total": "2993.113330"
+     "total": "2993.113330",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3522.770000"
+      },
+      "energyTwice": {
+       "total": "5913.986660"
+      },
+      "oldPeak": {
+       "total": "2993.113330"
+      }
+     }
     },
     {
      "id": "gs-tod-06",
@@ -6693,7 +7827,13 @@
        "amount": "1.547810"
       }
      ],
-     "total": "1966.687616"
+     "total": "1966.687616",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2493.230000"
+      }
+     }
     },
     {
      "id": "gs-tod-07",
@@ -6743,7 +7883,19 @@
        "amount": "1.418890"
       }
      ],
-     "total": "1843.387090"
+     "total": "1843.387090",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2479.130000"
+      },
+      "energyTwice": {
+       "total": "3614.554180"
+      },
+      "oldPeak": {
+       "total": "1843.387090"
+      }
+     }
     },
     {
      "id": "gs-tod-08",
@@ -6793,7 +7945,13 @@
        "amount": "1.980000"
       }
      ],
-     "total": "2319.786400"
+     "total": "2319.786400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2310.860000"
+      }
+     }
     },
     {
      "id": "gs-tod-09",
@@ -6843,7 +8001,19 @@
        "amount": "0.395890"
       }
      ],
-     "total": "596.499950"
+     "total": "596.499950",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "690.760000"
+      },
+      "energyTwice": {
+       "total": "1120.759900"
+      },
+      "oldPeak": {
+       "total": "596.499950"
+      }
+     }
     },
     {
      "id": "gs-tod-10",
@@ -6893,7 +8063,13 @@
        "amount": "2.188890"
       }
      ],
-     "total": "2950.635690"
+     "total": "2950.635690",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3509.530000"
+      }
+     }
     },
     {
      "id": "gs-tod-11",
@@ -6943,7 +8119,19 @@
        "amount": "0.739090"
       }
      ],
-     "total": "747.548926"
+     "total": "747.548926",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1027.360000"
+      },
+      "energyTwice": {
+       "total": "1422.847852"
+      },
+      "oldPeak": {
+       "total": "747.548926"
+      }
+     }
     },
     {
      "id": "gs-tod-12",
@@ -6993,7 +8181,13 @@
        "amount": "1.636140"
       }
      ],
-     "total": "1727.733445"
+     "total": "1727.733445",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2631.630000"
+      }
+     }
     },
     {
      "id": "gs-tod-13",
@@ -7043,7 +8237,19 @@
        "amount": "0.874500"
       }
      ],
-     "total": "959.861910"
+     "total": "959.861910",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1554.490000"
+      },
+      "energyTwice": {
+       "total": "1847.493820"
+      },
+      "oldPeak": {
+       "total": "959.861910"
+      }
+     }
     },
     {
      "id": "gs-tod-14",
@@ -7093,7 +8299,13 @@
        "amount": "2.189000"
       }
      ],
-     "total": "2405.623020"
+     "total": "2405.623020",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3509.660000"
+      }
+     }
     },
     {
      "id": "gs-tod-15",
@@ -7143,7 +8355,19 @@
        "amount": "0.257400"
       }
      ],
-     "total": "294.811732"
+     "total": "294.811732",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "705.110000"
+      },
+      "energyTwice": {
+       "total": "517.403464"
+      },
+      "oldPeak": {
+       "total": "294.811732"
+      }
+     }
     },
     {
      "id": "gs-tod-16",
@@ -7193,7 +8417,13 @@
        "amount": "1.990010"
       }
      ],
-     "total": "2512.233412"
+     "total": "2512.233412",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3185.750000"
+      }
+     }
     },
     {
      "id": "gs-tod-17",
@@ -7243,7 +8473,19 @@
        "amount": "1.848000"
       }
      ],
-     "total": "2185.330640"
+     "total": "2185.330640",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2970.130000"
+      },
+      "energyTwice": {
+       "total": "4298.411280"
+      },
+      "oldPeak": {
+       "total": "2185.330640"
+      }
+     }
     },
     {
      "id": "gs-tod-18",
@@ -7293,7 +8535,13 @@
        "amount": "1.415150"
       }
      ],
-     "total": "1413.867877"
+     "total": "1413.867877",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2285.460000"
+      }
+     }
     },
     {
      "id": "gs-tod-19",
@@ -7343,7 +8591,19 @@
        "amount": "2.056230"
       }
      ],
-     "total": "2467.125951"
+     "total": "2467.125951",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3289.550000"
+      },
+      "energyTwice": {
+       "total": "4862.031903"
+      },
+      "oldPeak": {
+       "total": "2467.125951"
+      }
+     }
     },
     {
      "id": "gs-tod-20",
@@ -7393,7 +8653,13 @@
        "amount": "1.724580"
       }
      ],
-     "total": "1873.346604"
+     "total": "1873.346604",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2770.140000"
+      }
+     }
     },
     {
      "id": "gs-tod-21",
@@ -7443,7 +8709,19 @@
        "amount": "1.707420"
       }
      ],
-     "total": "2154.073156"
+     "total": "2154.073156",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2752.780000"
+      },
+      "energyTwice": {
+       "total": "4235.906311"
+      },
+      "oldPeak": {
+       "total": "2154.073156"
+      }
+     }
     },
     {
      "id": "gs-tod-22",
@@ -7493,7 +8771,13 @@
        "amount": "0.328350"
       }
      ],
-     "total": "351.799453"
+     "total": "351.799453",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "585.330000"
+      }
+     }
     },
     {
      "id": "gs-tod-23",
@@ -7543,7 +8827,19 @@
        "amount": "0.572000"
       }
      ],
-     "total": "541.154960"
+     "total": "541.154960",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "967.170000"
+      },
+      "energyTwice": {
+       "total": "1010.069920"
+      },
+      "oldPeak": {
+       "total": "541.154960"
+      }
+     }
     },
     {
      "id": "gs-tod-24",
@@ -7593,7 +8889,13 @@
        "amount": "1.437260"
       }
      ],
-     "total": "1878.121167"
+     "total": "1878.121167",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2320.090000"
+      }
+     }
     },
     {
      "id": "gs-tod-25",
@@ -7643,7 +8945,19 @@
        "amount": "0.220000"
       }
      ],
-     "total": "281.109600"
+     "total": "281.109600",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "414.620000"
+      },
+      "energyTwice": {
+       "total": "489.979200"
+      },
+      "oldPeak": {
+       "total": "281.109600"
+      }
+     }
     },
     {
      "id": "gs-tod-26",
@@ -7693,7 +9007,13 @@
        "amount": "2.144560"
       }
      ],
-     "total": "2949.611781"
+     "total": "2949.611781",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3427.940000"
+      }
+     }
     },
     {
      "id": "gs-tod-27",
@@ -7743,7 +9063,19 @@
        "amount": "1.254000"
       }
      ],
-     "total": "1346.819720"
+     "total": "1346.819720",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2199.020000"
+      },
+      "energyTwice": {
+       "total": "2621.419440"
+      },
+      "oldPeak": {
+       "total": "1346.819720"
+      }
+     }
     },
     {
      "id": "gs-tod-28",
@@ -7793,7 +9125,13 @@
        "amount": "0.277200"
       }
      ],
-     "total": "355.551096"
+     "total": "355.551096",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "754.020000"
+      }
+     }
     },
     {
      "id": "gs-tod-29",
@@ -7843,7 +9181,19 @@
        "amount": "0.957000"
       }
      ],
-     "total": "1058.839260"
+     "total": "1058.839260",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1694.620000"
+      },
+      "energyTwice": {
+       "total": "2045.448520"
+      },
+      "oldPeak": {
+       "total": "1058.839260"
+      }
+     }
     },
     {
      "id": "gs-tod-30",
@@ -7893,7 +9243,13 @@
        "amount": "0.660000"
       }
      ],
-     "total": "637.878800"
+     "total": "637.878800",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "816.470000"
+      }
+     }
     },
     {
      "id": "gs-tod-31",
@@ -7943,7 +9299,19 @@
        "amount": "0.178310"
       }
      ],
-     "total": "272.761606"
+     "total": "272.761606",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "518.090000"
+      },
+      "energyTwice": {
+       "total": "473.273212"
+      },
+      "oldPeak": {
+       "total": "272.761606"
+      }
+     }
     },
     {
      "id": "gs-tod-32",
@@ -7993,7 +9361,13 @@
        "amount": "1.056110"
       }
      ],
-     "total": "1407.573410"
+     "total": "1407.573410",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1727.010000"
+      }
+     }
     },
     {
      "id": "gs-tod-33",
@@ -8043,7 +9417,19 @@
        "amount": "4.345000"
       }
      ],
-     "total": "4739.737100"
+     "total": "4739.737100",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "4988.290000"
+      },
+      "energyTwice": {
+       "total": "9407.254200"
+      },
+      "oldPeak": {
+       "total": "4739.737100"
+      }
+     }
     },
     {
      "id": "gs-tod-34",
@@ -8093,7 +9479,13 @@
        "amount": "0.659890"
       }
      ],
-     "total": "612.921470"
+     "total": "612.921470",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1105.170000"
+      }
+     }
     },
     {
      "id": "gs-tod-35",
@@ -8143,7 +9535,19 @@
        "amount": "0.744260"
       }
      ],
-     "total": "784.093427"
+     "total": "784.093427",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1247.500000"
+      },
+      "energyTwice": {
+       "total": "1495.966854"
+      },
+      "oldPeak": {
+       "total": "784.093427"
+      }
+     }
     },
     {
      "id": "gs-tod-36",
@@ -8193,7 +9597,13 @@
        "amount": "0.685410"
       }
      ],
-     "total": "832.861984"
+     "total": "832.861984",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1142.710000"
+      }
+     }
     },
     {
      "id": "gs-tod-37",
@@ -8243,7 +9653,19 @@
        "amount": "1.429890"
       }
      ],
-     "total": "1296.150070"
+     "total": "1296.150070",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1688.110000"
+      },
+      "energyTwice": {
+       "total": "2520.060140"
+      },
+      "oldPeak": {
+       "total": "1296.150070"
+      }
+     }
     },
     {
      "id": "gs-tod-38",
@@ -8293,7 +9715,13 @@
        "amount": "0.079310"
       }
      ],
-     "total": "165.804786"
+     "total": "165.804786",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "273.540000"
+      }
+     }
     },
     {
      "id": "gs-tod-39",
@@ -8343,7 +9771,19 @@
        "amount": "0.722370"
       }
      ],
-     "total": "998.974797"
+     "total": "998.974797",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1213.090000"
+      },
+      "energyTwice": {
+       "total": "1925.709593"
+      },
+      "oldPeak": {
+       "total": "998.974797"
+      }
+     }
     }
    ]
   },
@@ -8399,7 +9839,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "1436.380000"
+     "total": "1436.380000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "408.880000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-01",
@@ -8449,7 +9895,19 @@
        "amount": "0.065890"
       }
      ],
-     "total": "11301.745890"
+     "total": "11301.745890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "495.370000"
+      },
+      "energyTwice": {
+       "total": "11346.311780"
+      },
+      "oldPeak": {
+       "total": "11301.745890"
+      }
+     }
     },
     {
      "id": "lgs-secondary-02",
@@ -8499,7 +9957,13 @@
        "amount": "0.066000"
       }
      ],
-     "total": "11301.816000"
+     "total": "11301.816000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "4137.720000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-03",
@@ -8549,7 +10013,19 @@
        "amount": "0.066110"
       }
      ],
-     "total": "19015.316110"
+     "total": "19015.316110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "7788.540000"
+      },
+      "energyTwice": {
+       "total": "18814.512220"
+      },
+      "oldPeak": {
+       "total": "19015.316110"
+      }
+     }
     },
     {
      "id": "lgs-secondary-04",
@@ -8599,7 +10075,13 @@
        "amount": "0.880000"
       }
      ],
-     "total": "11852.380000"
+     "total": "11852.380000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1450.640000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-05",
@@ -8649,7 +10131,19 @@
        "amount": "19.800110"
       }
      ],
-     "total": "34204.080110"
+     "total": "34204.080110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "31149.970000"
+      },
+      "energyTwice": {
+       "total": "45979.810220"
+      },
+      "oldPeak": {
+       "total": "34204.080110"
+      }
+     }
     },
     {
      "id": "lgs-secondary-06",
@@ -8699,7 +10193,13 @@
        "amount": "18.190700"
       }
      ],
-     "total": "31540.110700"
+     "total": "31540.110700",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "28658.950000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-07",
@@ -8749,7 +10249,19 @@
        "amount": "5.656090"
       }
      ],
-     "total": "23655.496090"
+     "total": "23655.496090",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "14041.000000"
+      },
+      "energyTwice": {
+       "total": "25946.572180"
+      },
+      "oldPeak": {
+       "total": "23655.496090"
+      }
+     }
     },
     {
      "id": "lgs-secondary-08",
@@ -8799,7 +10311,13 @@
        "amount": "44.385000"
       }
      ],
-     "total": "48704.565000"
+     "total": "48704.565000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "50317.940000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-09",
@@ -8849,7 +10367,19 @@
        "amount": "7.414000"
       }
      ],
-     "total": "12118.364000"
+     "total": "12118.364000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "11707.230000"
+      },
+      "energyTwice": {
+       "total": "17132.928000"
+      },
+      "oldPeak": {
+       "total": "12118.364000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-10",
@@ -8899,7 +10429,13 @@
        "amount": "5.794800"
       }
      ],
-     "total": "22439.874800"
+     "total": "22439.874800",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "14383.490000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-11",
@@ -8949,7 +10485,19 @@
        "amount": "18.205000"
       }
      ],
-     "total": "19294.245000"
+     "total": "19294.245000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "20679.340000"
+      },
+      "energyTwice": {
+       "total": "31607.440000"
+      },
+      "oldPeak": {
+       "total": "19294.245000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-12",
@@ -8999,7 +10547,13 @@
        "amount": "4.928000"
       }
      ],
-     "total": "6754.128000"
+     "total": "6754.128000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "6457.030000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-13",
@@ -9049,7 +10603,19 @@
        "amount": "12.105170"
       }
      ],
-     "total": "21061.015170"
+     "total": "21061.015170",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "19094.580000"
+      },
+      "energyTwice": {
+       "total": "28245.970340"
+      },
+      "oldPeak": {
+       "total": "21061.015170"
+      }
+     }
     },
     {
      "id": "lgs-secondary-14",
@@ -9099,7 +10665,13 @@
        "amount": "2.692470"
       }
      ],
-     "total": "13078.262470"
+     "total": "13078.262470",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "4300.940000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-15",
@@ -9149,7 +10721,19 @@
        "amount": "2.425390"
       }
      ],
-     "total": "12897.625390"
+     "total": "12897.625390",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "4188.530000"
+      },
+      "energyTwice": {
+       "total": "14538.070780"
+      },
+      "oldPeak": {
+       "total": "16866.865390"
+      }
+     }
     },
     {
      "id": "lgs-secondary-16",
@@ -9199,7 +10783,13 @@
        "amount": "15.070000"
       }
      ],
-     "total": "26073.940000"
+     "total": "26073.940000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "23725.070000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-17",
@@ -9249,7 +10839,19 @@
        "amount": "28.054400"
       }
      ],
-     "total": "37413.614400"
+     "total": "37413.614400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "36433.830000"
+      },
+      "energyTwice": {
+       "total": "54976.848800"
+      },
+      "oldPeak": {
+       "total": "37413.614400"
+      }
+     }
     },
     {
      "id": "lgs-secondary-18",
@@ -9299,7 +10901,13 @@
        "amount": "16.417500"
       }
      ],
-     "total": "26657.987500"
+     "total": "26657.987500",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "25872.120000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-19",
@@ -9349,7 +10957,19 @@
        "amount": "19.414890"
       }
      ],
-     "total": "24388.704890"
+     "total": "24388.704890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "22049.080000"
+      },
+      "energyTwice": {
+       "total": "37520.229780"
+      },
+      "oldPeak": {
+       "total": "24388.704890"
+      }
+     }
     },
     {
      "id": "lgs-secondary-20",
@@ -9399,7 +11019,13 @@
        "amount": "4.857490"
       }
      ],
-     "total": "20332.787490"
+     "total": "20332.787490",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "12068.310000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-21",
@@ -9449,7 +11075,19 @@
        "amount": "1.801800"
       }
      ],
-     "total": "12475.851800"
+     "total": "12475.851800",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "4520.050000"
+      },
+      "energyTwice": {
+       "total": "13694.523600"
+      },
+      "oldPeak": {
+       "total": "17897.751800"
+      }
+     }
     },
     {
      "id": "lgs-secondary-22",
@@ -9499,7 +11137,13 @@
        "amount": "11.299310"
       }
      ],
-     "total": "15196.359310"
+     "total": "15196.359310",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "14715.580000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-23",
@@ -9549,7 +11193,19 @@
        "amount": "13.101000"
       }
      ],
-     "total": "25621.961000"
+     "total": "25621.961000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "22319.540000"
+      },
+      "energyTwice": {
+       "total": "34257.932000"
+      },
+      "oldPeak": {
+       "total": "25621.961000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-24",
@@ -9599,7 +11255,13 @@
        "amount": "12.034110"
       }
      ],
-     "total": "19539.834110"
+     "total": "19539.834110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "18959.460000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-25",
@@ -9649,7 +11311,19 @@
        "amount": "18.212370"
       }
      ],
-     "total": "29877.042370"
+     "total": "29877.042370",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "28693.090000"
+      },
+      "energyTwice": {
+       "total": "41949.704740"
+      },
+      "oldPeak": {
+       "total": "29877.042370"
+      }
+     }
     },
     {
      "id": "lgs-secondary-26",
@@ -9699,7 +11373,13 @@
        "amount": "17.765000"
       }
      ],
-     "total": "23272.785000"
+     "total": "23272.785000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "20181.210000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-27",
@@ -9749,7 +11429,19 @@
        "amount": "14.748690"
       }
      ],
-     "total": "19779.998690"
+     "total": "19779.998690",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "19186.810000"
+      },
+      "energyTwice": {
+       "total": "28998.447380"
+      },
+      "oldPeak": {
+       "total": "19779.998690"
+      }
+     }
     },
     {
      "id": "lgs-secondary-28",
@@ -9799,7 +11491,13 @@
        "amount": "10.988890"
       }
      ],
-     "total": "21533.608890"
+     "total": "21533.608890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "18732.470000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-29",
@@ -9849,7 +11547,19 @@
        "amount": "12.249050"
       }
      ],
-     "total": "20053.489050"
+     "total": "20053.489050",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "19252.410000"
+      },
+      "energyTwice": {
+       "total": "28174.628100"
+      },
+      "oldPeak": {
+       "total": "20053.489050"
+      }
+     }
     },
     {
      "id": "lgs-secondary-30",
@@ -9899,7 +11609,13 @@
        "amount": "28.380110"
       }
      ],
-     "total": "31229.940110"
+     "total": "31229.940110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "32214.670000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-31",
@@ -9949,7 +11665,19 @@
        "amount": "39.820000"
       }
      ],
-     "total": "41954.620000"
+     "total": "41954.620000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "45149.860000"
+      },
+      "energyTwice": {
+       "total": "68887.420000"
+      },
+      "oldPeak": {
+       "total": "41954.620000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-32",
@@ -9999,7 +11727,13 @@
        "amount": "8.536000"
       }
      ],
-     "total": "13920.696000"
+     "total": "13920.696000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "13468.480000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-33",
@@ -10049,7 +11783,19 @@
        "amount": "15.158000"
       }
      ],
-     "total": "26235.768000"
+     "total": "26235.768000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "23863.200000"
+      },
+      "energyTwice": {
+       "total": "35260.476000"
+      },
+      "oldPeak": {
+       "total": "26235.768000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-34",
@@ -10099,7 +11845,13 @@
        "amount": "11.659890"
       }
      ],
-     "total": "12534.919890"
+     "total": "12534.919890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "13269.580000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-35",
@@ -10149,7 +11901,19 @@
        "amount": "5.907000"
       }
      ],
-     "total": "13042.777000"
+     "total": "13042.777000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "10101.520000"
+      },
+      "energyTwice": {
+       "total": "17038.064000"
+      },
+      "oldPeak": {
+       "total": "18935.257000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-36",
@@ -10199,7 +11963,13 @@
        "amount": "4.323000"
       }
      ],
-     "total": "18129.883000"
+     "total": "18129.883000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "10756.360000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-37",
@@ -10249,7 +12019,19 @@
        "amount": "10.288190"
       }
      ],
-     "total": "16783.538190"
+     "total": "16783.538190",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "16238.930000"
+      },
+      "energyTwice": {
+       "total": "23742.096380"
+      },
+      "oldPeak": {
+       "total": "16783.538190"
+      }
+     }
     },
     {
      "id": "lgs-secondary-38",
@@ -10299,7 +12081,13 @@
        "amount": "0.994840"
       }
      ],
-     "total": "9720.374840"
+     "total": "9720.374840",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1637.520000"
+      }
+     }
     },
     {
      "id": "lgs-secondary-39",
@@ -10349,7 +12137,19 @@
        "amount": "13.992000"
       }
      ],
-     "total": "22950.992000"
+     "total": "22950.992000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "22032.910000"
+      },
+      "energyTwice": {
+       "total": "32210.084000"
+      },
+      "oldPeak": {
+       "total": "22950.992000"
+      }
+     }
     }
    ]
   },
@@ -10405,7 +12205,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "10626.040000"
+     "total": "10626.040000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "549.480000"
+      }
+     }
     },
     {
      "id": "lgs-primary-01",
@@ -10455,7 +12261,19 @@
        "amount": "0.065890"
       }
      ],
-     "total": "10666.595890"
+     "total": "10666.595890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "632.755890"
+      },
+      "energyTwice": {
+       "total": "10707.141780"
+      },
+      "oldPeak": {
+       "total": "14061.395890"
+      }
+     }
     },
     {
      "id": "lgs-primary-02",
@@ -10505,7 +12323,13 @@
        "amount": "0.066000"
       }
      ],
-     "total": "9346.466000"
+     "total": "9346.466000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "4206.446000"
+      }
+     }
     },
     {
      "id": "lgs-primary-03",
@@ -10555,7 +12379,19 @@
        "amount": "0.066110"
       }
      ],
-     "total": "17456.326110"
+     "total": "17456.326110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "7788.476110"
+      },
+      "energyTwice": {
+       "total": "17497.012220"
+      },
+      "oldPeak": {
+       "total": "15758.926110"
+      }
+     }
     },
     {
      "id": "lgs-primary-04",
@@ -10605,7 +12441,13 @@
        "amount": "0.880000"
       }
      ],
-     "total": "11167.640000"
+     "total": "11167.640000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "1550.440000"
+      }
+     }
     },
     {
      "id": "lgs-primary-05",
@@ -10655,7 +12497,19 @@
        "amount": "19.800110"
       }
      ],
-     "total": "29601.710110"
+     "total": "29601.710110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "30234.970110"
+      },
+      "energyTwice": {
+       "total": "41787.780220"
+      },
+      "oldPeak": {
+       "total": "29601.710110"
+      }
+     }
     },
     {
      "id": "lgs-primary-06",
@@ -10705,7 +12559,13 @@
        "amount": "2.123330"
       }
      ],
-     "total": "3804.193330"
+     "total": "3804.193330",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "3439.483330"
+      }
+     }
     },
     {
      "id": "lgs-primary-07",
@@ -10755,7 +12615,19 @@
        "amount": "3.648150"
       }
      ],
-     "total": "12871.308150"
+     "total": "12871.308150",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "5734.018150"
+      },
+      "energyTwice": {
+       "total": "15116.586300"
+      },
+      "oldPeak": {
+       "total": "12871.308150"
+      }
+     }
     },
     {
      "id": "lgs-primary-08",
@@ -10805,7 +12677,13 @@
        "amount": "40.150110"
       }
      ],
-     "total": "38920.010110"
+     "total": "38920.010110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "43576.180110"
+      }
+     }
     },
     {
      "id": "lgs-primary-09",
@@ -10855,7 +12733,19 @@
        "amount": "2.464000"
       }
      ],
-     "total": "4315.614000"
+     "total": "4315.614000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "3951.934000"
+      },
+      "energyTwice": {
+       "total": "5643.498000"
+      },
+      "oldPeak": {
+       "total": "4315.614000"
+      }
+     }
     },
     {
      "id": "lgs-primary-10",
@@ -10905,7 +12795,13 @@
        "amount": "3.957690"
       }
      ],
-     "total": "6649.417690"
+     "total": "6649.417690",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "6202.187690"
+      }
+     }
     },
     {
      "id": "lgs-primary-11",
@@ -10955,7 +12851,19 @@
        "amount": "0.818400"
       }
      ],
-     "total": "11129.728400"
+     "total": "11129.728400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "2180.098400"
+      },
+      "energyTwice": {
+       "total": "11633.416800"
+      },
+      "oldPeak": {
+       "total": "11129.728400"
+      }
+     }
     },
     {
      "id": "lgs-primary-12",
@@ -11005,7 +12913,13 @@
        "amount": "25.409890"
       }
      ],
-     "total": "26264.669890"
+     "total": "26264.669890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "27657.609890"
+      }
+     }
     },
     {
      "id": "lgs-primary-13",
@@ -11055,7 +12969,19 @@
        "amount": "5.544110"
       }
      ],
-     "total": "8700.804110"
+     "total": "8700.804110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "8621.584110"
+      },
+      "energyTwice": {
+       "total": "12037.518220"
+      },
+      "oldPeak": {
+       "total": "8700.804110"
+      }
+     }
     },
     {
      "id": "lgs-primary-14",
@@ -11105,7 +13031,13 @@
        "amount": "8.976550"
       }
      ],
-     "total": "16150.696550"
+     "total": "16150.696550",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "13793.156550"
+      }
+     }
     },
     {
      "id": "lgs-primary-15",
@@ -11155,7 +13087,19 @@
        "amount": "28.512000"
       }
      ],
-     "total": "35076.642000"
+     "total": "35076.642000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "35670.952000"
+      },
+      "energyTwice": {
+       "total": "51285.414000"
+      },
+      "oldPeak": {
+       "total": "35076.642000"
+      }
+     }
     },
     {
      "id": "lgs-primary-16",
@@ -11205,7 +13149,13 @@
        "amount": "35.145110"
       }
      ],
-     "total": "35556.755110"
+     "total": "35556.755110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "38171.055110"
+      }
+     }
     },
     {
      "id": "lgs-primary-17",
@@ -11255,7 +13205,19 @@
        "amount": "5.682600"
       }
      ],
-     "total": "20498.102600"
+     "total": "20498.102600",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "13852.112600"
+      },
+      "energyTwice": {
+       "total": "23750.305200"
+      },
+      "oldPeak": {
+       "total": "20498.102600"
+      }
+     }
     },
     {
      "id": "lgs-primary-18",
@@ -11305,7 +13267,13 @@
        "amount": "19.184110"
       }
      ],
-     "total": "30637.084110"
+     "total": "30637.084110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "29301.064110"
+      }
+     }
     },
     {
      "id": "lgs-primary-19",
@@ -11355,7 +13323,19 @@
        "amount": "7.898000"
       }
      ],
-     "total": "15486.898000"
+     "total": "15486.898000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "12190.368000"
+      },
+      "energyTwice": {
+       "total": "20347.766000"
+      },
+      "oldPeak": {
+       "total": "15486.898000"
+      }
+     }
     },
     {
      "id": "lgs-primary-20",
@@ -11405,7 +13385,13 @@
        "amount": "21.401710"
       }
      ],
-     "total": "26438.211710"
+     "total": "26438.211710",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "26829.251710"
+      }
+     }
     },
     {
      "id": "lgs-primary-21",
@@ -11455,7 +13441,19 @@
        "amount": "10.163890"
       }
      ],
-     "total": "16881.453890"
+     "total": "16881.453890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "15625.703890"
+      },
+      "energyTwice": {
+       "total": "23136.867780"
+      },
+      "oldPeak": {
+       "total": "21879.353890"
+      }
+     }
     },
     {
      "id": "lgs-primary-22",
@@ -11505,7 +13503,13 @@
        "amount": "17.951890"
       }
      ],
-     "total": "21674.611890"
+     "total": "21674.611890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "22539.501890"
+      }
+     }
     },
     {
      "id": "lgs-primary-23",
@@ -11555,7 +13559,19 @@
        "amount": "4.600200"
       }
      ],
-     "total": "16663.460200"
+     "total": "16663.460200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "11254.810200"
+      },
+      "energyTwice": {
+       "total": "19324.930400"
+      },
+      "oldPeak": {
+       "total": "17116.100200"
+      }
+     }
     },
     {
      "id": "lgs-primary-24",
@@ -11605,7 +13621,13 @@
        "amount": "12.499190"
       }
      ],
-     "total": "19110.839190"
+     "total": "19110.839190",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "19189.969190"
+      }
+     }
     },
     {
      "id": "lgs-primary-25",
@@ -11655,7 +13677,19 @@
        "amount": "5.164500"
       }
      ],
-     "total": "10221.154500"
+     "total": "10221.154500",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "8697.954500"
+      },
+      "energyTwice": {
+       "total": "12890.449000"
+      },
+      "oldPeak": {
+       "total": "10221.154500"
+      }
+     }
     },
     {
      "id": "lgs-primary-26",
@@ -11705,7 +13739,13 @@
        "amount": "7.414000"
       }
      ],
-     "total": "15189.014000"
+     "total": "15189.014000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "11456.584000"
+      }
+     }
     },
     {
      "id": "lgs-primary-27",
@@ -11755,7 +13795,19 @@
        "amount": "10.178960"
       }
      ],
-     "total": "16513.528960"
+     "total": "16513.528960",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "15667.838960"
+      },
+      "energyTwice": {
+       "total": "22004.947920"
+      },
+      "oldPeak": {
+       "total": "16513.528960"
+      }
+     }
     },
     {
      "id": "lgs-primary-28",
@@ -11805,7 +13857,13 @@
        "amount": "30.412800"
       }
      ],
-     "total": "37378.092800"
+     "total": "37378.092800",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "38034.602800"
+      }
+     }
     },
     {
      "id": "lgs-primary-29",
@@ -11855,7 +13913,19 @@
        "amount": "19.503990"
       }
      ],
-     "total": "29570.343990"
+     "total": "29570.343990",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "29823.203990"
+      },
+      "energyTwice": {
+       "total": "41328.977980"
+      },
+      "oldPeak": {
+       "total": "29570.343990"
+      }
+     }
     },
     {
      "id": "lgs-primary-30",
@@ -11905,7 +13975,13 @@
        "amount": "11.902000"
       }
      ],
-     "total": "18177.502000"
+     "total": "18177.502000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "18269.122000"
+      }
+     }
     },
     {
      "id": "lgs-primary-31",
@@ -11955,7 +14031,19 @@
        "amount": "11.667370"
       }
      ],
-     "total": "18881.797370"
+     "total": "18881.797370",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "17927.267370"
+      },
+      "energyTwice": {
+       "total": "25176.114740"
+      },
+      "oldPeak": {
+       "total": "18881.797370"
+      }
+     }
     },
     {
      "id": "lgs-primary-32",
@@ -12005,7 +14093,13 @@
        "amount": "18.059140"
       }
      ],
-     "total": "28963.999140"
+     "total": "28963.999140",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "27638.309140"
+      }
+     }
     },
     {
      "id": "lgs-primary-33",
@@ -12055,7 +14149,19 @@
        "amount": "12.094170"
       }
      ],
-     "total": "18408.934170"
+     "total": "18408.934170",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "18508.404170"
+      },
+      "energyTwice": {
+       "total": "25701.468340"
+      },
+      "oldPeak": {
+       "total": "18408.934170"
+      }
+     }
     },
     {
      "id": "lgs-primary-34",
@@ -12105,7 +14211,13 @@
        "amount": "8.164970"
       }
      ],
-     "total": "13614.324970"
+     "total": "13614.324970",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "12618.974970"
+      }
+     }
     },
     {
      "id": "lgs-primary-35",
@@ -12155,7 +14267,19 @@
        "amount": "4.923710"
       }
      ],
-     "total": "17541.523710"
+     "total": "17541.523710",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "12030.953710"
+      },
+      "energyTwice": {
+       "total": "20571.837420"
+      },
+      "oldPeak": {
+       "total": "17541.523710"
+      }
+     }
     },
     {
      "id": "lgs-primary-36",
@@ -12205,7 +14329,13 @@
        "amount": "18.501890"
       }
      ],
-     "total": "27689.971890"
+     "total": "27689.971890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "28266.861890"
+      }
+     }
     },
     {
      "id": "lgs-primary-37",
@@ -12255,7 +14385,19 @@
        "amount": "1.676290"
       }
      ],
-     "total": "9620.836290"
+     "total": "9620.836290",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "4247.136290"
+      },
+      "energyTwice": {
+       "total": "10652.522580"
+      },
+      "oldPeak": {
+       "total": "15052.516290"
+      }
+     }
     },
     {
      "id": "lgs-primary-38",
@@ -12305,7 +14447,13 @@
        "amount": "5.903260"
       }
      ],
-     "total": "9223.613260"
+     "total": "9223.613260",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "9160.873260"
+      }
+     }
     },
     {
      "id": "lgs-primary-39",
@@ -12355,7 +14503,19 @@
        "amount": "5.888520"
       }
      ],
-     "total": "9761.478520"
+     "total": "9761.478520",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-primary",
+       "total": "9163.298520"
+      },
+      "energyTwice": {
+       "total": "12932.947040"
+      },
+      "oldPeak": {
+       "total": "9761.478520"
+      }
+     }
     }
    ]
   },
@@ -12411,7 +14571,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "9267.490000"
+     "total": "9267.490000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "10626.040000"
+      }
+     }
     },
     {
      "id": "lgs-transmission-01",
@@ -12461,7 +14627,19 @@
        "amount": "0.065890"
       }
      ],
-     "total": "9307.285890"
+     "total": "9307.285890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "10666.595890"
+      },
+      "energyTwice": {
+       "total": "9347.081780"
+      },
+      "oldPeak": {
+       "total": "12236.685890"
+      }
+     }
     },
     {
      "id": "lgs-transmission-02",
@@ -12511,7 +14689,13 @@
        "amount": "0.066000"
       }
      ],
-     "total": "8250.356000"
+     "total": "8250.356000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "9346.466000"
+      }
+     }
     },
     {
      "id": "lgs-transmission-03",
@@ -12561,7 +14745,19 @@
        "amount": "0.066110"
       }
      ],
-     "total": "15000.126110"
+     "total": "15000.126110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "17776.946110"
+      },
+      "energyTwice": {
+       "total": "14858.852220"
+      },
+      "oldPeak": {
+       "total": "15000.126110"
+      }
+     }
     },
     {
      "id": "lgs-transmission-04",
@@ -12611,7 +14807,13 @@
        "amount": "0.880000"
       }
      ],
-     "total": "2551.010000"
+     "total": "2551.010000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2114.840000"
+      }
+     }
     },
     {
      "id": "lgs-transmission-05",
@@ -12661,7 +14863,19 @@
        "amount": "19.800110"
       }
      ],
-     "total": "26662.760110"
+     "total": "26662.760110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "29601.710110"
+      },
+      "energyTwice": {
+       "total": "38622.030220"
+      },
+      "oldPeak": {
+       "total": "25303.760110"
+      }
+     }
     },
     {
      "id": "lgs-transmission-06",
@@ -12711,7 +14925,13 @@
        "amount": "1.364110"
       }
      ],
-     "total": "10091.414110"
+     "total": "10091.414110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "11465.584110"
+      }
+     }
     },
     {
      "id": "lgs-transmission-07",
@@ -12761,7 +14981,19 @@
        "amount": "23.513600"
       }
      ],
-     "total": "25402.503600"
+     "total": "25402.503600",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "27511.673600"
+      },
+      "energyTwice": {
+       "total": "39604.717200"
+      },
+      "oldPeak": {
+       "total": "26187.703600"
+      }
+     }
     },
     {
      "id": "lgs-transmission-08",
@@ -12811,7 +15043,13 @@
        "amount": "3.736480"
       }
      ],
-     "total": "6224.216480"
+     "total": "6224.216480",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "6305.816480"
+      }
+     }
     },
     {
      "id": "lgs-transmission-09",
@@ -12861,7 +15099,19 @@
        "amount": "10.384110"
       }
      ],
-     "total": "14512.694110"
+     "total": "14512.694110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "15734.504110"
+      },
+      "energyTwice": {
+       "total": "20784.698220"
+      },
+      "oldPeak": {
+       "total": "18257.494110"
+      }
+     }
     },
     {
      "id": "lgs-transmission-10",
@@ -12911,7 +15161,13 @@
        "amount": "10.901110"
       }
      ],
-     "total": "15368.561110"
+     "total": "15368.561110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "16731.661110"
+      }
+     }
     },
     {
      "id": "lgs-transmission-11",
@@ -12961,7 +15217,19 @@
        "amount": "15.927890"
       }
      ],
-     "total": "21877.737890"
+     "total": "21877.737890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "24163.207890"
+      },
+      "energyTwice": {
+       "total": "31347.175780"
+      },
+      "oldPeak": {
+       "total": "21877.737890"
+      }
+     }
     },
     {
      "id": "lgs-transmission-12",
@@ -13011,7 +15279,13 @@
        "amount": "29.315110"
       }
      ],
-     "total": "27019.115110"
+     "total": "27019.115110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "28724.735110"
+      }
+     }
     },
     {
      "id": "lgs-transmission-13",
@@ -13061,7 +15335,19 @@
        "amount": "16.614400"
       }
      ],
-     "total": "19302.584400"
+     "total": "19302.584400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "20851.444400"
+      },
+      "energyTwice": {
+       "total": "29337.688800"
+      },
+      "oldPeak": {
+       "total": "19302.584400"
+      }
+     }
     },
     {
      "id": "lgs-transmission-14",
@@ -13111,7 +15397,13 @@
        "amount": "4.890600"
       }
      ],
-     "total": "15467.910600"
+     "total": "15467.910600",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "17690.880600"
+      }
+     }
     },
     {
      "id": "lgs-transmission-15",
@@ -13161,7 +15453,19 @@
        "amount": "12.531310"
       }
      ],
-     "total": "14163.701310"
+     "total": "14163.701310",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "15000.271310"
+      },
+      "energyTwice": {
+       "total": "21657.112620"
+      },
+      "oldPeak": {
+       "total": "14163.701310"
+      }
+     }
     },
     {
      "id": "lgs-transmission-16",
@@ -13211,7 +15515,13 @@
        "amount": "16.220490"
       }
      ],
-     "total": "23428.560490"
+     "total": "23428.560490",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "26059.560490"
+      }
+     }
     },
     {
      "id": "lgs-transmission-17",
@@ -13261,7 +15571,19 @@
        "amount": "1.841400"
       }
      ],
-     "total": "8748.901400"
+     "total": "8748.901400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "9722.461400"
+      },
+      "energyTwice": {
+       "total": "9861.102800"
+      },
+      "oldPeak": {
+       "total": "13097.701400"
+      }
+     }
     },
     {
      "id": "lgs-transmission-18",
@@ -13311,7 +15633,13 @@
        "amount": "19.964890"
       }
      ],
-     "total": "19302.884890"
+     "total": "19302.884890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "20386.284890"
+      }
+     }
     },
     {
      "id": "lgs-transmission-19",
@@ -13361,7 +15689,19 @@
        "amount": "2.451680"
       }
      ],
-     "total": "9117.501680"
+     "total": "9117.501680",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "10098.061680"
+      },
+      "energyTwice": {
+       "total": "10598.323360"
+      },
+      "oldPeak": {
+       "total": "13677.701680"
+      }
+     }
     },
     {
      "id": "lgs-transmission-20",
@@ -13411,7 +15751,13 @@
        "amount": "5.170110"
       }
      ],
-     "total": "10759.440110"
+     "total": "10759.440110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "11771.130110"
+      }
+     }
     },
     {
      "id": "lgs-transmission-21",
@@ -13461,7 +15807,19 @@
        "amount": "36.520000"
       }
      ],
-     "total": "33394.270000"
+     "total": "33394.270000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "35686.260000"
+      },
+      "energyTwice": {
+       "total": "55301.350000"
+      },
+      "oldPeak": {
+       "total": "33394.270000"
+      }
+     }
     },
     {
      "id": "lgs-transmission-22",
@@ -13511,7 +15869,13 @@
        "amount": "1.945680"
       }
      ],
-     "total": "3647.675680"
+     "total": "3647.675680",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "3336.515680"
+      }
+     }
     },
     {
      "id": "lgs-transmission-23",
@@ -13561,7 +15925,19 @@
        "amount": "1.605890"
       }
      ],
-     "total": "3321.645890"
+     "total": "3321.645890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "2976.515890"
+      },
+      "energyTwice": {
+       "total": "4185.901780"
+      },
+      "oldPeak": {
+       "total": "3321.645890"
+      }
+     }
     },
     {
      "id": "lgs-transmission-24",
@@ -13611,7 +15987,13 @@
        "amount": "30.470000"
       }
      ],
-     "total": "27882.770000"
+     "total": "27882.770000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "29642.980000"
+      }
+     }
     },
     {
      "id": "lgs-transmission-25",
@@ -13661,7 +16043,19 @@
        "amount": "17.635090"
       }
      ],
-     "total": "19330.185090"
+     "total": "19330.185090",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "20744.095090"
+      },
+      "energyTwice": {
+       "total": "29981.780180"
+      },
+      "oldPeak": {
+       "total": "19330.185090"
+      }
+     }
     },
     {
      "id": "lgs-transmission-26",
@@ -13711,7 +16105,13 @@
        "amount": "14.534960"
       }
      ],
-     "total": "21111.914960"
+     "total": "21111.914960",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "23400.224960"
+      }
+     }
     },
     {
      "id": "lgs-transmission-27",
@@ -13761,7 +16161,19 @@
        "amount": "36.080000"
       }
      ],
-     "total": "33007.710000"
+     "total": "33007.710000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "35264.580000"
+      },
+      "energyTwice": {
+       "total": "54649.030000"
+      },
+      "oldPeak": {
+       "total": "33007.710000"
+      }
+     }
     },
     {
      "id": "lgs-transmission-28",
@@ -13811,7 +16223,13 @@
        "amount": "7.849050"
       }
      ],
-     "total": "14008.309050"
+     "total": "14008.309050",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "15456.769050"
+      }
+     }
     },
     {
      "id": "lgs-transmission-29",
@@ -13861,7 +16279,19 @@
        "amount": "26.751890"
       }
      ],
-     "total": "28974.131890"
+     "total": "28974.131890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "31522.711890"
+      },
+      "energyTwice": {
+       "total": "44966.173780"
+      },
+      "oldPeak": {
+       "total": "28355.031890"
+      }
+     }
     },
     {
      "id": "lgs-transmission-30",
@@ -13911,7 +16341,13 @@
        "amount": "13.090220"
       }
      ],
-     "total": "18049.790220"
+     "total": "18049.790220",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "19776.360220"
+      }
+     }
     },
     {
      "id": "lgs-transmission-31",
@@ -13961,7 +16397,19 @@
        "amount": "13.684110"
       }
      ],
-     "total": "18952.094110"
+     "total": "18952.094110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "20820.824110"
+      },
+      "energyTwice": {
+       "total": "27081.398220"
+      },
+      "oldPeak": {
+       "total": "20462.094110"
+      }
+     }
     },
     {
      "id": "lgs-transmission-32",
@@ -14011,7 +16459,13 @@
        "amount": "3.806000"
       }
      ],
-     "total": "9935.516000"
+     "total": "9935.516000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "10931.586000"
+      }
+     }
     },
     {
      "id": "lgs-transmission-33",
@@ -14061,7 +16515,19 @@
        "amount": "16.198710"
       }
      ],
-     "total": "22298.008710"
+     "total": "22298.008710",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "24650.508710"
+      },
+      "energyTwice": {
+       "total": "31915.937420"
+      },
+      "oldPeak": {
+       "total": "21980.908710"
+      }
+     }
     },
     {
      "id": "lgs-transmission-34",
@@ -14111,7 +16577,13 @@
        "amount": "12.936000"
       }
      ],
-     "total": "21006.836000"
+     "total": "21006.836000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "23491.166000"
+      }
+     }
     },
     {
      "id": "lgs-transmission-35",
@@ -14161,7 +16633,19 @@
        "amount": "2.409000"
       }
      ],
-     "total": "8095.129000"
+     "total": "8095.129000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "8827.029000"
+      },
+      "energyTwice": {
+       "total": "9550.158000"
+      },
+      "oldPeak": {
+       "total": "8095.129000"
+      }
+     }
     },
     {
      "id": "lgs-transmission-36",
@@ -14211,7 +16695,13 @@
        "amount": "17.179470"
       }
      ],
-     "total": "23464.189470"
+     "total": "23464.189470",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "25970.809470"
+      }
+     }
     },
     {
      "id": "lgs-transmission-37",
@@ -14261,7 +16751,19 @@
        "amount": "4.290000"
       }
      ],
-     "total": "6664.250000"
+     "total": "6664.250000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "6778.500000"
+      },
+      "energyTwice": {
+       "total": "9255.410000"
+      },
+      "oldPeak": {
+       "total": "6664.250000"
+      }
+     }
     },
     {
      "id": "lgs-transmission-38",
@@ -14311,7 +16813,13 @@
        "amount": "4.956710"
       }
      ],
-     "total": "16806.446710"
+     "total": "16806.446710",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "19353.526710"
+      }
+     }
     },
     {
      "id": "lgs-transmission-39",
@@ -14361,7 +16869,19 @@
        "amount": "16.449840"
       }
      ],
-     "total": "23627.489840"
+     "total": "23627.489840",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "lgs-primary",
+       "total": "26276.149840"
+      },
+      "energyTwice": {
+       "total": "32581.689680"
+      },
+      "oldPeak": {
+       "total": "23627.489840"
+      }
+     }
     }
    ]
   },
@@ -14425,7 +16945,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "120942.460000"
+     "total": "120942.460000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "117682.070000"
+      }
+     }
     },
     {
      "id": "ip-secondary-01",
@@ -14483,7 +17009,19 @@
        "amount": "0.065890"
       }
      ],
-     "total": "58984.965890"
+     "total": "58984.965890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "54863.675890"
+      },
+      "energyTwice": {
+       "total": "59017.921780"
+      },
+      "oldPeak": {
+       "total": "58984.965890"
+      }
+     }
     },
     {
      "id": "ip-secondary-02",
@@ -14541,7 +17079,13 @@
        "amount": "0.066000"
       }
      ],
-     "total": "144203.226000"
+     "total": "144203.226000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "130804.796000"
+      }
+     }
     },
     {
      "id": "ip-secondary-03",
@@ -14599,7 +17143,19 @@
        "amount": "0.066110"
       }
      ],
-     "total": "222769.536110"
+     "total": "222769.536110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "203700.106110"
+      },
+      "energyTwice": {
+       "total": "222802.602220"
+      },
+      "oldPeak": {
+       "total": "190207.536110"
+      }
+     }
     },
     {
      "id": "ip-secondary-04",
@@ -14657,7 +17213,13 @@
        "amount": "55.000000"
       }
      ],
-     "total": "89106.460000"
+     "total": "89106.460000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "83665.070000"
+      }
+     }
     },
     {
      "id": "ip-secondary-05",
@@ -14715,7 +17277,19 @@
        "amount": "198.000110"
       }
      ],
-     "total": "312205.510110"
+     "total": "312205.510110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "291670.120110"
+      },
+      "energyTwice": {
+       "total": "411259.570220"
+      },
+      "oldPeak": {
+       "total": "312205.510110"
+      }
+     }
     },
     {
      "id": "ip-secondary-06",
@@ -14773,7 +17347,13 @@
        "amount": "280.830110"
       }
      ],
-     "total": "261589.090110"
+     "total": "261589.090110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "247383.100110"
+      }
+     }
     },
     {
      "id": "ip-secondary-07",
@@ -14831,7 +17411,19 @@
        "amount": "124.444760"
       }
      ],
-     "total": "197041.174760"
+     "total": "197041.174760",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "184160.014760"
+      },
+      "energyTwice": {
+       "total": "259297.499520"
+      },
+      "oldPeak": {
+       "total": "197041.174760"
+      }
+     }
     },
     {
      "id": "ip-secondary-08",
@@ -14889,7 +17481,13 @@
        "amount": "245.590290"
       }
      ],
-     "total": "294048.410290"
+     "total": "294048.410290",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "277023.040290"
+      }
+     }
     },
     {
      "id": "ip-secondary-09",
@@ -14947,7 +17545,19 @@
        "amount": "157.003110"
       }
      ],
-     "total": "245205.373110"
+     "total": "245205.373110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "230634.893110"
+      },
+      "energyTwice": {
+       "total": "323749.746220"
+      },
+      "oldPeak": {
+       "total": "247523.833110"
+      }
+     }
     },
     {
      "id": "ip-secondary-10",
@@ -15005,7 +17615,13 @@
        "amount": "169.554000"
       }
      ],
-     "total": "275613.934000"
+     "total": "275613.934000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "256650.264000"
+      }
+     }
     },
     {
      "id": "ip-secondary-11",
@@ -15063,7 +17679,19 @@
        "amount": "250.030000"
       }
      ],
-     "total": "236759.290000"
+     "total": "236759.290000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "224326.940000"
+      },
+      "energyTwice": {
+       "total": "361842.480000"
+      },
+      "oldPeak": {
+       "total": "236759.290000"
+      }
+     }
     },
     {
      "id": "ip-secondary-12",
@@ -15121,7 +17749,13 @@
        "amount": "317.735000"
       }
      ],
-     "total": "295913.445000"
+     "total": "295913.445000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "279812.485000"
+      }
+     }
     },
     {
      "id": "ip-secondary-13",
@@ -15179,7 +17813,19 @@
        "amount": "487.575110"
       }
      ],
-     "total": "451885.585110"
+     "total": "451885.585110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "429055.575110"
+      },
+      "energyTwice": {
+       "total": "695806.120220"
+      },
+      "oldPeak": {
+       "total": "451885.585110"
+      }
+     }
     },
     {
      "id": "ip-secondary-14",
@@ -15237,7 +17883,13 @@
        "amount": "60.142390"
       }
      ],
-     "total": "115826.362390"
+     "total": "115826.362390",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "108775.392390"
+      }
+     }
     },
     {
      "id": "ip-secondary-15",
@@ -15295,7 +17947,19 @@
        "amount": "117.603090"
       }
      ],
-     "total": "182839.433090"
+     "total": "182839.433090",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "175167.863090"
+      },
+      "energyTwice": {
+       "total": "241673.046180"
+      },
+      "oldPeak": {
+       "total": "182839.433090"
+      }
+     }
     },
     {
      "id": "ip-secondary-16",
@@ -15353,7 +18017,13 @@
        "amount": "162.265400"
       }
      ],
-     "total": "255062.225400"
+     "total": "255062.225400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "238344.555400"
+      }
+     }
     },
     {
      "id": "ip-secondary-17",
@@ -15411,7 +18081,19 @@
        "amount": "52.420500"
       }
      ],
-     "total": "101005.090500"
+     "total": "101005.090500",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "94887.540500"
+      },
+      "energyTwice": {
+       "total": "127229.631000"
+      },
+      "oldPeak": {
+       "total": "101005.090500"
+      }
+     }
     },
     {
      "id": "ip-secondary-18",
@@ -15469,7 +18151,13 @@
        "amount": "87.246170"
       }
      ],
-     "total": "148500.486170"
+     "total": "148500.486170",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "138668.806170"
+      }
+     }
     },
     {
      "id": "ip-secondary-19",
@@ -15527,7 +18215,19 @@
        "amount": "115.237320"
       }
      ],
-     "total": "185629.177320"
+     "total": "185629.177320",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "174039.167320"
+      },
+      "energyTwice": {
+       "total": "243279.264640"
+      },
+      "oldPeak": {
+       "total": "226629.547320"
+      }
+     }
     },
     {
      "id": "ip-secondary-20",
@@ -15585,7 +18285,13 @@
        "amount": "132.379610"
       }
      ],
-     "total": "263022.539610"
+     "total": "263022.539610",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "245770.699610"
+      }
+     }
     },
     {
      "id": "ip-secondary-21",
@@ -15643,7 +18349,19 @@
        "amount": "165.932800"
       }
      ],
-     "total": "193781.422800"
+     "total": "193781.422800",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "183211.572800"
+      },
+      "energyTwice": {
+       "total": "276793.075600"
+      },
+      "oldPeak": {
+       "total": "193781.422800"
+      }
+     }
     },
     {
      "id": "ip-secondary-22",
@@ -15701,7 +18419,13 @@
        "amount": "86.856000"
       }
      ],
-     "total": "167099.706000"
+     "total": "167099.706000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "156819.266000"
+      }
+     }
     },
     {
      "id": "ip-secondary-23",
@@ -15759,7 +18483,19 @@
        "amount": "120.087000"
       }
      ],
-     "total": "240272.527000"
+     "total": "240272.527000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "223005.677000"
+      },
+      "energyTwice": {
+       "total": "300348.784000"
+      },
+      "oldPeak": {
+       "total": "240272.527000"
+      }
+     }
     },
     {
      "id": "ip-secondary-24",
@@ -15817,7 +18553,13 @@
        "amount": "437.964890"
       }
      ],
-     "total": "416221.474890"
+     "total": "416221.474890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "392486.934890"
+      }
+     }
     },
     {
      "id": "ip-secondary-25",
@@ -15875,7 +18617,19 @@
        "amount": "211.305600"
       }
      ],
-     "total": "254408.205600"
+     "total": "254408.205600",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "238438.685600"
+      },
+      "energyTwice": {
+       "total": "360118.641200"
+      },
+      "oldPeak": {
+       "total": "276061.935600"
+      }
+     }
     },
     {
      "id": "ip-secondary-26",
@@ -15933,7 +18687,13 @@
        "amount": "129.939040"
       }
      ],
-     "total": "213825.259040"
+     "total": "213825.259040",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "197944.089040"
+      }
+     }
     },
     {
      "id": "ip-secondary-27",
@@ -15991,7 +18751,19 @@
        "amount": "22.915310"
       }
      ],
-     "total": "96847.795310"
+     "total": "96847.795310",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "90047.075310"
+      },
+      "energyTwice": {
+       "total": "108311.700620"
+      },
+      "oldPeak": {
+       "total": "96847.795310"
+      }
+     }
     },
     {
      "id": "ip-secondary-28",
@@ -16049,7 +18821,13 @@
        "amount": "196.331410"
       }
      ],
-     "total": "310637.721410"
+     "total": "310637.721410",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "290189.481410"
+      }
+     }
     },
     {
      "id": "ip-secondary-29",
@@ -16107,7 +18885,19 @@
        "amount": "51.011400"
       }
      ],
-     "total": "215117.681400"
+     "total": "215117.681400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "199709.991400"
+      },
+      "energyTwice": {
+       "total": "240637.292800"
+      },
+      "oldPeak": {
+       "total": "205548.071400"
+      }
+     }
     },
     {
      "id": "ip-secondary-30",
@@ -16165,7 +18955,13 @@
        "amount": "174.222510"
       }
      ],
-     "total": "275723.592510"
+     "total": "275723.592510",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "257601.592510"
+      }
+     }
     },
     {
      "id": "ip-secondary-31",
@@ -16223,7 +19019,19 @@
        "amount": "292.899200"
       }
      ],
-     "total": "352512.329200"
+     "total": "352512.329200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "330292.249200"
+      },
+      "energyTwice": {
+       "total": "499041.808400"
+      },
+      "oldPeak": {
+       "total": "332216.389200"
+      }
+     }
     },
     {
      "id": "ip-secondary-32",
@@ -16281,7 +19089,13 @@
        "amount": "122.883090"
       }
      ],
-     "total": "185893.143090"
+     "total": "185893.143090",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "177748.013090"
+      }
+     }
     },
     {
      "id": "ip-secondary-33",
@@ -16339,7 +19153,19 @@
        "amount": "279.235000"
       }
      ],
-     "total": "270519.975000"
+     "total": "270519.975000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "256040.255000"
+      },
+      "energyTwice": {
+       "total": "410213.630000"
+      },
+      "oldPeak": {
+       "total": "270519.975000"
+      }
+     }
     },
     {
      "id": "ip-secondary-34",
@@ -16397,7 +19223,13 @@
        "amount": "62.612000"
       }
      ],
-     "total": "130870.242000"
+     "total": "130870.242000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "124819.782000"
+      }
+     }
     },
     {
      "id": "ip-secondary-35",
@@ -16455,7 +19287,19 @@
        "amount": "93.984110"
       }
      ],
-     "total": "144892.254110"
+     "total": "144892.254110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "139807.244110"
+      },
+      "energyTwice": {
+       "total": "191909.948220"
+      },
+      "oldPeak": {
+       "total": "215997.144110"
+      }
+     }
     },
     {
      "id": "ip-secondary-36",
@@ -16513,7 +19357,13 @@
        "amount": "186.454400"
       }
      ],
-     "total": "220502.144400"
+     "total": "220502.144400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "206610.594400"
+      }
+     }
     },
     {
      "id": "ip-secondary-37",
@@ -16571,7 +19421,19 @@
        "amount": "80.420890"
       }
      ],
-     "total": "154771.820890"
+     "total": "154771.820890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "145267.650890"
+      },
+      "energyTwice": {
+       "total": "195004.191780"
+      },
+      "oldPeak": {
+       "total": "154771.820890"
+      }
+     }
     },
     {
      "id": "ip-secondary-38",
@@ -16629,7 +19491,13 @@
        "amount": "311.062400"
       }
      ],
-     "total": "364936.472400"
+     "total": "364936.472400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "342941.782400"
+      }
+     }
     },
     {
      "id": "ip-secondary-39",
@@ -16687,7 +19555,19 @@
        "amount": "84.545890"
       }
      ],
-     "total": "132693.685890"
+     "total": "132693.685890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "124914.315890"
+      },
+      "energyTwice": {
+       "total": "174989.681780"
+      },
+      "oldPeak": {
+       "total": "132693.685890"
+      }
+     }
     }
    ]
   },
@@ -16751,7 +19631,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "94267.670000"
+     "total": "94267.670000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "97307.260000"
+      }
+     }
     },
     {
      "id": "ip-primary-01",
@@ -16809,7 +19695,19 @@
        "amount": "0.065890"
       }
      ],
-     "total": "117713.995890"
+     "total": "117713.995890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "120977.275890"
+      },
+      "energyTwice": {
+       "total": "117745.921780"
+      },
+      "oldPeak": {
+       "total": "156737.995890"
+      }
+     }
     },
     {
      "id": "ip-primary-02",
@@ -16867,7 +19765,13 @@
        "amount": "0.066000"
       }
      ],
-     "total": "130804.796000"
+     "total": "130804.796000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "144203.226000"
+      }
+     }
     },
     {
      "id": "ip-primary-03",
@@ -16925,7 +19829,19 @@
        "amount": "0.066110"
       }
      ],
-     "total": "195762.106110"
+     "total": "195762.106110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "211159.536110"
+      },
+      "energyTwice": {
+       "total": "195794.132220"
+      },
+      "oldPeak": {
+       "total": "160707.106110"
+      }
+     }
     },
     {
      "id": "ip-primary-04",
@@ -16983,7 +19899,13 @@
        "amount": "55.000000"
       }
      ],
-     "total": "144707.070000"
+     "total": "144707.070000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "149207.460000"
+      }
+     }
     },
     {
      "id": "ip-primary-05",
@@ -17041,7 +19963,19 @@
        "amount": "198.000110"
       }
      ],
-     "total": "291670.120110"
+     "total": "291670.120110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "310180.510110"
+      },
+      "energyTwice": {
+       "total": "387610.180220"
+      },
+      "oldPeak": {
+       "total": "291670.120110"
+      }
+     }
     },
     {
      "id": "ip-primary-06",
@@ -17099,7 +20033,13 @@
        "amount": "362.340110"
       }
      ],
-     "total": "319008.160110"
+     "total": "319008.160110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "337400.350110"
+      }
+     }
     },
     {
      "id": "ip-primary-07",
@@ -17157,7 +20097,19 @@
        "amount": "164.032110"
       }
      ],
-     "total": "241737.162110"
+     "total": "241737.162110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "258712.242110"
+      },
+      "energyTwice": {
+       "total": "321218.174220"
+      },
+      "oldPeak": {
+       "total": "241737.162110"
+      }
+     }
     },
     {
      "id": "ip-primary-08",
@@ -17215,7 +20167,13 @@
        "amount": "89.689490"
       }
      ],
-     "total": "101749.699490"
+     "total": "101749.699490",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "108975.839490"
+      }
+     }
     },
     {
      "id": "ip-primary-09",
@@ -17273,7 +20231,19 @@
        "amount": "218.662290"
       }
      ],
-     "total": "242169.552290"
+     "total": "242169.552290",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "258497.222290"
+      },
+      "energyTwice": {
+       "total": "348121.364580"
+      },
+      "oldPeak": {
+       "total": "263218.892290"
+      }
+     }
     },
     {
      "id": "ip-primary-10",
@@ -17331,7 +20301,13 @@
        "amount": "181.665000"
       }
      ],
-     "total": "205707.025000"
+     "total": "205707.025000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "213048.305000"
+      }
+     }
     },
     {
      "id": "ip-primary-11",
@@ -17389,7 +20365,19 @@
        "amount": "171.765110"
       }
      ],
-     "total": "151544.715110"
+     "total": "151544.715110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "160148.275110"
+      },
+      "energyTwice": {
+       "total": "234772.720220"
+      },
+      "oldPeak": {
+       "total": "151544.715110"
+      }
+     }
     },
     {
      "id": "ip-primary-12",
@@ -17447,7 +20435,13 @@
        "amount": "385.165110"
       }
      ],
-     "total": "339065.115110"
+     "total": "339065.115110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "357053.925110"
+      }
+     }
     },
     {
      "id": "ip-primary-13",
@@ -17505,7 +20499,19 @@
        "amount": "109.493890"
       }
      ],
-     "total": "162108.193890"
+     "total": "162108.193890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "173415.843890"
+      },
+      "energyTwice": {
+       "total": "215162.967780"
+      },
+      "oldPeak": {
+       "total": "162108.193890"
+      }
+     }
     },
     {
      "id": "ip-primary-14",
@@ -17563,7 +20569,13 @@
        "amount": "150.942000"
       }
      ],
-     "total": "228545.332000"
+     "total": "228545.332000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "243859.462000"
+      }
+     }
     },
     {
      "id": "ip-primary-15",
@@ -17621,7 +20633,19 @@
        "amount": "304.163200"
       }
      ],
-     "total": "335327.843200"
+     "total": "335327.843200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "354884.653200"
+      },
+      "energyTwice": {
+       "total": "482708.746400"
+      },
+      "oldPeak": {
+       "total": "335327.843200"
+      }
+     }
     },
     {
      "id": "ip-primary-16",
@@ -17679,7 +20703,13 @@
        "amount": "259.388800"
       }
      ],
-     "total": "286055.658800"
+     "total": "286055.658800",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "304359.608800"
+      }
+     }
     },
     {
      "id": "ip-primary-17",
@@ -17737,7 +20767,19 @@
        "amount": "63.610470"
       }
      ],
-     "total": "93805.590470"
+     "total": "93805.590470",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "99578.620470"
+      },
+      "energyTwice": {
+       "total": "124627.760940"
+      },
+      "oldPeak": {
+       "total": "93805.590470"
+      }
+     }
     },
     {
      "id": "ip-primary-18",
@@ -17795,7 +20837,13 @@
        "amount": "120.419200"
       }
      ],
-     "total": "176030.649200"
+     "total": "176030.649200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "183440.749200"
+      }
+     }
     },
     {
      "id": "ip-primary-19",
@@ -17853,7 +20901,19 @@
        "amount": "117.702530"
       }
      ],
-     "total": "174215.652530"
+     "total": "174215.652530",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "185176.902530"
+      },
+      "energyTwice": {
+       "total": "231247.885060"
+      },
+      "oldPeak": {
+       "total": "174215.652530"
+      }
+     }
     },
     {
      "id": "ip-primary-20",
@@ -17911,7 +20971,13 @@
        "amount": "140.139670"
       }
      ],
-     "total": "213434.269670"
+     "total": "213434.269670",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "230579.099670"
+      }
+     }
     },
     {
      "id": "ip-primary-21",
@@ -17969,7 +21035,19 @@
        "amount": "55.654390"
       }
      ],
-     "total": "103680.544390"
+     "total": "103680.544390",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "111566.004390"
+      },
+      "energyTwice": {
+       "total": "130647.618780"
+      },
+      "oldPeak": {
+       "total": "103680.544390"
+      }
+     }
     },
     {
      "id": "ip-primary-22",
@@ -18027,7 +21105,13 @@
        "amount": "113.014000"
       }
      ],
-     "total": "171269.724000"
+     "total": "171269.724000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "182680.914000"
+      }
+     }
     },
     {
      "id": "ip-primary-23",
@@ -18085,7 +21169,19 @@
        "amount": "188.841510"
       }
      ],
-     "total": "285454.771510"
+     "total": "285454.771510",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "308430.961510"
+      },
+      "energyTwice": {
+       "total": "376957.073020"
+      },
+      "oldPeak": {
+       "total": "285454.771510"
+      }
+     }
     },
     {
      "id": "ip-primary-24",
@@ -18143,7 +21239,13 @@
        "amount": "92.400110"
       }
      ],
-     "total": "166790.120110"
+     "total": "166790.120110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "177740.710110"
+      }
+     }
     },
     {
      "id": "ip-primary-25",
@@ -18201,7 +21303,19 @@
        "amount": "113.667510"
       }
      ],
-     "total": "171677.507510"
+     "total": "171677.507510",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "184262.957510"
+      },
+      "energyTwice": {
+       "total": "226754.585020"
+      },
+      "oldPeak": {
+       "total": "171677.507510"
+      }
+     }
     },
     {
      "id": "ip-primary-26",
@@ -18259,7 +21373,13 @@
        "amount": "63.591110"
       }
      ],
-     "total": "115555.821110"
+     "total": "115555.821110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "124469.271110"
+      }
+     }
     },
     {
      "id": "ip-primary-27",
@@ -18317,7 +21437,19 @@
        "amount": "170.808000"
       }
      ],
-     "total": "252862.578000"
+     "total": "252862.578000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "271712.358000"
+      },
+      "energyTwice": {
+       "total": "335626.816000"
+      },
+      "oldPeak": {
+       "total": "252862.578000"
+      }
+     }
     },
     {
      "id": "ip-primary-28",
@@ -18375,7 +21507,13 @@
        "amount": "177.649890"
       }
      ],
-     "total": "268877.669890"
+     "total": "268877.669890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "286940.859890"
+      }
+     }
     },
     {
      "id": "ip-primary-29",
@@ -18433,7 +21571,19 @@
        "amount": "33.343090"
       }
      ],
-     "total": "130747.773090"
+     "total": "130747.773090",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "141879.933090"
+      },
+      "energyTwice": {
+       "total": "146904.016180"
+      },
+      "oldPeak": {
+       "total": "130747.773090"
+      }
+     }
     },
     {
      "id": "ip-primary-30",
@@ -18491,7 +21641,13 @@
        "amount": "118.783390"
       }
      ],
-     "total": "214240.343390"
+     "total": "214240.343390",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "230000.803390"
+      }
+     }
     },
     {
      "id": "ip-primary-31",
@@ -18549,7 +21705,19 @@
        "amount": "23.060510"
       }
      ],
-     "total": "88079.780510"
+     "total": "88079.780510",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "95597.260510"
+      },
+      "energyTwice": {
+       "total": "99253.651020"
+      },
+      "oldPeak": {
+       "total": "88079.780510"
+      }
+     }
     },
     {
      "id": "ip-primary-32",
@@ -18607,7 +21775,13 @@
        "amount": "292.511890"
       }
      ],
-     "total": "323752.671890"
+     "total": "323752.671890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "345669.101890"
+      }
+     }
     },
     {
      "id": "ip-primary-33",
@@ -18665,7 +21839,19 @@
        "amount": "68.778380"
       }
      ],
-     "total": "127593.918380"
+     "total": "127593.918380",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "134039.968380"
+      },
+      "energyTwice": {
+       "total": "160920.176760"
+      },
+      "oldPeak": {
+       "total": "190032.318380"
+      }
+     }
     },
     {
      "id": "ip-primary-34",
@@ -18723,7 +21909,13 @@
        "amount": "250.201710"
       }
      ],
-     "total": "282238.311710"
+     "total": "282238.311710",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "301188.791710"
+      }
+     }
     },
     {
      "id": "ip-primary-35",
@@ -18781,7 +21973,19 @@
        "amount": "52.865890"
       }
      ],
-     "total": "199904.475890"
+     "total": "199904.475890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "216217.975890"
+      },
+      "energyTwice": {
+       "total": "225520.401780"
+      },
+      "oldPeak": {
+       "total": "182366.095890"
+      }
+     }
     },
     {
      "id": "ip-primary-36",
@@ -18839,7 +22043,13 @@
        "amount": "248.476910"
       }
      ],
-     "total": "274069.226910"
+     "total": "274069.226910",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "291595.036910"
+      }
+     }
     },
     {
      "id": "ip-primary-37",
@@ -18897,7 +22107,19 @@
        "amount": "49.846500"
       }
      ],
-     "total": "141834.966500"
+     "total": "141834.966500",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "146251.236500"
+      },
+      "energyTwice": {
+       "total": "165987.863000"
+      },
+      "oldPeak": {
+       "total": "141834.966500"
+      }
+     }
     },
     {
      "id": "ip-primary-38",
@@ -18955,7 +22177,13 @@
        "amount": "62.726180"
       }
      ],
-     "total": "125086.606180"
+     "total": "125086.606180",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "131115.466180"
+      }
+     }
     },
     {
      "id": "ip-primary-39",
@@ -19013,7 +22241,19 @@
        "amount": "311.685000"
       }
      ],
-     "total": "274517.865000"
+     "total": "274517.865000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-secondary",
+       "total": "289033.885000"
+      },
+      "energyTwice": {
+       "total": "425543.410000"
+      },
+      "oldPeak": {
+       "total": "274517.865000"
+      }
+     }
     }
    ]
   },
@@ -19077,7 +22317,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "108960.990000"
+     "total": "108960.990000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "118057.070000"
+      }
+     }
     },
     {
      "id": "ip-transmission-01",
@@ -19135,7 +22381,19 @@
        "amount": "0.065890"
       }
      ],
-     "total": "52956.615890"
+     "total": "52956.615890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "54863.675890"
+      },
+      "energyTwice": {
+       "total": "52988.041780"
+      },
+      "oldPeak": {
+       "total": "52956.615890"
+      }
+     }
     },
     {
      "id": "ip-transmission-02",
@@ -19193,7 +22451,13 @@
        "amount": "0.066000"
       }
      ],
-     "total": "115337.466000"
+     "total": "115337.466000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "125302.046000"
+      }
+     }
     },
     {
      "id": "ip-transmission-03",
@@ -19251,7 +22515,19 @@
        "amount": "0.066110"
       }
      ],
-     "total": "179087.516110"
+     "total": "179087.516110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "197112.106110"
+      },
+      "energyTwice": {
+       "total": "179119.042220"
+      },
+      "oldPeak": {
+       "total": "179087.516110"
+      }
+     }
     },
     {
      "id": "ip-transmission-04",
@@ -19309,7 +22585,13 @@
        "amount": "55.000000"
       }
      ],
-     "total": "134815.990000"
+     "total": "134815.990000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "144332.070000"
+      }
+     }
     },
     {
      "id": "ip-transmission-05",
@@ -19367,7 +22649,19 @@
        "amount": "198.000110"
       }
      ],
-     "total": "272134.040110"
+     "total": "272134.040110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "291670.120110"
+      },
+      "energyTwice": {
+       "total": "366562.090220"
+      },
+      "oldPeak": {
+       "total": "272134.040110"
+      }
+     }
     },
     {
      "id": "ip-transmission-06",
@@ -19425,7 +22719,13 @@
        "amount": "167.859120"
       }
      ],
-     "total": "231864.429120"
+     "total": "231864.429120",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "247678.499120"
+      }
+     }
     },
     {
      "id": "ip-transmission-07",
@@ -19483,7 +22783,19 @@
        "amount": "128.603750"
       }
      ],
-     "total": "181147.033750"
+     "total": "181147.033750",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "195916.433750"
+      },
+      "energyTwice": {
+       "total": "242479.337500"
+      },
+      "oldPeak": {
+       "total": "181147.033750"
+      }
+     }
     },
     {
      "id": "ip-transmission-08",
@@ -19541,7 +22853,13 @@
        "amount": "128.320500"
       }
      ],
-     "total": "215421.600500"
+     "total": "215421.600500",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "231392.540500"
+      }
+     }
     },
     {
      "id": "ip-transmission-09",
@@ -19599,7 +22917,19 @@
        "amount": "129.150890"
       }
      ],
-     "total": "179779.220890"
+     "total": "179779.220890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "191101.550890"
+      },
+      "energyTwice": {
+       "total": "241372.461780"
+      },
+      "oldPeak": {
+       "total": "179779.220890"
+      }
+     }
     },
     {
      "id": "ip-transmission-10",
@@ -19657,7 +22987,13 @@
        "amount": "185.955000"
       }
      ],
-     "total": "197523.875000"
+     "total": "197523.875000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "208039.975000"
+      }
+     }
     },
     {
      "id": "ip-transmission-11",
@@ -19715,7 +23051,19 @@
        "amount": "125.168890"
       }
      ],
-     "total": "212974.758890"
+     "total": "212974.758890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "232983.788890"
+      },
+      "energyTwice": {
+       "total": "272668.947780"
+      },
+      "oldPeak": {
+       "total": "212974.758890"
+      }
+     }
     },
     {
      "id": "ip-transmission-12",
@@ -19773,7 +23121,13 @@
        "amount": "218.899890"
       }
      ],
-     "total": "192245.339890"
+     "total": "192245.339890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "200334.619890"
+      }
+     }
     },
     {
      "id": "ip-transmission-13",
@@ -19831,7 +23185,19 @@
        "amount": "227.259890"
       }
      ],
-     "total": "192622.699890"
+     "total": "192622.699890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "200309.579890"
+      },
+      "energyTwice": {
+       "total": "301005.009780"
+      },
+      "oldPeak": {
+       "total": "192622.699890"
+      }
+     }
     },
     {
      "id": "ip-transmission-14",
@@ -19889,7 +23255,13 @@
        "amount": "135.118500"
       }
      ],
-     "total": "226574.028500"
+     "total": "226574.028500",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "243618.648500"
+      }
+     }
     },
     {
      "id": "ip-transmission-15",
@@ -19947,7 +23319,19 @@
        "amount": "106.480000"
       }
      ],
-     "total": "160093.270000"
+     "total": "160093.270000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "170002.470000"
+      },
+      "energyTwice": {
+       "total": "210874.550000"
+      },
+      "oldPeak": {
+       "total": "160093.270000"
+      }
+     }
     },
     {
      "id": "ip-transmission-16",
@@ -20005,7 +23389,13 @@
        "amount": "46.549690"
       }
      ],
-     "total": "165055.929690"
+     "total": "165055.929690",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "182825.809690"
+      }
+     }
     },
     {
      "id": "ip-transmission-17",
@@ -20063,7 +23453,19 @@
        "amount": "27.997310"
       }
      ],
-     "total": "121938.157310"
+     "total": "121938.157310",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "131248.037310"
+      },
+      "energyTwice": {
+       "total": "135290.334620"
+      },
+      "oldPeak": {
+       "total": "121938.157310"
+      }
+     }
     },
     {
      "id": "ip-transmission-18",
@@ -20121,7 +23523,13 @@
        "amount": "431.364890"
       }
      ],
-     "total": "361213.424890"
+     "total": "361213.424890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "379662.204890"
+      }
+     }
     },
     {
      "id": "ip-transmission-19",
@@ -20179,7 +23587,19 @@
        "amount": "103.042500"
       }
      ],
-     "total": "174889.392500"
+     "total": "174889.392500",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "186867.942500"
+      },
+      "energyTwice": {
+       "total": "224031.305000"
+      },
+      "oldPeak": {
+       "total": "174889.392500"
+      }
+     }
     },
     {
      "id": "ip-transmission-20",
@@ -20237,7 +23657,13 @@
        "amount": "61.797450"
       }
      ],
-     "total": "88041.757450"
+     "total": "88041.757450",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "91149.347450"
+      }
+     }
     },
     {
      "id": "ip-transmission-21",
@@ -20295,7 +23721,19 @@
        "amount": "83.638390"
       }
      ],
-     "total": "143558.578390"
+     "total": "143558.578390",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "155504.328390"
+      },
+      "energyTwice": {
+       "total": "183446.486780"
+      },
+      "oldPeak": {
+       "total": "183033.898390"
+      }
+     }
     },
     {
      "id": "ip-transmission-22",
@@ -20353,7 +23791,13 @@
        "amount": "135.414510"
       }
      ],
-     "total": "143348.804510"
+     "total": "143348.804510",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "149627.514510"
+      }
+     }
     },
     {
      "id": "ip-transmission-23",
@@ -20411,7 +23855,19 @@
        "amount": "53.558890"
       }
      ],
-     "total": "186256.708890"
+     "total": "186256.708890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "202494.988890"
+      },
+      "energyTwice": {
+       "total": "211799.437780"
+      },
+      "oldPeak": {
+       "total": "186256.708890"
+      }
+     }
     },
     {
      "id": "ip-transmission-24",
@@ -20469,7 +23925,13 @@
        "amount": "114.884000"
       }
      ],
-     "total": "161831.594000"
+     "total": "161831.594000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "174485.094000"
+      }
+     }
     },
     {
      "id": "ip-transmission-25",
@@ -20527,7 +23989,19 @@
        "amount": "65.890000"
       }
      ],
-     "total": "119273.530000"
+     "total": "119273.530000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "126194.370000"
+      },
+      "energyTwice": {
+       "total": "150697.070000"
+      },
+      "oldPeak": {
+       "total": "174569.530000"
+      }
+     }
     },
     {
      "id": "ip-transmission-26",
@@ -20585,7 +24059,13 @@
        "amount": "42.272890"
       }
      ],
-     "total": "150342.082890"
+     "total": "150342.082890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "166083.562890"
+      }
+     }
     },
     {
      "id": "ip-transmission-27",
@@ -20643,7 +24123,19 @@
        "amount": "55.340890"
       }
      ],
-     "total": "134978.560890"
+     "total": "134978.560890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "144497.250890"
+      },
+      "energyTwice": {
+       "total": "161371.141780"
+      },
+      "oldPeak": {
+       "total": "134978.560890"
+      }
+     }
     },
     {
      "id": "ip-transmission-28",
@@ -20701,7 +24193,13 @@
        "amount": "35.567400"
       }
      ],
-     "total": "127063.547400"
+     "total": "127063.547400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "139621.557400"
+      }
+     }
     },
     {
      "id": "ip-transmission-29",
@@ -20759,7 +24257,19 @@
        "amount": "248.765000"
       }
      ],
-     "total": "227903.035000"
+     "total": "227903.035000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "238898.775000"
+      },
+      "energyTwice": {
+       "total": "346541.320000"
+      },
+      "oldPeak": {
+       "total": "261784.285000"
+      }
+     }
     },
     {
      "id": "ip-transmission-30",
@@ -20817,7 +24327,13 @@
        "amount": "122.033890"
       }
      ],
-     "total": "169626.663890"
+     "total": "169626.663890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "180021.673890"
+      }
+     }
     },
     {
      "id": "ip-transmission-31",
@@ -20875,7 +24391,19 @@
        "amount": "129.917150"
       }
      ],
-     "total": "181726.107150"
+     "total": "181726.107150",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "193143.567150"
+      },
+      "energyTwice": {
+       "total": "243684.784300"
+      },
+      "oldPeak": {
+       "total": "181726.107150"
+      }
+     }
     },
     {
      "id": "ip-transmission-32",
@@ -20933,7 +24461,13 @@
        "amount": "159.359090"
       }
      ],
-     "total": "222768.509090"
+     "total": "222768.509090",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "242099.829090"
+      }
+     }
     },
     {
      "id": "ip-transmission-33",
@@ -20991,7 +24525,19 @@
        "amount": "79.134000"
       }
      ],
-     "total": "135448.164000"
+     "total": "135448.164000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "143650.624000"
+      },
+      "energyTwice": {
+       "total": "173187.888000"
+      },
+      "oldPeak": {
+       "total": "180885.714000"
+      }
+     }
     },
     {
      "id": "ip-transmission-34",
@@ -21049,7 +24595,13 @@
        "amount": "135.047770"
       }
      ],
-     "total": "187501.597770"
+     "total": "187501.597770",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "199384.797770"
+      }
+     }
     },
     {
      "id": "ip-transmission-35",
@@ -21107,7 +24659,19 @@
        "amount": "108.099200"
       }
      ],
-     "total": "160139.479200"
+     "total": "160139.479200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "170061.049200"
+      },
+      "energyTwice": {
+       "total": "211692.968400"
+      },
+      "oldPeak": {
+       "total": "160139.479200"
+      }
+     }
     },
     {
      "id": "ip-transmission-36",
@@ -21165,7 +24729,13 @@
        "amount": "62.527190"
       }
      ],
-     "total": "89042.577190"
+     "total": "89042.577190",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "92240.057190"
+      }
+     }
     },
     {
      "id": "ip-transmission-37",
@@ -21223,7 +24793,19 @@
        "amount": "16.803490"
       }
      ],
-     "total": "95863.723490"
+     "total": "95863.723490",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "102409.723490"
+      },
+      "energyTwice": {
+       "total": "103877.466980"
+      },
+      "oldPeak": {
+       "total": "151159.723490"
+      }
+     }
     },
     {
      "id": "ip-transmission-38",
@@ -21281,7 +24863,13 @@
        "amount": "185.239890"
       }
      ],
-     "total": "176192.579890"
+     "total": "176192.579890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "184024.819890"
+      }
+     }
     },
     {
      "id": "ip-transmission-39",
@@ -21339,7 +24927,19 @@
        "amount": "59.608560"
       }
      ],
-     "total": "137013.858560"
+     "total": "137013.858560",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "ip-primary",
+       "total": "146565.128560"
+      },
+      "energyTwice": {
+       "total": "165441.717120"
+      },
+      "oldPeak": {
+       "total": "137013.858560"
+      }
+     }
     }
    ]
   },
@@ -21391,7 +24991,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "93.640000"
+     "total": "93.640000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "120.220000"
+      }
+     }
     },
     {
      "id": "ehg-01",
@@ -21437,7 +25043,19 @@
        "amount": "0.065890"
       }
      ],
-     "total": "163.745890"
+     "total": "163.745890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "198.220000"
+      },
+      "energyTwice": {
+       "total": "230.451780"
+      },
+      "oldPeak": {
+       "total": "163.745890"
+      }
+     }
     },
     {
      "id": "ehg-02",
@@ -21483,7 +25101,13 @@
        "amount": "0.066000"
       }
      ],
-     "total": "743.936000"
+     "total": "743.936000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1013.400000"
+      }
+     }
     },
     {
      "id": "ehg-03",
@@ -21529,7 +25153,19 @@
        "amount": "0.066110"
       }
      ],
-     "total": "1422.216110"
+     "total": "1422.216110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1845.540000"
+      },
+      "energyTwice": {
+       "total": "1489.132220"
+      },
+      "oldPeak": {
+       "total": "1422.216110"
+      }
+     }
     },
     {
      "id": "ehg-04",
@@ -21575,7 +25211,13 @@
        "amount": "0.110000"
       }
      ],
-     "total": "204.990000"
+     "total": "204.990000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "250.440000"
+      }
+     }
     },
     {
      "id": "ehg-05",
@@ -21621,7 +25263,19 @@
        "amount": "4.400110"
       }
      ],
-     "total": "5809.410110"
+     "total": "5809.410110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "6976.170000"
+      },
+      "energyTwice": {
+       "total": "10263.510220"
+      },
+      "oldPeak": {
+       "total": "5532.610110"
+      }
+     }
     },
     {
      "id": "ehg-06",
@@ -21667,7 +25321,13 @@
        "amount": "1.313510"
       }
      ],
-     "total": "1716.113510"
+     "total": "1716.113510",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2133.630000"
+      }
+     }
     },
     {
      "id": "ehg-07",
@@ -21713,7 +25373,19 @@
        "amount": "9.845110"
       }
      ],
-     "total": "11175.905110"
+     "total": "11175.905110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "11214.980000"
+      },
+      "energyTwice": {
+       "total": "21141.840220"
+      },
+      "oldPeak": {
+       "total": "11051.345110"
+      }
+     }
     },
     {
      "id": "ehg-08",
@@ -21759,7 +25431,13 @@
        "amount": "5.561490"
       }
      ],
-     "total": "6694.391490"
+     "total": "6694.391490",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "7278.220000"
+      }
+     }
     },
     {
      "id": "ehg-09",
@@ -21805,7 +25483,19 @@
        "amount": "1.050610"
       }
      ],
-     "total": "1366.960610"
+     "total": "1366.960610",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1720.530000"
+      },
+      "energyTwice": {
+       "total": "2430.461220"
+      },
+      "oldPeak": {
+       "total": "2142.000610"
+      }
+     }
     },
     {
      "id": "ehg-10",
@@ -21851,7 +25541,13 @@
        "amount": "3.283610"
       }
      ],
-     "total": "4333.193610"
+     "total": "4333.193610",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "5229.980000"
+      }
+     }
     },
     {
      "id": "ehg-11",
@@ -21897,7 +25593,19 @@
        "amount": "2.343770"
       }
      ],
-     "total": "3077.343770"
+     "total": "3077.343770",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3739.780000"
+      },
+      "energyTwice": {
+       "total": "5449.877540"
+      },
+      "oldPeak": {
+       "total": "3077.343770"
+      }
+     }
     },
     {
      "id": "ehg-12",
@@ -21943,7 +25651,13 @@
        "amount": "3.283500"
       }
      ],
-     "total": "4333.093500"
+     "total": "4333.093500",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "5229.840000"
+      }
+     }
     },
     {
      "id": "ehg-13",
@@ -21989,7 +25703,19 @@
        "amount": "0.923890"
       }
      ],
-     "total": "1875.313890"
+     "total": "1875.313890",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2351.600000"
+      },
+      "energyTwice": {
+       "total": "2810.547780"
+      },
+      "oldPeak": {
+       "total": "1875.313890"
+      }
+     }
     },
     {
      "id": "ehg-14",
@@ -22035,7 +25761,13 @@
        "amount": "7.590000"
       }
      ],
-     "total": "8609.400000"
+     "total": "8609.400000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "8661.990000"
+      }
+     }
     },
     {
      "id": "ehg-15",
@@ -22081,7 +25813,19 @@
        "amount": "0.572110"
       }
      ],
-     "total": "744.382110"
+     "total": "744.382110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "967.260000"
+      },
+      "energyTwice": {
+       "total": "1323.514220"
+      },
+      "oldPeak": {
+       "total": "744.382110"
+      }
+     }
     },
     {
      "id": "ehg-16",
@@ -22127,7 +25871,13 @@
        "amount": "4.001910"
       }
      ],
-     "total": "5274.831910"
+     "total": "5274.831910",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "6336.670000"
+      }
+     }
     },
     {
      "id": "ehg-17",
@@ -22173,7 +25923,19 @@
        "amount": "1.967790"
       }
      ],
-     "total": "2579.107790"
+     "total": "2579.107790",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3151.030000"
+      },
+      "energyTwice": {
+       "total": "4571.055580"
+      },
+      "oldPeak": {
+       "total": "3070.427790"
+      }
+     }
     },
     {
      "id": "ehg-18",
@@ -22219,7 +25981,13 @@
        "amount": "4.178680"
       }
      ],
-     "total": "5509.128680"
+     "total": "5509.128680",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "6613.580000"
+      }
+     }
     },
     {
      "id": "ehg-19",
@@ -22265,7 +26033,19 @@
        "amount": "3.064600"
       }
      ],
-     "total": "4042.294600"
+     "total": "4042.294600",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "4885.810000"
+      },
+      "energyTwice": {
+       "total": "7144.519200"
+      },
+      "oldPeak": {
+       "total": "4180.694600"
+      }
+     }
     },
     {
      "id": "ehg-20",
@@ -22311,7 +26091,13 @@
        "amount": "0.773740"
       }
      ],
-     "total": "996.723740"
+     "total": "996.723740",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1281.110000"
+      }
+     }
     },
     {
      "id": "ehg-21",
@@ -22357,7 +26143,19 @@
        "amount": "3.913580"
       }
      ],
-     "total": "5157.743580"
+     "total": "5157.743580",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "6198.240000"
+      },
+      "energyTwice": {
+       "total": "9119.357160"
+      },
+      "oldPeak": {
+       "total": "5040.103580"
+      }
+     }
     },
     {
      "id": "ehg-22",
@@ -22403,7 +26201,13 @@
        "amount": "2.495460"
       }
      ],
-     "total": "3286.255460"
+     "total": "3286.255460",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3991.310000"
+      }
+     }
     },
     {
      "id": "ehg-23",
@@ -22449,7 +26253,19 @@
        "amount": "4.012910"
       }
      ],
-     "total": "4822.332910"
+     "total": "4822.332910",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "5270.820000"
+      },
+      "energyTwice": {
+       "total": "8884.485820"
+      },
+      "oldPeak": {
+       "total": "5140.652910"
+      }
+     }
     },
     {
      "id": "ehg-24",
@@ -22495,7 +26311,13 @@
        "amount": "8.910000"
       }
      ],
-     "total": "10111.680000"
+     "total": "10111.680000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "10156.370000"
+      }
+     }
     },
     {
      "id": "ehg-25",
@@ -22541,7 +26363,19 @@
        "amount": "2.012120"
       }
      ],
-     "total": "2637.822120"
+     "total": "2637.822120",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3220.380000"
+      },
+      "energyTwice": {
+       "total": "4674.634240"
+      },
+      "oldPeak": {
+       "total": "3115.302120"
+      }
+     }
     },
     {
      "id": "ehg-26",
@@ -22587,7 +26421,13 @@
        "amount": "2.321440"
       }
      ],
-     "total": "3047.821440"
+     "total": "3047.821440",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3704.960000"
+      }
+     }
     },
     {
      "id": "ehg-27",
@@ -22633,7 +26473,19 @@
        "amount": "4.928110"
       }
      ],
-     "total": "5928.688110"
+     "total": "5928.688110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "6457.130000"
+      },
+      "energyTwice": {
+       "total": "10917.276220"
+      },
+      "oldPeak": {
+       "total": "5928.688110"
+      }
+     }
     },
     {
      "id": "ehg-28",
@@ -22679,7 +26531,13 @@
        "amount": "0.772090"
       }
      ],
-     "total": "1562.502090"
+     "total": "1562.502090",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1976.620000"
+      }
+     }
     },
     {
      "id": "ehg-29",
@@ -22725,7 +26583,19 @@
        "amount": "0.214390"
       }
      ],
-     "total": "337.944390"
+     "total": "337.944390",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "433.450000"
+      },
+      "energyTwice": {
+       "total": "554.958780"
+      },
+      "oldPeak": {
+       "total": "337.944390"
+      }
+     }
     },
     {
      "id": "ehg-30",
@@ -22771,7 +26641,13 @@
        "amount": "7.590110"
       }
      ],
-     "total": "8613.676110"
+     "total": "8613.676110",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "8678.120000"
+      }
+     }
     },
     {
      "id": "ehg-31",
@@ -22817,7 +26693,19 @@
        "amount": "3.064710"
       }
      ],
-     "total": "4043.796710"
+     "total": "4043.796710",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "4885.930000"
+      },
+      "energyTwice": {
+       "total": "7146.121420"
+      },
+      "oldPeak": {
+       "total": "4180.814710"
+      }
+     }
     },
     {
      "id": "ehg-32",
@@ -22863,7 +26751,13 @@
        "amount": "0.385000"
       }
      ],
-     "total": "490.877000"
+     "total": "490.877000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "505.140000"
+      }
+     }
     },
     {
      "id": "ehg-33",
@@ -22909,7 +26803,19 @@
        "amount": "3.102000"
       }
      ],
-     "total": "4091.238000"
+     "total": "4091.238000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "4947.070000"
+      },
+      "energyTwice": {
+       "total": "7231.310000"
+      },
+      "oldPeak": {
+       "total": "4091.238000"
+      }
+     }
     },
     {
      "id": "ehg-34",
@@ -22955,7 +26861,13 @@
        "amount": "3.740000"
       }
      ],
-     "total": "4231.906000"
+     "total": "4231.906000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "4319.410000"
+      }
+     }
     },
     {
      "id": "ehg-35",
@@ -23001,7 +26913,19 @@
        "amount": "2.260390"
       }
      ],
-     "total": "3210.224390"
+     "total": "3210.224390",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3908.300000"
+      },
+      "energyTwice": {
+       "total": "5498.354780"
+      },
+      "oldPeak": {
+       "total": "3366.620390"
+      }
+     }
     },
     {
      "id": "ehg-36",
@@ -23047,7 +26971,13 @@
        "amount": "1.306800"
       }
      ],
-     "total": "2667.050800"
+     "total": "2667.050800",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "3297.310000"
+      }
+     }
     },
     {
      "id": "ehg-37",
@@ -23093,7 +27023,19 @@
        "amount": "1.269620"
       }
      ],
-     "total": "1661.314620"
+     "total": "1661.314620",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "2073.190000"
+      },
+      "energyTwice": {
+       "total": "2946.524240"
+      },
+      "oldPeak": {
+       "total": "1661.314620"
+      }
+     }
     },
     {
      "id": "ehg-38",
@@ -23139,7 +27081,13 @@
        "amount": "3.392840"
       }
      ],
-     "total": "4481.827840"
+     "total": "4481.827840",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "5410.230000"
+      }
+     }
     },
     {
      "id": "ehg-39",
@@ -23185,7 +27133,19 @@
        "amount": "0.607200"
       }
      ],
-     "total": "1228.125200"
+     "total": "1228.125200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "mgs-secondary",
+       "total": "1577.670000"
+      },
+      "energyTwice": {
+       "total": "1842.772400"
+      },
+      "oldPeak": {
+       "total": "1693.147200"
+      }
+     }
     }
    ]
   },
@@ -23233,7 +27193,13 @@
        "amount": "0.000000"
       }
      ],
-     "total": "69.160000"
+     "total": "69.160000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "35.970000"
+      }
+     }
     },
     {
      "id": "church-01",
@@ -23275,7 +27241,19 @@
        "amount": "0.065890"
       }
      ],
-     "total": "157.512380"
+     "total": "157.512380",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "106.880000"
+      },
+      "energyTwice": {
+       "total": "245.854760"
+      },
+      "oldPeak": {
+       "total": "157.512380"
+      }
+     }
     },
     {
      "id": "church-02",
@@ -23317,7 +27295,13 @@
        "amount": "0.066000"
       }
      ],
-     "total": "157.662000"
+     "total": "157.662000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "107.000000"
+      }
+     }
     },
     {
      "id": "church-03",
@@ -23359,7 +27343,19 @@
        "amount": "0.066110"
       }
      ],
-     "total": "157.801620"
+     "total": "157.801620",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "107.110000"
+      },
+      "energyTwice": {
+       "total": "246.443240"
+      },
+      "oldPeak": {
+       "total": "157.801620"
+      }
+     }
     },
     {
      "id": "church-04",
@@ -23401,7 +27397,13 @@
        "amount": "0.022000"
       }
      ],
-     "total": "98.654000"
+     "total": "98.654000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "59.640000"
+      }
+     }
     },
     {
      "id": "church-05",
@@ -23443,7 +27445,19 @@
        "amount": "1.320110"
       }
      ],
-     "total": "1839.189620"
+     "total": "1839.189620",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "1325.530000"
+      },
+      "energyTwice": {
+       "total": "3609.219240"
+      },
+      "oldPeak": {
+       "total": "1839.189620"
+      }
+     }
     },
     {
      "id": "church-06",
@@ -23485,7 +27499,13 @@
        "amount": "1.724690"
       }
      ],
-     "total": "2381.651980"
+     "total": "2381.651980",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "1718.630000"
+      }
+     }
     },
     {
      "id": "church-07",
@@ -23527,7 +27547,19 @@
        "amount": "3.025000"
       }
      ],
-     "total": "4125.140000"
+     "total": "4125.140000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "2982.070000"
+      },
+      "energyTwice": {
+       "total": "8181.110000"
+      },
+      "oldPeak": {
+       "total": "4125.140000"
+      }
+     }
     },
     {
      "id": "church-08",
@@ -23569,7 +27601,13 @@
        "amount": "0.330110"
       }
      ],
-     "total": "511.779620"
+     "total": "511.779620",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "363.610000"
+      }
+     }
     },
     {
      "id": "church-09",
@@ -23611,7 +27649,19 @@
        "amount": "0.552750"
       }
      ],
-     "total": "810.290500"
+     "total": "810.290500",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "579.930000"
+      },
+      "energyTwice": {
+       "total": "1551.441000"
+      },
+      "oldPeak": {
+       "total": "810.290500"
+      }
+     }
     },
     {
      "id": "church-10",
@@ -23653,7 +27703,13 @@
        "amount": "0.880000"
       }
      ],
-     "total": "1249.080000"
+     "total": "1249.080000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "897.900000"
+      }
+     }
     },
     {
      "id": "church-11",
@@ -23695,7 +27751,19 @@
        "amount": "1.188110"
       }
      ],
-     "total": "1662.205620"
+     "total": "1662.205620",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "1197.280000"
+      },
+      "energyTwice": {
+       "total": "3255.241240"
+      },
+      "oldPeak": {
+       "total": "1662.205620"
+      }
+     }
     },
     {
      "id": "church-12",
@@ -23737,7 +27805,13 @@
        "amount": "0.660000"
       }
      ],
-     "total": "954.100000"
+     "total": "954.100000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "684.140000"
+      }
+     }
     },
     {
      "id": "church-13",
@@ -23779,7 +27853,19 @@
        "amount": "0.596970"
       }
      ],
-     "total": "869.587740"
+     "total": "869.587740",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "622.910000"
+      },
+      "energyTwice": {
+       "total": "1670.015480"
+      },
+      "oldPeak": {
+       "total": "869.587740"
+      }
+     }
     },
     {
      "id": "church-14",
@@ -23821,7 +27907,13 @@
        "amount": "0.204600"
       }
      ],
-     "total": "343.483200"
+     "total": "343.483200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "241.660000"
+      }
+     }
     },
     {
      "id": "church-15",
@@ -23863,7 +27955,19 @@
        "amount": "0.396000"
       }
      ],
-     "total": "600.132000"
+     "total": "600.132000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "427.640000"
+      },
+      "energyTwice": {
+       "total": "1131.084000"
+      },
+      "oldPeak": {
+       "total": "600.132000"
+      }
+     }
     },
     {
      "id": "church-16",
@@ -23905,7 +28009,13 @@
        "amount": "2.585000"
       }
      ],
-     "total": "3535.180000"
+     "total": "3535.180000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "2554.550000"
+      }
+     }
     },
     {
      "id": "church-17",
@@ -23947,7 +28057,19 @@
        "amount": "0.572000"
       }
      ],
-     "total": "836.104000"
+     "total": "836.104000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "598.650000"
+      },
+      "energyTwice": {
+       "total": "1603.048000"
+      },
+      "oldPeak": {
+       "total": "836.104000"
+      }
+     }
     },
     {
      "id": "church-18",
@@ -23989,7 +28111,13 @@
        "amount": "3.300000"
       }
      ],
-     "total": "4493.860000"
+     "total": "4493.860000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "3249.260000"
+      }
+     }
     },
     {
      "id": "church-19",
@@ -24031,7 +28159,19 @@
        "amount": "0.198110"
       }
      ],
-     "total": "334.795620"
+     "total": "334.795620",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "235.360000"
+      },
+      "energyTwice": {
+       "total": "600.421240"
+      },
+      "oldPeak": {
+       "total": "334.795620"
+      }
+     }
     },
     {
      "id": "church-20",
@@ -24073,7 +28213,13 @@
        "amount": "0.328240"
       }
      ],
-     "total": "509.276080"
+     "total": "509.276080",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "361.800000"
+      }
+     }
     },
     {
      "id": "church-21",
@@ -24115,7 +28261,19 @@
        "amount": "1.304380"
       }
      ],
-     "total": "1818.093960"
+     "total": "1818.093960",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "1310.250000"
+      },
+      "energyTwice": {
+       "total": "3567.037920"
+      },
+      "oldPeak": {
+       "total": "1818.093960"
+      }
+     }
     },
     {
      "id": "church-22",
@@ -24157,7 +28315,13 @@
        "amount": "0.198110"
       }
      ],
-     "total": "334.795620"
+     "total": "334.795620",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "235.360000"
+      }
+     }
     },
     {
      "id": "church-23",
@@ -24199,7 +28363,19 @@
        "amount": "0.308000"
       }
      ],
-     "total": "482.136000"
+     "total": "482.136000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "342.130000"
+      },
+      "energyTwice": {
+       "total": "895.112000"
+      },
+      "oldPeak": {
+       "total": "482.136000"
+      }
+     }
     },
     {
      "id": "church-24",
@@ -24241,7 +28417,13 @@
        "amount": "0.198000"
       }
      ],
-     "total": "334.646000"
+     "total": "334.646000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "235.250000"
+      }
+     }
     },
     {
      "id": "church-25",
@@ -24283,7 +28465,19 @@
        "amount": "0.902110"
       }
      ],
-     "total": "1278.723620"
+     "total": "1278.723620",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "919.390000"
+      },
+      "energyTwice": {
+       "total": "2488.287240"
+      },
+      "oldPeak": {
+       "total": "1278.723620"
+      }
+     }
     },
     {
      "id": "church-26",
@@ -24325,7 +28519,13 @@
        "amount": "0.437690"
       }
      ],
-     "total": "656.027980"
+     "total": "656.027980",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "468.150000"
+      }
+     }
     },
     {
      "id": "church-27",
@@ -24367,7 +28567,19 @@
        "amount": "1.275890"
       }
      ],
-     "total": "1779.902380"
+     "total": "1779.902380",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "1282.570000"
+      },
+      "energyTwice": {
+       "total": "3490.634760"
+      },
+      "oldPeak": {
+       "total": "1779.902380"
+      }
+     }
     },
     {
      "id": "church-28",
@@ -24409,7 +28621,13 @@
        "amount": "2.041600"
       }
      ],
-     "total": "2806.577200"
+     "total": "2806.577200",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "2026.560000"
+      }
+     }
     },
     {
      "id": "church-29",
@@ -24451,7 +28669,19 @@
        "amount": "0.369490"
       }
      ],
-     "total": "564.583580"
+     "total": "564.583580",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "401.880000"
+      },
+      "energyTwice": {
+       "total": "1059.997160"
+      },
+      "oldPeak": {
+       "total": "564.583580"
+      }
+     }
     },
     {
      "id": "church-30",
@@ -24493,7 +28723,13 @@
        "amount": "0.264110"
       }
      ],
-     "total": "423.277620"
+     "total": "423.277620",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "299.480000"
+      }
+     }
     },
     {
      "id": "church-31",
@@ -24535,7 +28771,19 @@
        "amount": "1.760000"
       }
      ],
-     "total": "2429.000000"
+     "total": "2429.000000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "1752.940000"
+      },
+      "energyTwice": {
+       "total": "4788.840000"
+      },
+      "oldPeak": {
+       "total": "2429.000000"
+      }
+     }
     },
     {
      "id": "church-32",
@@ -24577,7 +28825,13 @@
        "amount": "0.285890"
       }
      ],
-     "total": "452.492380"
+     "total": "452.492380",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "320.650000"
+      }
+     }
     },
     {
      "id": "church-33",
@@ -24619,7 +28873,19 @@
        "amount": "0.924000"
       }
      ],
-     "total": "1308.068000"
+     "total": "1308.068000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "940.660000"
+      },
+      "energyTwice": {
+       "total": "2546.996000"
+      },
+      "oldPeak": {
+       "total": "1308.068000"
+      }
+     }
     },
     {
      "id": "church-34",
@@ -24661,7 +28927,13 @@
        "amount": "0.808610"
       }
      ],
-     "total": "1153.356620"
+     "total": "1153.356620",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "828.540000"
+      }
+     }
     },
     {
      "id": "church-35",
@@ -24703,7 +28975,19 @@
        "amount": "1.171940"
       }
      ],
-     "total": "1640.521480"
+     "total": "1640.521480",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "1181.560000"
+      },
+      "energyTwice": {
+       "total": "3211.872960"
+      },
+      "oldPeak": {
+       "total": "1640.521480"
+      }
+     }
     },
     {
      "id": "church-36",
@@ -24745,7 +29029,13 @@
        "amount": "0.550000"
       }
      ],
-     "total": "806.610000"
+     "total": "806.610000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "577.260000"
+      }
+     }
     },
     {
      "id": "church-37",
@@ -24787,7 +29077,19 @@
        "amount": "0.420200"
       }
      ],
-     "total": "632.568400"
+     "total": "632.568400",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "451.150000"
+      },
+      "energyTwice": {
+       "total": "1195.986800"
+      },
+      "oldPeak": {
+       "total": "632.568400"
+      }
+     }
     },
     {
      "id": "church-38",
@@ -24829,7 +29131,13 @@
        "amount": "0.940500"
       }
      ],
-     "total": "1330.201000"
+     "total": "1330.201000",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "956.690000"
+      }
+     }
     },
     {
      "id": "church-39",
@@ -24871,7 +29179,19 @@
        "amount": "0.945890"
       }
      ],
-     "total": "1337.432380"
+     "total": "1337.432380",
+     "mistakes": {
+      "wrongSchedule": {
+       "used": "sgs",
+       "total": "961.930000"
+      },
+      "energyTwice": {
+       "total": "2605.694760"
+      },
+      "oldPeak": {
+       "total": "1337.432380"
+      }
+     }
     }
    ]
   }

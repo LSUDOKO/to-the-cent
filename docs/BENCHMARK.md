@@ -23,15 +23,17 @@ Both get the same pages, the same facts about the account, and the same inputs. 
 
 Take each held-out bill. Leave half of them as they are. Put one mistake in each of the others:
 
-1. The amount the calculator gives on another schedule for the same usage class.
-2. Energy or demand counted twice.
-3. Last year's peak demand used as this month's demand.
-4. One rider charged twice.
-5. One digit pair swapped in the total.
+1. The bill is worked out on a neighbouring rate schedule.
+2. The energy is counted twice.
+3. The highest demand of the past year is used as this month's demand.
+4. The largest rider is charged twice.
+5. Two neighbouring digits of the total are swapped.
 
-These mistakes are planted, and the results must say so. The first copies a mistake that cities have reported in public. The other four are plausible, and we have no source for them. The seed is fixed.
+The utility's calculator gives the wrong amount for the first three. The fourth adds one of the calculator's own lines. If a mistake does not change a bill, the next mistake in the list is used.
 
-For each approach, count the wrong bills it caught, the right bills it accused, and the bills it gave no answer on. A bill counts as wrong when it differs from the calculator by more than one cent.
+These mistakes are planted, and the results must say so. The first copies a mistake that cities have reported in public. The other four are plausible, and we have no source for them. Bills are chosen by position, so nothing is random.
+
+For each approach, count the wrong bills it caught, the right bills it accused, and the bills it gave no answer on. For each wrong bill it caught, also check whether it claims the right amount. A bill counts as wrong when it differs from the calculator by more than one cent.
 
 ## What would change our mind
 
