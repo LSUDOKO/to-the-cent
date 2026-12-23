@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "bun:test";
+import { generateKeyPairSync, sign } from "node:crypto";
 import { SQL } from "bun";
 import { CaseStore } from "@/cases/store";
 import { replayAsk } from "@/models/replay";
@@ -7,11 +8,24 @@ import { exampleOf, readBillForm, WRONG_COLUMN } from "@/web/bill-form";
 import { type CaseView, handle, type Services } from "./handle";
 import { openPublished } from "./published";
 import published from "./published.json";
+import { verifiedEmail } from "./sign-in";
 
 const SITE = "https://example.test";
 const { programs, readRecording } = openPublished(published);
 const schedules = (await loadKingsportSchedules()).filter(({ id }) => programs.has(id));
 const known = [...new Set([...programs.values()].flatMap(({ needs }) => needs))];
+
+const keys = generateKeyPairSync("rsa", { modulusLength: 2048 });
+const publicKey = keys.publicKey.export({ type: "spki", format: "pem" }).toString();
+const encode = (part: unknown) => Buffer.from(JSON.stringify(part)).toString("base64url");
+
+/** A sign-in token as Clerk makes it, but signed with a key made for this test. */
+function signIn({ site = SITE, age = 0, verified = true } = {}): string {
+  const now = Math.floor(Date.now() / 1000) - age;
+  const claims = { iss: "https://clerk.test", sub: "user_1", azp: site, iat: now, nbf: now, exp: now + 60 };
+  const signed = `${encode({ alg: "RS256", typ: "JWT", kid: "test", cat: "cl_B7d4PD111AAA" })}.${encode({ ...claims, email: "dana@school.test", email_verified: verified })}`;
+  return `${signed}.${sign("sha256", Buffer.from(signed), keys.privateKey).toString("base64url")}`;
+}
 
 let services: Services;
 beforeEach(async () => {
@@ -22,6 +36,7 @@ beforeEach(async () => {
     investigator: { ask: replayAsk(readRecording), vendor: "anthropic", mostTests: 5 },
     store: new CaseStore(sql),
     allow: async () => true,
+    verifiedEmail: (token, site) => verifiedEmail(token, site, publicKey),
   };
 });
 
@@ -36,11 +51,15 @@ const exampleBill = (id: string) => {
 /** A browser: it keeps its cookie and names its own site when it posts. */
 function browser(origin = SITE) {
   let cookie = "";
-  const send = async (method: string, path: string, body?: unknown) => {
+  const send = async (method: string, path: string, body?: unknown, token?: string) => {
     const response = await handle(
       new Request(`${SITE}/api/${path}`, {
         method,
-        headers: { cookie, ...(method === "POST" ? { origin } : {}) },
+        headers: {
+          cookie,
+          ...(method === "POST" ? { origin } : {}),
+          ...(token ? { authorization: `Bearer ${token}` } : {}),
+        },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       }),
       services,
@@ -48,7 +67,7 @@ function browser(origin = SITE) {
     cookie = response.headers.get("set-cookie")?.split(";")[0] ?? cookie;
     return { status: response.status, body: await response.json() };
   };
-  const post = (path: string, body: unknown) => send("POST", path, body);
+  const post = (path: string, body: unknown, token?: string) => send("POST", path, body, token);
   /** Opens a case and asks for steps until it waits for a person, as the page does. */
   const open = async (bill: unknown) => {
     let { status, body } = await post("cases", bill);
@@ -130,5 +149,34 @@ describe("a case over the API", () => {
   it("asks a busy caller to wait", async () => {
     services.allow = async () => false;
     expect((await browser().get("cases")).status).toBe(429);
+  });
+});
+
+describe("signing in", () => {
+  const approve = { by: "Dana", approve: true };
+
+  it("puts the verified email on an approval, and works without one", async () => {
+    const visitor = browser();
+    const first = (await visitor.open(exampleBill("sgs"))).body;
+    const signed = await visitor.post(`cases/${first.id}/decision`, approve, signIn());
+    expect(signed.body.state.decision).toMatchObject({ by: "Dana", email: "dana@school.test" });
+    const second = (await visitor.open(exampleBill("sgs"))).body;
+    const typed = await visitor.post(`cases/${second.id}/decision`, approve);
+    expect(typed.body.state.decision.email).toBeUndefined();
+  });
+
+  it("refuses a proof that is forged, old, unverified or made for another site, and records nothing", async () => {
+    const visitor = browser();
+    const { id } = (await visitor.open(exampleBill("sgs"))).body;
+    const [head, , signature] = signIn().split(".");
+    const forged = `${head}.${encode({ email: "boss@school.test", email_verified: true })}.${signature}`;
+    for (const token of [
+      forged,
+      signIn({ age: 3600 }),
+      signIn({ verified: false }),
+      signIn({ site: "https://x.test" }),
+    ])
+      expect((await visitor.post(`cases/${id}/decision`, approve, token)).status).toBe(401);
+    expect((await visitor.get(`cases/${id}`)).body.state.status).toBe("awaiting-approval");
   });
 });

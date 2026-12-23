@@ -28,6 +28,7 @@ Each claim, and where to check it. No account or key is needed. The live site is
 | Case history cannot be changed or deleted by the website                                     | `migrations/0002_website_role.sql`                                                                                          |
 | A crash or a double click cannot repeat a step                                               | `src/cases/flow.test.ts`, "crashes and conflicts"                                                                           |
 | An agent cannot explain a bill with an invented price                                        | `src/cases/flow.test.ts`, "only with printed numbers"                                                                       |
+| A forged, expired or borrowed sign-in cannot approve a letter                                | `src/api/api.test.ts`, "refuses a proof that is forged"                                                                     |
 | A model never sees the account number                                                        | `src/cases/flow.test.ts`, "keeps the account number away from every model"                                                  |
 | A letter cannot contain an invented number                                                   | `src/cases/flow.test.ts`, "rejects an invented number"                                                                      |
 

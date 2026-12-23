@@ -89,8 +89,14 @@ async function record(store: CaseStore, ref: CaseRef, event: CaseEvent): Promise
   return after;
 }
 
-export const decide = (store: CaseStore, ref: CaseRef, by: string, approve: boolean, note = ""): Promise<StoredCase> =>
-  record(store, ref, { type: "decided", by, approve, note });
+export const decide = (
+  store: CaseStore,
+  ref: CaseRef,
+  by: string,
+  approve: boolean,
+  { note = "", email }: { note?: string; email?: string | undefined } = {},
+): Promise<StoredCase> =>
+  record(store, ref, { type: "decided", by, approve, note, ...(email === undefined ? {} : { email }) });
 
 export const recordCredit = (store: CaseStore, ref: CaseRef, amount: string, onBill: string): Promise<StoredCase> =>
   record(store, ref, { type: "credited", amount, onBill });

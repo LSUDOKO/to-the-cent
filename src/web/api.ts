@@ -29,9 +29,14 @@ export class ApiProblem extends Error {
   }
 }
 
-async function call(path: string, body?: unknown): Promise<unknown> {
+/** Proof of who is signed in. It is asked for just before it is sent, because it is valid for a minute. */
+export type GetToken = () => Promise<string>;
+
+async function call(path: string, body?: unknown, token?: GetToken | null): Promise<unknown> {
+  const proof = await token?.();
   const response = await fetch(`/api/${path}`, {
     ...(body === undefined ? {} : { method: "POST", body: JSON.stringify(body) }),
+    ...(proof ? { headers: { authorization: `Bearer ${proof}` } } : {}),
   });
   const answer: unknown = await response.json().catch(() => null);
   if (response.ok) return answer;
@@ -46,8 +51,8 @@ export const listCases = async (): Promise<CaseRecord[]> =>
     .map(read);
 export const readCase = async (id: string): Promise<CaseRecord> =>
   read(CaseFile.parse(await call(`cases/${encodeURIComponent(id)}`)));
-export const postCase = async (path: string, body: unknown): Promise<CaseRecord> =>
-  read(CaseFile.parse(await call(path, body)));
+export const postCase = async (path: string, body: unknown, token?: GetToken | null): Promise<CaseRecord> =>
+  read(CaseFile.parse(await call(path, body, token)));
 
 export const problemText = (error: unknown): string =>
   error instanceof ApiProblem ? error.message : "The server could not be reached. Check your connection and try again.";

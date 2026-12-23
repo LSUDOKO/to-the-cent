@@ -2,6 +2,7 @@ import { join, normalize } from "node:path";
 import { handle } from "@/api/handle";
 import { openPublished } from "@/api/published";
 import published from "@/api/published.json";
+import { verifiedEmail } from "@/api/sign-in";
 import { CaseStore } from "@/cases/store";
 import { replayAsk } from "@/models/replay";
 
@@ -13,6 +14,7 @@ const services = {
   programs,
   investigator: { ask: replayAsk(readRecording), vendor: "anthropic", mostTests: 5 } as const,
   store: new CaseStore(sql),
+  verifiedEmail,
   allow: async () => true,
 };
 

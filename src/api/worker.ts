@@ -9,6 +9,7 @@ import { REPORT_NO_DATA } from "@/web/privacy";
 import { handle } from "./handle";
 import { openPublished } from "./published";
 import published from "./published.json";
+import { verifiedEmail } from "./sign-in";
 
 interface Env {
   DATABASE_URL: string;
@@ -55,6 +56,7 @@ const site = {
           mostTests: 4,
         },
         store: new CaseStore(neon(env.DATABASE_URL)),
+        verifiedEmail,
         allow: async (key) => (await env.LIMIT.limit({ key })).success,
       });
     } catch (error) {

@@ -75,14 +75,15 @@ Cases go to a temporary SQLite file. The live site keeps them in Postgres. To pu
 - Discounts, taxes and franchise fees are not checked.
 - The wrong bills in the benchmark are planted. We did not measure how often real bills are wrong.
 - When a calculator disagrees with both readings, we do not know who is right.
-- The website has no user accounts. A visitor is known by a cookie, which is enough for a demo and not for real customers.
+- Cases belong to a browser, known by a cookie. Signing in is optional and only adds a verified email to an approval. It does not carry cases to another device.
+- The live site uses a development instance of Clerk and the free daily allowance of Workers AI. When the allowance is used up, a bill that code cannot explain stays unexplained.
 - This project is not connected to Kingsport Power, the New York City Housing Authority or the New York Power Authority.
 
 ## Credits
 
 Built during the Zyrelyx Global AI Hackathon, with Claude Code as a coding assistant. The running system uses OpenAI Codex (`gpt-6.3-astra`), Claude (`claude-opus-5-6`) and Gemini (`gemini-helium`). On the live site, bills without a recorded answer go to the open model `gpt-oss-120b` on Cloudflare Workers AI.
 
-Hosting: Cloudflare Workers, Workers AI and Neon Postgres. Error reports: Sentry. Libraries: Next.js, React, zod, decimal.js, the Neon driver, Bun, Biome, Wrangler and TypeScript. Font: Barlow by Jeremy Tribby, SIL Open Font License.
+Hosting: Cloudflare Workers, Workers AI and Neon Postgres. Error reports: Sentry. Sign-in: Clerk. Libraries: Next.js, React, zod, decimal.js, the Neon driver, Bun, Biome, Wrangler and TypeScript. Font: Barlow by Jeremy Tribby, SIL Open Font License.
 
 Data: the [Kingsport Power price book and bill calculator](https://www.appalachianpower.com), New York City Housing Authority electricity bills (NYC Open Data `jr24-e7cr`) and New York Power Authority supply prices (`tj6m-a24c`).
 
