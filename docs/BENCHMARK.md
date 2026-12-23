@@ -45,3 +45,12 @@ For each approach, count the wrong bills it caught, the right bills it accused, 
 - One utility, one month and one country.
 - One run for each schedule. Model answers vary, so small differences mean little.
 - Where the calculator disagrees with both readings, the calculator is still the answer key in both tests. Either side may be the wrong one.
+
+## Changed after the plan
+
+The plan was committed before the final runs. These parts changed later, and the git history shows each edit:
+
+- **While the final runs were going.** Mistake 2 was narrowed from "energy or demand" to energy. Bills are chosen by position instead of by a fixed seed. If a mistake does not change a bill, the next one in the list is used. No score had been worked out yet.
+- **After seeing the scores.** The table for only the proven schedules was added. It makes the lead over a single model look smaller, from 28 accusations to 4.
+
+Earlier trial runs on the same schedules led to fixes in the program, such as adding riders after the minimum bill and naming on-peak demand apart from the highest demand. The held-out bills were scored in those trials too, so they are unseen by the agents but not by us.

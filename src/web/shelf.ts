@@ -17,11 +17,18 @@ export const recordedAsk: Ask = createAsk(
  * A stored proof is never trusted. When the server starts, every proof runs again from the recorded
  * answers, and only that run can produce a `ProvenProgram`.
  */
-let shelf: Promise<ProvenSchedule[]> | null = null;
 export const loadShelf = (): Promise<ProvenSchedule[]> => {
-  shelf ??= proveAll();
-  return shelf;
+  globalThis.provenShelf ??= proveAll().catch((error: unknown) => {
+    globalThis.provenShelf = undefined; // Try again on the next request instead of failing until a restart.
+    throw error;
+  });
+  return globalThis.provenShelf;
 };
+
+declare global {
+  /** Next.js loads this file once for startup and once for the pages. Both must share one set of proofs. */
+  var provenShelf: Promise<ProvenSchedule[]> | undefined;
+}
 
 async function proveAll(): Promise<ProvenSchedule[]> {
   const [book, schedules] = await Promise.all([loadKingsportBook(), loadKingsportSchedules()]);

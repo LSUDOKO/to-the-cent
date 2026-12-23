@@ -136,10 +136,14 @@ describe("a case", () => {
     expect(prompts[1]).toContain("RESULT: total $106.00. It must be $110.00.");
   });
 
-  it("writes no letter when nothing explains the bill, or the vendor is down", async () => {
-    answers = { "bill.investigate": [new ModelError("down", "openai", false)] };
+  it("writes no letter without a cause, and says whether an agent finished looking", async () => {
+    const wrong = { change: { kind: "input", input: "kw", value: "41" }, why: "The reading may be off by one" };
+    answers = { "bill.investigate": [wrong, wrong, wrong, new ModelError("down", "openai", false)] };
     await openCase(tools, ref, bill({ billed: "111.11" }));
-    expect(await advance(tools, ref)).toMatchObject({ status: "unexplained" });
+    expect(await advance(tools, ref)).toMatchObject({ status: "unexplained", agent: "searched" });
+    const outage = { ...ref, caseId: "case-2" };
+    await openCase(tools, outage, bill({ billed: "111.11" }));
+    expect(await advance(tools, outage)).toMatchObject({ status: "unexplained", agent: "unavailable" });
   });
 
   it("does not claim on an estimated reading or judge a schedule that is not proven", async () => {

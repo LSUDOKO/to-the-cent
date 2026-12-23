@@ -24,13 +24,15 @@ To The Cent makes the agents earn the right to an opinion.
 
 Twelve rate schedules from one real price book. The 240 test bills were never shown to an agent. Half of them carry one mistake that we planted.
 
+On the 8 schedules that To The Cent proved:
+
 | Approach        | Wrong bills caught | Right bills accused | No answer |
 | --------------- | ------------------ | ------------------- | --------- |
-| Claude alone    | 120 of 120         | 28 of 120           | 0         |
-| Codex alone     | 120 of 120         | 28 of 120           | 0         |
-| **To The Cent** | 80 of 120          | **0 of 120**        | 80        |
+| Claude alone    | 80 of 80           | 4 of 80             | 0         |
+| Codex alone     | 80 of 80           | 4 of 80             | 0         |
+| **To The Cent** | 80 of 80           | **0 of 80**         | 0         |
 
-To The Cent proved 8 of the 12 schedules and refused to judge bills on the other 4. That is why it misses 40 wrong bills. On the 8 proven schedules it got all 160 bills right, and a single model accused 4 of 80 right bills.
+On the other 4 schedules it refused to judge all 80 bills, so it missed 40 wrong ones. A single model caught those 40, and accused 24 of the 40 right bills. "Right" on these four means right according to the utility's calculator, which is itself in question.
 
 On the 4 refused schedules the utility's calculator disagrees with both readings. For Industrial Power, Secondary voltage, an agent worked out why without seeing inside the calculator: a price of $7.25 where the price book says $7.24, a missing 3,000 kW minimum, and two other differences. Its explanation predicts 20 of 20 unseen answers, and the [spreadsheet's cells](data/kingsport/ip-secondary-cells.json) agree with it. For Industrial Power, Primary voltage, the explanation predicts only 18 of 20.
 

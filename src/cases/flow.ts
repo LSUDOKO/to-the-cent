@@ -32,7 +32,7 @@ async function nextStep(state: CaseState, { programs, investigator }: FlowTools)
       };
     }
     case "differs":
-      return { type: "explained", causes: await explain(state.bill, programs, investigator) };
+      return { type: "explained", ...(await explain(state.bill, programs, investigator)) };
     case "explained": {
       const program = programs.get(state.bill.schedule);
       if (!program) return null;
