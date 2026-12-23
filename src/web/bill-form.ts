@@ -50,6 +50,18 @@ export function exampleOf({ id, heldOut }: Schedule): ExampleBill {
   return { id, usage: example.usage, billed: Number(example.mistakes.wrongSchedule.total).toFixed(2) };
 }
 
+/**
+ * A bill that no common mistake explains: the service charge is the price from the next column of
+ * page 50, $216.28 instead of $69.28. An agent has to find that.
+ */
+export const WRONG_COLUMN = {
+  filledFor: "mgs-secondary",
+  schedule: "mgs-secondary",
+  kw: "32",
+  kwh: "8320",
+  billed: "1498.85",
+} satisfies Fields;
+
 /** Read the form, or fill it with an example: a bill worked out on the wrong rate schedule. */
 export function readBillForm(
   fields: Fields,

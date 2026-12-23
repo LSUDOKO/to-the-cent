@@ -234,6 +234,15 @@ button.plain {
   color: var(--action);
   background: transparent;
 }
+button.link {
+  padding: 0;
+  color: var(--action);
+  background: none;
+  border: 0;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -287,6 +296,20 @@ details > summary {
 .steps li.done::before {
   background: var(--proven);
   border-color: var(--proven);
+}
+.steps li.working {
+  color: var(--quiet);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .steps li.working::before {
+    animation: working 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes working {
+    to {
+      background: var(--mark);
+      border-color: var(--ink);
+    }
+  }
 }
 blockquote {
   margin: 0.6rem 0;

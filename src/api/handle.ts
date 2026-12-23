@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { Bill } from "@/cases/case";
-import { advance, decide, type FlowTools, NoSuchCase, openCase, recordCredit } from "@/cases/flow";
+import { decide, type FlowTools, NoSuchCase, openCase, recordCredit, takeStep } from "@/cases/flow";
 import { InvalidTransition } from "@/cases/state";
 import type { StoredCase } from "@/cases/store";
 import { USAGE_NAMES } from "@/tariff/program";
@@ -95,14 +95,21 @@ async function route(request: Request, services: Services): Promise<Response> {
     if (missing) throw new Refused(400, `This schedule needs ${USAGE_NAMES[missing]}`);
     const ref = { tenant: visitor ?? crypto.randomUUID(), caseId: crypto.randomUUID() };
     const opened = await openCase(services, ref, { ...bill, account: "EXAMPLE-0001", month: "2026-11" });
-    return view(ref.caseId, await advance(services, ref, opened), remember(ref.tenant));
+    return view(ref.caseId, await takeStep(services, ref, opened), remember(ref.tenant));
   }
 
   if (!visitor || !z.uuid().safeParse(caseId).success) throw new NoSuchCase();
   const ref = { tenant: visitor, caseId };
   switch (method) {
-    case "GET":
-      return view(caseId, await advance(services, ref)); // Finishes a case whose first request was cut off.
+    case "GET": {
+      const found = await services.store.read(ref.tenant, ref.caseId);
+      if (!found) throw new NoSuchCase();
+      return view(caseId, found);
+    }
+    // One step at a time, so a visitor sees each idea tested, and a request that is cut off loses only one step.
+    case "POST step":
+      await bodyOf(request, z.object({}));
+      return view(caseId, await takeStep(services, ref));
     case "POST decision": {
       const { by, approve, note } = await bodyOf(request, Decision);
       return view(caseId, await decide(services.store, ref, by, approve, note));

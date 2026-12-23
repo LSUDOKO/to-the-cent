@@ -2,10 +2,11 @@ import { z } from "zod";
 import type { Ask } from "@/models/ask";
 import { ModelError, type Vendor } from "@/models/types";
 import type { ProvenProgram } from "@/proof/prove";
-import { FormulaError, parseFormula } from "@/tariff/formula";
+import { uncitedNumbers } from "@/tariff/citations";
+import { type Expr, FormulaError, parseFormula } from "@/tariff/formula";
 import { D, dollars, matchesToTheCent } from "@/tariff/money";
 import { type Program, price, USAGE_NAMES, type Usage, type UsageName } from "@/tariff/program";
-import type { Bill, CaseEvent, Cause } from "./case";
+import type { Bill, Cause, Of } from "./case";
 
 export type ProvenPrograms = ReadonlyMap<string, ProvenProgram>;
 
@@ -48,38 +49,90 @@ function knownMistakes(bill: Bill, programs: ProvenPrograms, own: ProvenProgram)
   return [...wrongSchedule, ...wrongInput];
 }
 
-const Attempt = z.object({
-  change: z.union([
-    z.object({ kind: z.literal("input"), input: z.string(), value: z.string().regex(/^\d+(\.\d+)?$/) }),
-    z.object({ kind: z.literal("formula"), step: z.string(), formula: z.string().min(1).max(600) }),
-  ]),
-  why: z.string().min(5).max(300),
-});
-type Attempt = z.infer<typeof Attempt>;
+/** A reading with one digit misread, or with two neighbouring digits in the wrong order. */
+function slips(reading: string): [string, string][] {
+  const digits = [...reading];
+  return digits.flatMap((digit, at): [string, string][] => {
+    if (!/\d/.test(digit)) return [];
+    const others = [..."0123456789"].filter((other) => other !== digit);
+    const misread = others.map((other): [string, string] => [
+      digits.with(at, other).join(""),
+      "One digit of the reading is different",
+    ]);
+    const next = digits[at + 1];
+    if (next === undefined || next === digit || !/\d/.test(next)) return misread;
+    const swapped = digits
+      .with(at, next)
+      .with(at + 1, digit)
+      .join("");
+    return [...misread, [swapped, "Two digits of the reading are swapped"]];
+  });
+}
+
+/** Slips of the hand, tried only when no known mistake fits. Code can try them all, so no agent has to guess. */
+function slipsOfTheHand(bill: Bill, own: ProvenProgram): Cause[] {
+  const inputs = own.needs.filter(isMetered).flatMap((input): Cause[] => {
+    const metered = bill.usage[input];
+    if (metered === undefined) return [];
+    return slips(metered).flatMap(([used, why]) =>
+      reproduces(own, { ...bill.usage, [input]: used }, bill.billed)
+        ? [{ kind: "wrong-input", input, used, metered, why }]
+        : [],
+    );
+  });
+  const charges = own.charges.flatMap(({ name, formula }): Cause[] =>
+    (
+      [
+        ["0", "The charge is missing"],
+        [`2 * (${formula})`, "The charge was added twice"],
+      ] as const
+    ).flatMap(([used, why]) =>
+      reproduces(withFormula(own, name, used), bill.usage, bill.billed)
+        ? [{ kind: "wrong-formula", step: name, used, proven: formula, why }]
+        : [],
+    ),
+  );
+  return [...inputs, ...charges];
+}
+
+function withFormula(program: Program, step: string, formula: string): Program {
+  const swap = <T extends { name: string; expr: Expr }>(list: T[]): T[] =>
+    list.map((item) => (item.name === step ? { ...item, expr: parseFormula(formula) } : item));
+  return { ...program, quantities: swap(program.quantities), charges: swap(program.charges) };
+}
+
+const attemptOn = (names: readonly string[]) => z.object({ step: z.enum(names), formula: z.string().min(1).max(600) });
+type Attempt = z.infer<ReturnType<typeof attemptOn>>;
 
 const SYSTEM = `You investigate one electricity bill that is wrong. Find the single mistake that gives exactly the billed amount.
-You propose one change at a time to a proven formula or to one input. A program tests it and tells you the result.
+You propose one changed formula at a time. A program tests it and tells you the result.
+In "step" put the name of the quantity or charge to change. In "formula" put only the new right-hand side, such as 2 * kw.
+Think of mistakes that people make with a price book: a price from the wrong column or row, a wrong block limit, a price applied to the wrong quantity.
+Use only numbers that are printed in the quotes or used in the formulas. A price worked out backwards from the billed amount explains nothing and is refused.
 Answer only with the requested JSON.`;
 
-function test(own: ProvenProgram, bill: Bill, { change, why }: Attempt): { cause: Cause | null; result: string } {
+/**
+ * Any bill can be "explained" by a price worked out backwards from its total. So a proposal may use
+ * only numbers that the price book prints, and it must still give the billed amount to the cent.
+ */
+function test(
+  own: ProvenProgram,
+  bill: Bill,
+  { step: name, formula }: Attempt,
+): { cause: Cause | null; result: string } {
+  const steps = [...own.quantities, ...own.charges];
+  const proven = steps.find((step) => step.name === name)?.formula ?? "";
   try {
-    if (change.kind === "input") {
-      const input = own.needs.find((name) => name === change.input);
-      const metered = input && bill.usage[input];
-      if (!input || metered === undefined)
-        return { cause: null, result: `This schedule does not use "${change.input}"` };
-      const { total } = price(own, { ...bill.usage, [input]: change.value });
-      const cause: Cause = { kind: "wrong-input", input, used: change.value, metered, why };
-      return { cause: matchesToTheCent(total, new D(bill.billed)) ? cause : null, result: `total ${dollars(total)}` };
-    }
-    const step = [...own.quantities, ...own.charges].find(({ name }) => name === change.step);
-    if (!step) return { cause: null, result: `There is no step named "${change.step}"` };
-    const swap = <T extends { name: string }>(list: T[]) =>
-      list.map((item) => (item === (step as unknown) ? { ...item, expr: parseFormula(change.formula) } : item));
-    const altered: Program = { ...own, quantities: swap(own.quantities), charges: swap(own.charges) };
-    const { total } = price(altered, bill.usage);
-    const cause: Cause = { kind: "wrong-formula", step: step.name, used: change.formula, proven: step.formula, why };
-    return { cause: matchesToTheCent(total, new D(bill.billed)) ? cause : null, result: `total ${dollars(total)}` };
+    const printed = steps.flatMap(({ cites }) => cites.map(({ quote }) => quote)).join(" | ");
+    const [invented] = uncitedNumbers(parseFormula(formula), printed);
+    if (invented) return { cause: null, result: `Refused. The quotes do not contain ${invented}` };
+    const { total } = price(withFormula(own, name, formula), bill.usage);
+    const why = "Every number in it is printed in the price book";
+    const cause: Cause = { kind: "wrong-formula", step: name, used: formula, proven, why };
+    return {
+      cause: matchesToTheCent(total, new D(bill.billed)) ? cause : null,
+      result: `It gives ${dollars(total)}, and the bill says ${dollars(new D(bill.billed))}`,
+    };
   } catch (error) {
     if (!(error instanceof FormulaError)) throw error;
     return { cause: null, result: error.message };
@@ -92,48 +145,57 @@ export interface Investigator {
   mostTests: number;
 }
 
-type Explained = Omit<Extract<CaseEvent, { type: "explained" }>, "type">;
-
-/** Every cause returned here reproduces the billed amount to the cent. Several may fit, and all are kept. */
-export async function explain(bill: Bill, programs: ProvenPrograms, investigator: Investigator): Promise<Explained> {
+/**
+ * The next step towards a cause: code's own checks first, then one idea of an agent at a time. Every
+ * cause returned here reproduces the billed amount to the cent. Several may fit, and all are kept.
+ */
+export async function explain(
+  bill: Bill,
+  tests: readonly Of<"tested">[],
+  programs: ProvenPrograms,
+  investigator: Investigator,
+): Promise<Of<"explained"> | Of<"tested">> {
   const own = programs.get(bill.schedule);
   if (!own) throw new Error(`No proven program for ${bill.schedule}`);
-  const known = knownMistakes(bill, programs, own);
-  if (known.length > 0) return { causes: known, agent: "not-needed" };
+  if (tests.length === 0) {
+    const known = knownMistakes(bill, programs, own);
+    const causes = known.length > 0 ? known : slipsOfTheHand(bill, own);
+    if (causes.length > 0) return { type: "explained", causes, agent: "not-needed" };
+  }
+  if (tests.length >= investigator.mostTests) return { type: "explained", causes: [], agent: "searched" };
 
+  try {
+    const { value } = await investigator.ask(investigator.vendor, {
+      purpose: "bill.investigate",
+      system: SYSTEM,
+      prompt: question(own, bill, tests),
+      schema: attemptOn([...own.quantities, ...own.charges].map(({ name }) => name)),
+      effort: "low",
+    });
+    const { cause, result } = test(own, bill, value);
+    return cause ? { type: "explained", causes: [cause], agent: "searched" } : { type: "tested", ...value, result };
+  } catch (error) {
+    if (!(error instanceof ModelError)) throw error; // A vendor outage leaves the bill unexplained, for a person.
+    return { type: "explained", causes: [], agent: "unavailable" };
+  }
+}
+
+function question(own: ProvenProgram, bill: Bill, tests: readonly Of<"tested">[]): string {
   const correct = price(own, bill.usage);
-  const lines = [
-    ...correct.quantities.map(({ name, formula, amount }) => `  ${name} = ${formula} = ${amount}`),
-    ...correct.lines.map(({ name, formula, amount }) => `  ${name} = ${formula} = ${dollars(amount)}`),
-  ];
+  const amounts = new Map([...correct.quantities, ...correct.lines].map(({ name, amount }) => [name, amount]));
+  const lines = [...own.quantities, ...own.charges].map(
+    ({ name, formula, cites }) =>
+      `  ${name} = ${formula} = ${amounts.get(name)}\n${cites.map(({ page, quote }) => `    page ${page}: "${quote}"`).join("\n")}`,
+  );
   const task = `Billed: ${dollars(new D(bill.billed))}. Correct: ${dollars(correct.total)}. Difference: ${dollars(new D(bill.billed).minus(correct.total))}.
 
 Metered inputs:
 ${own.needs.map((name) => `  ${name} = ${bill.usage[name]} (${USAGE_NAMES[name]})`).join("\n")}
 
-Proven formulas and what they give:
+Proven formulas, what they give, and the price book behind them:
 ${lines.join("\n")}
 
 Formulas may use numbers, + - * /, comparisons, min, max, round(x, places) and if(condition, then, else).`;
-  const log: string[] = [];
-  try {
-    for (let count = 1; count <= investigator.mostTests; count++) {
-      const { value } = await investigator.ask(investigator.vendor, {
-        purpose: "bill.investigate",
-        system: SYSTEM,
-        prompt: [task, ...log].join("\n\n"),
-        schema: Attempt,
-        effort: "medium",
-      });
-      const { cause, result } = test(own, bill, value);
-      if (cause) return { causes: [cause], agent: "searched" };
-      log.push(
-        `TEST ${count}: ${JSON.stringify(value.change)}\nRESULT: ${result}. It must be ${dollars(new D(bill.billed))}.`,
-      );
-    }
-  } catch (error) {
-    if (!(error instanceof ModelError)) throw error; // A vendor outage leaves the bill unexplained, for a person.
-    return { causes: [], agent: "unavailable" };
-  }
-  return { causes: [], agent: "searched" };
+  const log = tests.map(({ step, formula, result }, at) => `TEST ${at + 1}: ${step} = ${formula}\nRESULT: ${result}.`);
+  return [task, ...log].join("\n\n");
 }

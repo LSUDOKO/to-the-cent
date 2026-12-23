@@ -26,7 +26,7 @@ function proven(schedule: string, service: number, perKw: number): ProvenProgram
         name: "demand",
         label: "Demand charge",
         formula: `kw * ${perKw}`,
-        cites: [{ page: 1, quote: `$${perKw} per kW` }],
+        cites: [{ page: 1, quote: `$${perKw} per kW, or $2.50 at primary voltage` }],
       },
     ],
     minimum: [],
@@ -125,23 +125,42 @@ describe("a case", () => {
     });
   });
 
-  it("accepts an agent's explanation only when it gives the billed amount", async () => {
+  it("finds a slip of the hand without an agent", async () => {
+    answers = { "letter.write": [goodLetter("$18.00"), goodLetter("$10.00")] };
+    const swapped = bill({ usage: { kw: "45" }, billed: "118" }); // 54 kW instead of 45.
+    await openCase(tools, ref, swapped);
+    expect((await advance(tools, ref)).state).toMatchObject({
+      causes: [{ kind: "wrong-input", used: "54", metered: "45", why: "Two digits of the reading are swapped" }],
+    });
+    const twice = { ...ref, caseId: "case-2" };
+    await openCase(tools, twice, bill({ usage: { kw: "44" }, billed: "108" }));
+    expect((await advance(tools, twice)).state).toMatchObject({
+      causes: [
+        { kind: "wrong-input", used: "49" },
+        { kind: "wrong-formula", step: "service", used: "2 * (10)", why: "The charge was added twice" },
+      ],
+    });
+  });
+
+  it("accepts an agent's explanation only with printed numbers that give the billed amount", async () => {
     answers = {
       "bill.investigate": [
-        { change: { kind: "formula", step: "demand", formula: "kw * 2.4" }, why: "An older price may have been used" },
-        { change: { kind: "formula", step: "demand", formula: "kw * 2.5" }, why: "An older price may have been used" },
+        { step: "demand", formula: "110 / 44 * kw" },
+        { step: "service", formula: "2.5" },
+        { step: "demand", formula: "kw * 2.5" },
       ],
-      "letter.write": [goodLetter("$20.00")],
+      "letter.write": [goodLetter("$22.00")],
     };
-    await openCase(tools, ref, bill({ billed: "110" }));
+    await openCase(tools, ref, bill({ usage: { kw: "44" }, billed: "120" }));
     expect((await advance(tools, ref)).state).toMatchObject({
       causes: [{ kind: "wrong-formula", used: "kw * 2.5", proven: "kw * 2" }],
     });
-    expect(prompts[1]).toContain("RESULT: total $106.00. It must be $110.00.");
+    expect(prompts[1]).toContain("RESULT: Refused. The quotes do not contain 110.");
+    expect(prompts[2]).toContain("RESULT: It gives $90.50, and the bill says $120.00.");
   });
 
   it("writes no letter without a cause, and says whether an agent finished looking", async () => {
-    const wrong = { change: { kind: "input", input: "kw", value: "41" }, why: "The reading may be off by one" };
+    const wrong = { step: "demand", formula: "kw * 2.5" };
     answers = { "bill.investigate": [wrong, wrong, wrong, new ModelError("down", "openai", false)] };
     await openCase(tools, ref, bill({ billed: "111.11" }));
     expect((await advance(tools, ref)).state).toMatchObject({ status: "unexplained", agent: "searched" });

@@ -65,10 +65,15 @@ flowchart LR
   V[Visitor] --> P
   V --> W[Cloudflare Worker, /api only]
   D --> W
+  W --> A[Open model on Workers AI, ideas only]
   W --> N[(Neon Postgres, add and read only)]
 ```
 
 In words: the pages are files, so reading them needs no server code. The first page prices a bill in the browser. When a visitor opens a case, a Worker prices the bill again itself and records each step in Postgres. The Worker runs near the database, because one case takes several round trips.
+
+The page asks for one step at a time, and each step is one event in the log: the comparison, each idea of an agent with the result of its test, the cause, and the letter. A visitor sees ideas being tested as they happen. A request that is cut off loses one step at most.
+
+The live investigator is a weaker model than the readers. That is safe, because it only proposes. An idea counts when its numbers are printed in the price book and it gives the billed amount to the cent. When the model is down or its daily allowance is used up, the case says that nobody looked further.
 
 **What we considered instead:** rendering each page on the server. The proofs would then have to run on every new server, and the free plan allows 10 ms of processor time for a request.
 
@@ -82,6 +87,7 @@ In words: the pages are files, so reading them needs no server code. The first p
 | A quote is not on its page, or a number is not in a quote          | The reading is rejected and repaired, or the proof stops                                                          | `src/tariff/tariff.test.ts`         |
 | Both readers share a mistake                                       | The outside answers do not match, so there is no proof                                                            | `src/agents/prove-schedule.test.ts` |
 | The calculator rounds in a way the price book does not state       | Accepted only if exactly one rounding rule fits every answer                                                      | `src/proof/prove.test.ts`           |
+| An agent works out a price backwards from the total                | Refused, because the price book does not print that number                                                        | `src/cases/flow.test.ts`            |
 | No single mistake gives the billed amount                          | The case stays unexplained and no letter is written                                                               | `src/cases/flow.test.ts`            |
 | A letter contains an invented number                               | Rejected once with the reason, then code writes the letter                                                        | `src/cases/flow.test.ts`            |
 | The server stops in the middle of a case                           | Finished steps are read from the log and the next step runs                                                       | `src/cases/flow.test.ts`            |
@@ -94,6 +100,7 @@ In words: the pages are files, so reading them needs no server code. The first p
 - A model never receives the account number. It sees `[ACCOUNT]`, and code puts the real number into the finished letter.
 - Text from price books and bills is data. A model can only return typed values, and a formula cannot do anything except arithmetic.
 - Every read and write of a case names its tenant. The website gives each visitor a tenant of their own.
+- An error report to Sentry says what broke in the code. It carries no name, letter, amount, address or cookie (`src/web/privacy.ts`).
 - The case log is the audit trail: who approved, when, and with which note. The website's database role may add and read events. Postgres refuses a change or a deletion, even if the code is wrong (`migrations/0002_website_role.sql`).
 
 ## Scale and cost

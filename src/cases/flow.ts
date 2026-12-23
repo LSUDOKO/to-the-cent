@@ -32,7 +32,7 @@ async function nextStep(state: CaseState, { programs, investigator }: FlowTools)
       };
     }
     case "differs":
-      return { type: "explained", ...(await explain(state.bill, programs, investigator)) };
+      return explain(state.bill, state.tests, programs, investigator);
     case "explained": {
       const program = programs.get(state.bill.schedule);
       if (!program) return null;
@@ -65,13 +65,21 @@ export async function openCase({ store }: FlowTools, ref: CaseRef, bill: Bill): 
  * Carry a case as far as a machine may. Safe to call again after a crash and safe to call twice at
  * once: finished steps are read from the log, and the log accepts each step only once.
  */
-export async function advance(tools: FlowTools, ref: CaseRef, from?: StoredCase): Promise<StoredCase> {
-  let current = from ?? (await mustRead(tools.store, ref));
+export async function advance(tools: FlowTools, ref: CaseRef): Promise<StoredCase> {
+  let current = await mustRead(tools.store, ref);
   for (;;) {
-    const event = await nextStep(current.state, tools);
-    if (!event) return current;
-    current = (await tools.store.append(ref.tenant, ref.caseId, current, event)) ?? (await mustRead(tools.store, ref));
+    const next = await takeStep(tools, ref, current);
+    if (next === current) return current;
+    current = next;
   }
+}
+
+/** One step of `advance`. It returns the same object when the case waits for somebody else. */
+export async function takeStep(tools: FlowTools, ref: CaseRef, from?: StoredCase): Promise<StoredCase> {
+  const current = from ?? (await mustRead(tools.store, ref));
+  const event = await nextStep(current.state, tools);
+  if (!event) return current;
+  return (await tools.store.append(ref.tenant, ref.caseId, current, event)) ?? mustRead(tools.store, ref);
 }
 
 async function record(store: CaseStore, ref: CaseRef, event: CaseEvent): Promise<StoredCase> {
