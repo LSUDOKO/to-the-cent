@@ -50,7 +50,8 @@ ${Object.entries(USAGE_NAMES)
   .join("\n")}
 - Put worked-out quantities, such as billing demand, in "quantities". Later formulas may use them by name.
 - Write one entry in "charges" for each charge line, including each block of a stepped rate and each rider. Prices in cents must be written in dollars: 3.438 cents is 0.03438.
-- Put the minimum bill in "minimum" only if the price book sets one for this class.
+- Mark each charge "base" if the schedule itself sets it, or "rider" if a rider or adjustment adds it.
+- Put the minimum bill in "minimum" only if the price book sets one for this class. The program compares it with the base charges and then adds the riders. Do not add it as a charge.
 - Do not round charges. Round a quantity only where the text says so.
 - If a price is zero, leave the line out.
 

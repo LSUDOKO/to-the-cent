@@ -34,6 +34,7 @@ const reading = (demand: string, quote = FLOOR): Reading => ({
   quantities: [{ name: "billing_kw", label: "Billing demand", formula: demand, cites: [{ page: 1, quote }] }],
   charges: [
     {
+      part: "base",
       name: "demand",
       label: "Demand charge",
       formula: "billing_kw * 2.00",

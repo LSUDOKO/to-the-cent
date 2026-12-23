@@ -53,7 +53,7 @@ function applyChanges(reading: Reading, changes: readonly Change[]): Reading {
   const unknown = changes.find(({ step }) => !known.has(step));
   if (unknown) throw new FormulaError(`There is no step named "${unknown.step}"`);
   const formulas = new Map(changes.map(({ step, formula }) => [step, formula]));
-  const change = (list: Reading["charges"]) =>
+  const change = <T extends { name: string; formula: string }>(list: T[]) =>
     list.map((step) => ({ ...step, formula: formulas.get(step.name) ?? step.formula }));
   return {
     quantities: change(reading.quantities),
@@ -73,7 +73,7 @@ function evidence(program: Program, examples: readonly WorkedExample[]): string 
     const ours = price(program, example.usage);
     return [
       `Bill ${example.id}: ${inputs(example.usage)}`,
-      `  Formulas: ${[...ours.quantities.map(({ name, value }) => `${name} ${value}`), ...ours.lines.map(({ name, amount }) => `${name} ${dollars(amount)}`), `total ${dollars(ours.total)}`].join("; ")}`,
+      `  Formulas: ${[...ours.quantities.map(({ name, amount }) => `${name} ${amount}`), ...ours.lines.map(({ name, amount }) => `${name} ${dollars(amount)}`), `total ${dollars(ours.total)}`].join("; ")}`,
       `  Calculator: ${[...example.lines.map(({ label, amount }) => `${label} ${dollars(amount)}`), `total ${dollars(example.total)}`].join("; ")}`,
     ].join("\n");
   };

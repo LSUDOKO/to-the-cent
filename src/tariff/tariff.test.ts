@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { checkCitations, type PriceBook } from "./citations";
+import { checkCitations, type PriceBook, quoteExists } from "./citations";
 import { evaluate, FormulaError, parseFormula } from "./formula";
 import { D, dollars } from "./money";
 import { compile, price, type Reading } from "./program";
@@ -35,14 +35,27 @@ const reading: Reading = {
     },
   ],
   charges: [
-    { name: "service", label: "Service charge", formula: "69.28", cites: [{ page: 50, quote: "Per Customer $69.28" }] },
     {
+      part: "base",
+      name: "service",
+      label: "Service charge",
+      formula: "69.28",
+      cites: [{ page: 50, quote: "Per Customer $69.28" }],
+    },
+    {
+      part: "base",
       name: "energy",
       label: "Energy, first block",
       formula: "min(kwh, 200 * billing_kw) * 0.03438",
       cites: [{ page: 50, quote: "first 200 times the KW of monthly billing demand . . 3.438 cents" }],
     },
-    { name: "demand", label: "Demand", formula: "billing_kw * 3.54", cites: [{ page: 50, quote: "Per KW $3.54" }] },
+    {
+      part: "base",
+      name: "demand",
+      label: "Demand",
+      formula: "billing_kw * 3.54",
+      cites: [{ page: 50, quote: "Per KW $3.54" }],
+    },
   ],
   minimum: [],
 };
@@ -87,6 +100,27 @@ describe("program", () => {
   it("stops when a needed input is missing instead of assuming zero", () => {
     expect(() => price(program, { kwh: "100" })).toThrow(/needs "kw"/);
   });
+  it("adds riders on top of the minimum bill", () => {
+    // Kingsport sheet 12, 5 kW and no energy. Minimum: 76.59 + 3.51 x 5 = 94.14. Rider: 3.41 x 5 = 17.05.
+    const cites = [{ page: 60, quote: "any" }];
+    const heating = compile("EHG", {
+      quantities: [],
+      charges: [
+        { name: "service", label: "Service", formula: "76.59", cites, part: "base" },
+        { name: "demand", label: "Demand over 30 kW", formula: "3.51 * max(kw - 30, 0)", cites, part: "base" },
+        { name: "storm", label: "Storm rider", formula: "3.41 * kw", cites, part: "rider" },
+      ],
+      minimum: [{ name: "least", label: "Minimum charge", formula: "76.59 + 3.51 * kw", cites }],
+    });
+    const bill = price(heating, { kw: "5" });
+    expect(bill.total.toString()).toBe("111.19");
+    expect(bill.lines.map(({ name, amount }) => [name, amount.toString()])).toEqual([
+      ["service", "76.59"],
+      ["demand", "0"],
+      ["least", "17.55"],
+      ["storm", "17.05"],
+    ]);
+  });
   it("applies a minimum bill", () => {
     const floor = compile("x", {
       ...reading,
@@ -109,6 +143,12 @@ describe("citations", () => {
     const bad = structuredClone(reading);
     (bad.quantities[0]?.cites[0] as { page: number }).page = 50;
     expect(checkCitations(book, bad).map((problem) => problem.step)).toContain("billing_kw");
+  });
+  it("accepts a quote that skips text only when every piece is on the page, in order", () => {
+    expect(quoteExists(book, { page: 50, quote: "Per Customer $69.28 ... Per KW $3.54" })).toBe(true);
+    expect(quoteExists(book, { page: 50, quote: "Per KW $3.54 ... Per Customer $69.28" })).toBe(false);
+    expect(quoteExists(book, { page: 50, quote: "Per KW $3.54 ... no other charge applies" })).toBe(false);
+    expect(quoteExists(book, { page: 50, quote: "..." })).toBe(false);
   });
   it("catches an invented number behind a real quote", () => {
     const bad = structuredClone(reading);

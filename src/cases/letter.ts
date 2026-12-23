@@ -47,10 +47,10 @@ export function factSheet({ bill, program, causes }: LetterFacts): string {
     ...program.needs.map((name) => `Metered ${name}: ${bill.usage[name]} (${USAGE_NAMES[name]})`),
     `Billed before discount and taxes: ${dollars(new D(bill.billed))}`,
     "Correct charges:",
-    ...correct.lines.map(({ label, amount }, index) => {
-      const cite = program.charges[index]?.cites[0];
-      return `  ${label}: ${dollars(amount)}${cite ? `, price book page ${cite.page}: "${cite.quote}"` : ""}`;
-    }),
+    ...correct.lines.map(
+      ({ label, amount, cites: [cite] }) =>
+        `  ${label}: ${dollars(amount)}${cite ? `, price book page ${cite.page}: "${cite.quote}"` : ""}`,
+    ),
     `  Correct total: ${dollars(correct.total)}`,
     `Difference: ${dollars(new D(bill.billed).minus(correct.total))}`,
     ...causes.map((cause) => `Finding: ${describeCause(cause)}`),

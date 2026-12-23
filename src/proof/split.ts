@@ -14,6 +14,7 @@ const ORDINARY: Record<UsageName, string[]> = {
   on_peak_kwh: ["0", "1000"],
   off_peak_kwh: ["0", "1000"],
   kw: ["0", "1", "50", "1000"],
+  on_peak_kw: ["0", "1", "50", "1000"],
   off_peak_kw: ["0", "50", "2000"],
   kvar: ["0", "100", "5000"],
   power_factor: ["1", "0.8"],
@@ -38,15 +39,20 @@ function candidates(name: UsageName, landmarks: readonly Amount[]): string[] {
   return [...new Set([...ORDINARY[name], ...edges.map((edge) => edge.toDecimalPlaces(0).toString())])];
 }
 
-/** Keep the bill physically possible: the hourly parts add up to the whole. */
+const byTheHour = (needs: ReadonlySet<UsageName>, unit: "kwh" | "kw"): boolean =>
+  needs.has(`on_peak_${unit}`) || needs.has(`off_peak_${unit}`);
+
+/** Keep the bill physically possible: energy adds up over the hours, and demand is the higher of the two peaks. */
 function coherent(usage: Usage, needs: ReadonlySet<UsageName>): Usage {
-  if (!needs.has("on_peak_kwh") && !needs.has("off_peak_kwh")) return usage;
-  return { ...usage, kwh: new D(usage.on_peak_kwh ?? 0).plus(usage.off_peak_kwh ?? 0).toString() };
+  const bill = { ...usage };
+  if (byTheHour(needs, "kwh")) bill.kwh = new D(usage.on_peak_kwh ?? 0).plus(usage.off_peak_kwh ?? 0).toString();
+  if (byTheHour(needs, "kw")) bill.kw = D.max(usage.on_peak_kw ?? 0, usage.off_peak_kw ?? 0).toString();
+  return bill;
 }
 
 export function findSplit(a: Program, b: Program): SplittingBill | null {
   const needs = new Set<UsageName>([...a.needs, ...b.needs]);
-  const names = [...needs].filter((name) => name !== "kwh" || !(needs.has("on_peak_kwh") || needs.has("off_peak_kwh")));
+  const names = [...needs].filter((name) => !((name === "kwh" || name === "kw") && byTheHour(needs, name)));
   const compare = (raw: Usage): SplittingBill | null => {
     const usage = coherent(raw, needs);
     const totals: [Amount, Amount] = [price(a, usage).total, price(b, usage).total];

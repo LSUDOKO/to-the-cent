@@ -38,12 +38,10 @@ export const inputs = (usage: Usage): string =>
     .map(([name, value]) => `${name} = ${value}`)
     .join(", ");
 
-export const workings = ({ program }: CheckedReading, bill: PricedBill): string =>
+const workings = (bill: PricedBill): string =>
   [
-    ...bill.quantities.map(({ name, value }, index) => `  ${name} = ${program.quantities[index]?.formula} = ${value}`),
-    ...bill.lines.map(
-      ({ label, amount }, index) => `  ${label}: ${program.charges[index]?.formula} = ${dollars(amount)}`,
-    ),
+    ...bill.quantities.map(({ name, formula, amount }) => `  ${name} = ${formula} = ${amount}`),
+    ...bill.lines.map(({ label, formula, amount }) => `  ${label}: ${formula} = ${dollars(amount)}`),
     `  Total ${dollars(bill.total)}`,
   ].join("\n");
 
@@ -67,10 +65,10 @@ Bill: ${inputs(split.usage)}
 ${ACCOUNT_FACTS}
 
 FIRST
-${workings(first, price(first.program, split.usage))}
+${workings(price(first.program, split.usage))}
 
 SECOND
-${workings(second, price(second.program, split.usage))}
+${workings(price(second.program, split.usage))}
 
 Which one follows the pages? Quote the words that decide it. The bill leaves out the prompt payment discount and taxes.
 
@@ -98,7 +96,7 @@ Bill: ${inputs(example.usage)}
 ${ACCOUNT_FACTS}
 
 READERS
-${workings(readings[0], ours)}
+${workings(ours)}
 
 CALCULATOR
 ${example.lines.map(({ label, amount }) => `  ${label}: ${dollars(amount)}`).join("\n")}

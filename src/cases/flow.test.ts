@@ -15,12 +15,14 @@ function proven(schedule: string, service: number, perKw: number): ProvenProgram
     quantities: [],
     charges: [
       {
+        part: "base",
         name: "service",
         label: "Service charge",
         formula: String(service),
         cites: [{ page: 1, quote: `$${service} per month` }],
       },
       {
+        part: "base",
         name: "demand",
         label: "Demand charge",
         formula: `kw * ${perKw}`,

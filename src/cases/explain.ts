@@ -18,6 +18,7 @@ const reproduces = (program: Program, usage: Usage, billed: string): boolean => 
   }
 };
 
+const isDemand = (name: UsageName): boolean => name === "kw" || name === "on_peak_kw";
 const isMetered = (name: UsageName): boolean => name !== "power_factor" && name !== "prior_peak_demand";
 
 /** Mistakes that utilities have made before. Checking them costs nothing, so no agent is asked first. */
@@ -32,8 +33,11 @@ function knownMistakes(bill: Bill, programs: ProvenPrograms, own: ProvenProgram)
     const guesses: [string | undefined, string][] = [
       [new D(metered).times(10).toString(), "The meter multiplier was applied ten times over"],
       [new D(metered).times(2).toString(), "The reading was counted twice"],
-      [input === "kw" ? bill.usage.prior_peak_demand : undefined, "Last season's peak demand was not reset"],
-      [input === "kw" ? bill.usage.contract_demand : undefined, "Contract demand was billed instead of metered demand"],
+      [isDemand(input) ? bill.usage.prior_peak_demand : undefined, "Last season's peak demand was not reset"],
+      [
+        isDemand(input) ? bill.usage.contract_demand : undefined,
+        "Contract demand was billed instead of metered demand",
+      ],
     ];
     return guesses.flatMap(([used, why]) =>
       used !== undefined && used !== metered && reproduces(own, { ...bill.usage, [input]: used }, bill.billed)
@@ -97,10 +101,8 @@ export async function explain(bill: Bill, programs: ProvenPrograms, investigator
 
   const correct = price(own, bill.usage);
   const lines = [
-    ...own.quantities.map(({ name, formula }, i) => `  ${name} = ${formula} = ${correct.quantities[i]?.value}`),
-    ...own.charges.map(
-      ({ name, formula }, i) => `  ${name} = ${formula} = ${dollars(correct.lines[i]?.amount ?? new D(0))}`,
-    ),
+    ...correct.quantities.map(({ name, formula, amount }) => `  ${name} = ${formula} = ${amount}`),
+    ...correct.lines.map(({ name, formula, amount }) => `  ${name} = ${formula} = ${dollars(amount)}`),
   ];
   const task = `Billed: ${dollars(new D(bill.billed))}. Correct: ${dollars(correct.total)}. Difference: ${dollars(new D(bill.billed).minus(correct.total))}.
 

@@ -4,7 +4,7 @@ import { type Contradiction, type ProofRecord, type ProvenProgram, prove } from 
 import type { SplittingBill } from "@/proof/split";
 import { type CallRecord, type CheckedReading, ReadingRejected, readSchedule, repairReading } from "@/readers/read";
 import type { Schedule } from "@/sources/kingsport";
-import { normalize, type PriceBook } from "@/tariff/citations";
+import { type PriceBook, quoteExists } from "@/tariff/citations";
 import { type ContradictionRuling, contradictionRequest, type SplitRuling, splitRequest } from "./arbiter";
 import { type Explanation, investigateCalculator } from "./investigate";
 
@@ -90,7 +90,7 @@ async function decide(request: ProveRequest, history: Omit<Outcome, "decision">)
   const arbitrate = async <T extends { page: number; quote: string }>(question: ModelRequest<T>) => {
     const { value: ruling, ...record } = await askFirstAvailable(ask, vendors, readers, question);
     calls.push({ purpose: question.purpose, ...record });
-    const supported = normalize(book.pages.get(ruling.page) ?? "").includes(normalize(ruling.quote));
+    const supported = quoteExists(book, ruling);
     return { ruling, arbiter: record.vendor, supported };
   };
   const repair = async (which: 0 | 1, problem: string) => {
