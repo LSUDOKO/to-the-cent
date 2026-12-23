@@ -12,38 +12,38 @@ No advice before proof. A reading of the price book is a small program. It may b
 
 ## Agents
 
-| Agent | Job | What checks it |
-|---|---|---|
-| Reader A, Reader B | Turn price book pages into a billing program. Different vendors, neither sees the other. | Every quoted clause must exist on the cited page |
-| Splitter (code) | Find the smallest bill on which the two programs disagree | Both programs are run on that bill |
-| Arbiter (third vendor) | Reread the clause for that one bill and rule, or ask a person | Its ruling is replayed through the proof gate |
-| Investigator | Use tools to explain one bill that does not fit | Its explanation must reproduce the billed amount to the cent |
-| Claims writer | Draft the refund letter | Every number must exist in the evidence |
-| Person | Approve, edit or reject | Nothing leaves without this step |
+| Agent                  | Job                                                                                      | What checks it                                               |
+| ---------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Reader A, Reader B     | Turn price book pages into a billing program. Different vendors, neither sees the other. | Every quoted clause must exist on the cited page             |
+| Splitter (code)        | Find the smallest bill on which the two programs disagree                                | Both programs are run on that bill                           |
+| Arbiter (third vendor) | Reread the clause for that one bill and rule, or ask a person                            | Its ruling is replayed through the proof gate                |
+| Investigator           | Use tools to explain one bill that does not fit                                          | Its explanation must reproduce the billed amount to the cent |
+| Claims writer          | Draft the refund letter                                                                  | Every number must exist in the evidence                      |
+| Person                 | Approve, edit or reject                                                                  | Nothing leaves without this step                             |
 
 ## Weaknesses found before building, and the answer to each
 
 These came from an AI jury reading of the idea and from prior research.
 
-| Weakness | Answer |
-|---|---|
-| Past bills may contain the very errors we look for | Calibrate on the utility's own calculator first. Past bills are audited, not trusted. |
-| Both readers can share one misreading | Outside answers catch it. A mismatch across a whole class means "suspect the reading or the price list", not "overcharged". |
-| "Billing program" was undefined | A closed expression language with exact decimals. It has no loops, no I/O and no code execution. |
-| A failed vendor replaced by its rival destroys independence | A reading records its vendor. The gate rejects two readings from the same vendor. |
-| Hostile text inside a price book or bill | Document text is data. Models can only return typed values, and numbers must come from cited text. |
-| Customer data sent to model vendors | Account and meter identifiers are replaced before any call. |
-| No way for a judge to try it | A demo path with recorded model answers, labelled as recorded, and live arithmetic. |
+| Weakness                                                    | Answer                                                                                                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Past bills may contain the very errors we look for          | Calibrate on the utility's own calculator first. Past bills are audited, not trusted.                                       |
+| Both readers can share one misreading                       | Outside answers catch it. A mismatch across a whole class means "suspect the reading or the price list", not "overcharged". |
+| "Billing program" was undefined                             | A closed expression language with exact decimals. It has no loops, no I/O and no code execution.                            |
+| A failed vendor replaced by its rival destroys independence | A reading records its vendor. The gate rejects two readings from the same vendor.                                           |
+| Hostile text inside a price book or bill                    | Document text is data. Models can only return typed values, and numbers must come from cited text.                          |
+| Customer data sent to model vendors                         | Account and meter identifiers are replaced before any call.                                                                 |
+| No way for a judge to try it                                | A demo path with recorded model answers, labelled as recorded, and live arithmetic.                                         |
 
 ## Data
 
-| Source | Use | Written by us? |
-|---|---|---|
-| Kingsport Power tariff book, 98 pages, November 2026 | What the readers read | No |
-| Kingsport Power's own bill calculator (spreadsheet) | Outside answer key | No |
-| NYC Housing Authority electricity bills | Real bills at scale | No |
-| New York Power Authority published supply prices | Price list for those bills | No |
-| Bills with planted errors | Detection benchmark with a known answer | Yes, and labelled so |
+| Source                                               | Use                                     | Written by us?       |
+| ---------------------------------------------------- | --------------------------------------- | -------------------- |
+| Kingsport Power tariff book, 98 pages, November 2026 | What the readers read                   | No                   |
+| Kingsport Power's own bill calculator (spreadsheet)  | Outside answer key                      | No                   |
+| NYC Housing Authority electricity bills              | Real bills at scale                     | No                   |
+| New York Power Authority published supply prices     | Price list for those bills              | No                   |
+| Bills with planted errors                            | Detection benchmark with a known answer | Yes, and labelled so |
 
 ## Delivery, one pull request each
 
@@ -62,13 +62,13 @@ These came from an AI jury reading of the idea and from prior research.
 13. `feat(mcp)`: the same tools over MCP
 14. `docs`: claim-to-code table, architecture, limits, third-party credits
 
-Each pull request must pass type checks, lint and tests before it is merged.
+Runtime, package manager and test runner: Bun. Each pull request must pass type checks, lint and tests before it is merged.
 
 ## Fit with the rubric
 
-| Criterion | What a judge can open |
-|---|---|
-| Technical Architecture & Engineering Depth | Typed proof gate, crash and retry tests, vendor failover that keeps independence |
-| Innovation & Originality | Agents that must earn permission to advise; disagreement turned into one tiny example bill |
-| Real-World Utility & Scalability | Real price book, real bills, cost per thousand bills, privacy and approval controls |
-| Execution & Demo Clarity | One case followed from price book to closed credit, with no account needed |
+| Criterion                                  | What a judge can open                                                                      |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Technical Architecture & Engineering Depth | Typed proof gate, crash and retry tests, vendor failover that keeps independence           |
+| Innovation & Originality                   | Agents that must earn permission to advise; disagreement turned into one tiny example bill |
+| Real-World Utility & Scalability           | Real price book, real bills, cost per thousand bills, privacy and approval controls        |
+| Execution & Demo Clarity                   | One case followed from price book to closed credit, with no account needed                 |
