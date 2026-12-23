@@ -65,7 +65,9 @@ function findUnwrittenRounding(program: Program, examples: readonly WorkedExampl
   return only && others.length === 0 ? only : null;
 }
 
-export function prove(a: CheckedReading, b: CheckedReading, examples: readonly WorkedExample[]): Verdict {
+export type Reader = Pick<CheckedReading, "vendor" | "program">;
+
+export function prove(a: Reader, b: Reader, examples: readonly WorkedExample[]): Verdict {
   if (a.vendor === b.vendor) throw new Error("A proof needs two readings from different vendors");
   if (examples.length < FEWEST_EXAMPLES) throw new Error(`A proof needs at least ${FEWEST_EXAMPLES} outside answers`);
 
