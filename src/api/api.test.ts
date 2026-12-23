@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "bun:test";
 import { generateKeyPairSync, sign } from "node:crypto";
 import { SQL } from "bun";
+import { z } from "zod";
 import { CaseStore } from "@/cases/store";
 import { replayAsk } from "@/models/replay";
 import { loadKingsportSchedules } from "@/sources/kingsport";
@@ -150,6 +151,16 @@ describe("a case over the API", () => {
     services.allow = async () => false;
     expect((await browser().get("cases")).status).toBe(429);
   });
+});
+
+it("does not blame the visitor when a stored case cannot be read", async () => {
+  const visitor = browser();
+  const { id } = (await visitor.open(exampleBill("sgs"))).body;
+  const damaged = Object.assign(Object.create(services.store), {
+    read: async () => z.object({ type: z.literal("opened") }).parse({ type: "from an older version" }),
+  });
+  services = { ...services, store: damaged };
+  await expect(visitor.get(`cases/${id}`)).rejects.toThrow(z.ZodError); // The Worker reports it and answers 500.
 });
 
 describe("signing in", () => {

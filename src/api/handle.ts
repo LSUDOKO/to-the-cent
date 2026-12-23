@@ -65,6 +65,7 @@ async function bodyOf<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
     return schema.parse(JSON.parse(text));
   } catch (error) {
     if (error instanceof SyntaxError) throw new Refused(400, "The request is not JSON");
+    if (error instanceof z.ZodError) throw new Refused(400, error.issues[0]?.message ?? "Invalid request");
     throw error;
   }
 }
@@ -148,7 +149,6 @@ export async function handle(request: Request, services: Services): Promise<Resp
     if (error instanceof NoSuchCase) return reply({ error: "There is no such case" }, 404);
     if (error instanceof InvalidTransition)
       return reply({ error: "This case has already moved on. Reload to see where it stands." }, 409);
-    if (error instanceof z.ZodError) return reply({ error: error.issues[0]?.message ?? "Invalid request" }, 400);
     throw error;
   }
 }
