@@ -18,18 +18,33 @@ async function inEmptyFolder<T>(work: (folder: string) => Promise<T>): Promise<T
   }
 }
 
-function run(
-  vendor: Vendor,
-  command: string,
-  args: string[],
-  input: string,
-  cwd: string,
-  signal: AbortSignal,
-): Promise<string> {
+interface Command {
+  vendor: Vendor;
+  command: string;
+  args: string[];
+  input: string;
+  cwd: string;
+  signal: AbortSignal;
+}
+
+/** Runs in its own process group, because these CLIs start helpers that outlive their launcher. */
+export function run({ vendor, command, args, input, cwd, signal }: Command): Promise<string> {
   return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { cwd, signal, stdio: ["pipe", "pipe", "pipe"] });
+    const child = spawn(command, args, { cwd, detached: true, stdio: ["pipe", "pipe", "pipe"] });
     let stdout = "";
     let stderr = "";
+    const stopGroup = () => {
+      if (child.pid === undefined || child.exitCode !== null) return;
+      try {
+        process.kill(-child.pid, "SIGKILL");
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error;
+      }
+      reject(new ModelError(`${command} ran out of time`, vendor, true));
+    };
+    if (signal.aborted) stopGroup();
+    else signal.addEventListener("abort", stopGroup, { once: true });
+
     child.stdout.setEncoding("utf8").on("data", (chunk: string) => {
       stdout += chunk;
     });
@@ -38,16 +53,11 @@ function run(
     });
     child.on("error", (error: NodeJS.ErrnoException) => {
       const missing = error.code === "ENOENT";
-      reject(
-        new ModelError(
-          missing ? `${command} is not installed` : `${command} stopped: ${error.message}`,
-          vendor,
-          !missing,
-          { cause: error },
-        ),
-      );
+      const message = missing ? `${command} is not installed` : `${command} stopped: ${error.message}`;
+      reject(new ModelError(message, vendor, !missing, { cause: error }));
     });
     child.on("close", (code) => {
+      signal.removeEventListener("abort", stopGroup);
       if (code === 0) resolve(stdout);
       else reject(new ModelError(`${command} exited with ${code}: ${stderr.trim().slice(-300)}`, vendor, true));
     });
@@ -66,6 +76,15 @@ function parse(vendor: Vendor, text: string): Record<string, unknown> {
 
 const count = (value: unknown): number => (typeof value === "number" ? value : 0);
 
+/**
+ * Readers need no tools. With them on, Codex can wander for minutes, and text hidden in a price
+ * book could ask it to open local files. The sandbox stops writes, not reads.
+ */
+const CODEX_TOOLS_OFF = ["shell_tool", "unified_exec", "apps", "plugins", "hooks", "multi_agent"].flatMap((feature) => [
+  "--disable",
+  feature,
+]);
+
 export function codexCli(model: string | null = null): Transport {
   return {
     vendor: "openai",
@@ -83,6 +102,7 @@ export function codexCli(model: string | null = null): Transport {
           "--sandbox",
           "read-only",
           "--json",
+          ...CODEX_TOOLS_OFF,
           "-c",
           `model_reasoning_effort="${request.effort}"`,
           "--output-schema",
@@ -92,7 +112,14 @@ export function codexCli(model: string | null = null): Transport {
           ...(model ? ["-m", model] : []),
           "-",
         ];
-        const events = await run("openai", "codex", args, `${request.system}\n\n${request.prompt}`, folder, signal);
+        const events = await run({
+          vendor: "openai",
+          command: "codex",
+          args,
+          input: `${request.system}\n\n${request.prompt}`,
+          cwd: folder,
+          signal,
+        });
         const usage = events
           .split("\n")
           .filter((line) => line.includes('"turn.completed"'))
@@ -133,7 +160,10 @@ export function claudeCli(model = "opus"): Transport {
           "--json-schema",
           JSON.stringify(jsonSchema),
         ];
-        const reply = parse("anthropic", await run("anthropic", "claude", args, request.prompt, folder, signal));
+        const reply = parse(
+          "anthropic",
+          await run({ vendor: "anthropic", command: "claude", args, input: request.prompt, cwd: folder, signal }),
+        );
         if (reply.structured_output === undefined)
           throw new ModelError("claude returned no structured answer", "anthropic", true);
         const usage = (reply.usage ?? {}) as Record<string, unknown>;
@@ -167,7 +197,10 @@ export function geminiCli(model: string | null = null): Transport {
           JSON.stringify(jsonSchema),
           ...(model ? ["--model", model] : []),
         ];
-        const reply = parse("google", await run("google", "agy", args, "", folder, signal));
+        const reply = parse(
+          "google",
+          await run({ vendor: "google", command: "agy", args, input: "", cwd: folder, signal }),
+        );
         if (reply.structured_output === undefined)
           throw new ModelError("agy returned no structured answer", "google", true);
         const usage = (reply.usage ?? {}) as Record<string, unknown>;
