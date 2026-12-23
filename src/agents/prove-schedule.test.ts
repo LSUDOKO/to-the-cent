@@ -130,7 +130,7 @@ describe("proveSchedule", () => {
     const { departures, imitation, tests } = outcome.decision.explanation;
     expect(tests).toBe(2);
     expect(departures).toMatchObject([
-      { step: "demand", priceBook: "billing_kw * 2.00", calculator: "billing_kw * 2.10" },
+      { step: "demand", reading: "billing_kw * 2.00", calculator: "billing_kw * 2.10" },
     ]);
     expect(price(imitation, { kw: "50" }).total.toString()).toBe("105");
   });

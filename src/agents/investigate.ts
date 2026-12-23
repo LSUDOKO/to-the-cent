@@ -20,11 +20,11 @@ const Change = z.object({
 type Change = z.infer<typeof Change>;
 const Proposal = z.object({ changes: z.array(Change).min(1).max(8) });
 
-/** One place where the calculator departs from the price book. */
+/** One place where the calculator differs from both readings. Either side may be the wrong one. */
 export interface Departure {
   step: string;
   label: string;
-  priceBook: string;
+  reading: string;
   calculator: string;
   why: string;
 }
@@ -139,7 +139,7 @@ ${evidence(compile(schedule, reading), examples)}`;
       const needed = onlyNeeded(reading, schedule, changes, examples);
       const departures = needed.flatMap(({ step, formula, why }) => {
         const original = steps(reading).find(({ name }) => name === step);
-        return original ? [{ step, label: original.label, priceBook: original.formula, calculator: formula, why }] : [];
+        return original ? [{ step, label: original.label, reading: original.formula, calculator: formula, why }] : [];
       });
       return { departures, imitation: compile(schedule, applyChanges(reading, needed)), tests: test };
     } catch (error) {

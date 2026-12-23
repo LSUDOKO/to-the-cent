@@ -27,7 +27,7 @@ function describe({ decision }: Outcome, tested: Schedule): string[] {
       return [
         `DISPUTED ${decision.count} of ${decision.outOf} bills differ. Found in ${decision.explanation.tests} tests:`,
         ...decision.explanation.departures.map(
-          ({ step, priceBook, calculator }) => `  ${step}: price book ${priceBook} | calculator ${calculator}`,
+          ({ step, reading, calculator }) => `  ${step}: both readings ${reading} | calculator ${calculator}`,
         ),
         `The explanation predicts ${heldOutScore(decision.explanation.imitation, tested)}`,
       ];

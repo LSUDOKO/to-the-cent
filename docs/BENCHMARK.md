@@ -42,4 +42,4 @@ For each approach, count the wrong bills it caught, the right bills it accused, 
 
 - One utility, one month and one country.
 - One run for each schedule. Model answers vary, so small differences mean little.
-- Where the calculator departs from the price book, the calculator is still the answer key in both tests.
+- Where the calculator disagrees with both readings, the calculator is still the answer key in both tests. Either side may be the wrong one.
