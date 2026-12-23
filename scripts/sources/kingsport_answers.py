@@ -30,6 +30,13 @@ SCHEDULES = {
     "church": ("CS", "Church Service (C.S.)", (1, 60)),
 }
 CASES = 40
+# A schedule the same customer could be put on by mistake.
+NEIGHBOUR = {
+    "sgs": "church", "church": "sgs", "gs-tod": "mgs-secondary", "ehg": "mgs-secondary",
+    "mgs-secondary": "lgs-secondary", "lgs-secondary": "mgs-secondary", "mgs-primary": "lgs-primary",
+    "lgs-primary": "mgs-primary", "lgs-transmission": "lgs-primary", "ip-secondary": "ip-primary",
+    "ip-primary": "ip-secondary", "ip-transmission": "ip-primary",
+}
 
 
 def cases(schedule, low, high):
@@ -80,6 +87,18 @@ try:
     doc = desktop.loadComponentFromURL("file://" + book, "_blank", 0, (prop("Hidden", True), prop("ReadOnly", True), prop("MacroExecutionMode", 0)))
     entry = doc.Sheets.getByName("Customer Load Information")
     result = {}
+
+    def enter(usage):
+        for name, ref in CELLS.items():
+            entry.getCellRangeByName(ref).Value = usage[name]
+        doc.calculateAll()
+
+    def total_of(schedule):
+        sheet = doc.Sheets.getByName(SCHEDULES[schedule][0])
+        row = next(r for r in range(20, 60) if sheet.getCellRangeByName(f"A{r}").String.strip().startswith("Base + Rider Total"))
+        amount = sheet.getCellRangeByName(f"I{row}")
+        return None if amount.getError() else f"{amount.Value:.6f}"
+
     for key, (sheet_name, title, (low, high)) in SCHEDULES.items():
         sheet = doc.Sheets.getByName(sheet_name)
         cell = lambda ref: sheet.getCellRangeByName(ref)
@@ -88,9 +107,7 @@ try:
         first_row = next(r for r, t in labels.items() if "Service Charge" in t)
         answers = []
         for n, usage in enumerate(cases(key, low, high)):
-            for name, ref in CELLS.items():
-                entry.getCellRangeByName(ref).Value = usage[name]
-            doc.calculateAll()
+            enter(usage)
             errors = [r for r in range(first_row, total_row + 1) if cell(f"I{r}").getError()]
             if errors:
                 sys.exit(f"{key} case {n}: calculator error in rows {errors}")
@@ -99,7 +116,15 @@ try:
             pf = entry.getCellRangeByName("E26").Value
             # The calculator's "metered demand" cell is the on-peak one. Bills state both, by name.
             shown = {k: str(v) for k, v in usage.items() if k != "kvarh"} | {"kw": str(max(usage["kw"], usage["off_peak_kw"])), "on_peak_kw": str(usage["kw"]), "kwh": str(usage["on_peak_kwh"] + usage["off_peak_kwh"]), "power_factor": f"{pf:.3f}"}
-            answers.append({"id": f"{key}-{n:02d}", "usage": shown, "lines": lines, "total": f"{cell(f'I{total_row}').Value:.6f}"})
+            answer = {"id": f"{key}-{n:02d}", "usage": shown, "lines": lines, "total": f"{cell(f'I{total_row}').Value:.6f}"}
+            # What the calculator says when someone makes a mistake. Only the benchmark reads these.
+            answer["mistakes"] = {"wrongSchedule": {"used": NEIGHBOUR[key], "total": total_of(NEIGHBOUR[key])}}
+            if n % 2 == 1:
+                enter(usage | {k: usage[k] * 2 for k in ("on_peak_kwh", "off_peak_kwh")})
+                answer["mistakes"]["energyTwice"] = {"total": total_of(key)}
+                enter(usage | {"kw": usage["prior_peak_demand"] or usage["kw"]})
+                answer["mistakes"]["oldPeak"] = {"total": total_of(key)}
+            answers.append(answer)
         result[key] = {"title": title, "sheet": sheet_name.strip(), "cases": answers}
     doc.close(True)
     json.dump({"source": SOURCE, "sha256": SHA256, "amount": "Base charges plus riders, before the prompt payment discount, franchise fee and sales tax",

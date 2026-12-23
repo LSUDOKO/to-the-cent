@@ -26,6 +26,12 @@ const UsageFile = z.object({
   contract_demand: Quantity,
   prior_peak_demand: Quantity,
 });
+const Total = z.object({ total: z.string() });
+const MistakesFile = z.object({
+  wrongSchedule: Total.extend({ used: z.string() }),
+  energyTwice: Total.optional(),
+  oldPeak: Total.optional(),
+});
 const AnswersFile = z.object({
   source: z.url(),
   schedules: z.record(
@@ -38,6 +44,7 @@ const AnswersFile = z.object({
           usage: UsageFile,
           lines: z.array(z.object({ label: z.string(), amount: z.string() })),
           total: z.string(),
+          mistakes: MistakesFile,
         }),
       ),
     }),
@@ -52,13 +59,18 @@ export interface WorkedExample {
   total: Amount;
 }
 
+/** A held-out bill, with what the utility's calculator says when someone makes a mistake. */
+export interface HeldOutBill extends WorkedExample {
+  mistakes: z.infer<typeof MistakesFile>;
+}
+
 export interface Schedule {
   id: string;
   title: string;
   /** Seen by the proof gate and by repairs. */
   calibration: WorkedExample[];
   /** Never shown to an agent or used to fix anything. Scores are reported on these only. */
-  heldOut: WorkedExample[];
+  heldOut: HeldOutBill[];
 }
 
 export async function loadKingsportBook(): Promise<PriceBook> {
@@ -74,6 +86,7 @@ export async function loadKingsportSchedules(): Promise<Schedule[]> {
       usage: example.usage,
       lines: example.lines.map(({ label, amount }) => ({ label, amount: new D(amount) })),
       total: new D(example.total),
+      mistakes: example.mistakes,
     }));
     return {
       id,
