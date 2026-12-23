@@ -1,23 +1,27 @@
 import { expect, it } from "bun:test";
-import { loadKingsportBook, loadKingsportSchedules } from "@/sources/kingsport";
+import { Published, toPublish } from "@/api/published";
+import published from "@/api/published.json";
 import { matchesToTheCent } from "@/tariff/money";
 import { price } from "@/tariff/program";
-import { localAsk } from "../../scripts/local-ask";
-import { proveSchedule } from "./prove-schedule";
+import { loadShelf } from "@/web/shelf";
+
+/** The website's API uses a file made from these proofs. It must be the file that this code makes. */
+it("publishes exactly what these proofs give", async () => {
+  const files = [...new Bun.Glob("*.json").scanSync("data/recordings")].sort();
+  const recordings = await Promise.all(
+    files.map(async (file) => [file.replace(".json", ""), await Bun.file(`data/recordings/${file}`).json()]),
+  );
+  expect(toPublish(await loadShelf(), Object.fromEntries(recordings))).toEqual(Published.parse(published));
+}, 60_000);
 
 /** The published results, checked again on every change from the recorded answers. No model is called. */
 it("reaches the published result on all twelve schedules", async () => {
-  const [book, schedules] = await Promise.all([loadKingsportBook(), loadKingsportSchedules()]);
-  const ask = localAsk("replay");
-  const results = await Promise.all(
-    schedules.map(async (schedule) => {
-      const { decision } = await proveSchedule({ ask, book, schedule, vendors: ["openai", "anthropic", "google"] });
-      if (decision.kind === "needs-person") return [schedule.id, decision.kind, 0];
-      const program = decision.kind === "proven" ? decision.program : decision.explanation.imitation;
-      const right = schedule.heldOut.filter(({ usage, total }) => matchesToTheCent(price(program, usage).total, total));
-      return [schedule.id, decision.kind, right.length];
-    }),
-  );
+  const results = (await loadShelf()).map(({ schedule, outcome: { decision } }) => {
+    if (decision.kind === "needs-person") return [schedule.id, decision.kind, 0];
+    const program = decision.kind === "proven" ? decision.program : decision.explanation.imitation;
+    const right = schedule.heldOut.filter(({ usage, total }) => matchesToTheCent(price(program, usage).total, total));
+    return [schedule.id, decision.kind, right.length];
+  });
   expect(results).toEqual([
     ["sgs", "proven", 20],
     ["mgs-secondary", "proven", 20],

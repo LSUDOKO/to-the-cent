@@ -8,6 +8,8 @@ The person who pays such bills has a price book of about a hundred pages and no 
 
 To The Cent makes the agents earn the right to an opinion.
 
+**Try it: [to-the-cent.adoranto737.workers.dev](https://to-the-cent.adoranto737.workers.dev)**. No account is needed.
+
 ![A bill checked line by line. The billed amount is $1,579.23, the price book gives $590.98, and the digits that differ are marked.](docs/images/check.png)
 
 ## How one bill is handled
@@ -46,10 +48,10 @@ You need [Bun](https://bun.sh) 1.4.4. No account or API key is needed.
 
 ```sh
 bun install
-bun run build && bun run start   # http://localhost:3000
+bun run build && bun run start   # http://localhost:8787
 ```
 
-The site replays recorded agent answers and runs every check and all arithmetic again.
+The build runs every proof again from recorded agent answers. This starts the same pages and the same API code as the live site.
 
 | Command                                                 | What it does                                                 | Needs a model login                         |
 | ------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------- |
@@ -59,7 +61,7 @@ The site replays recorded agent answers and runs every check and all arithmetic 
 | `bun scripts/new-york.ts`                               | Checks the real charges                                      | No                                          |
 | `bun scripts/prove.ts --schedule ip-secondary`          | The same proof with live agents. Delete its recordings first | Codex, Claude and Gemini command line tools |
 
-Set `DATABASE_URL` to a Postgres address to keep cases. Without it the site uses a temporary SQLite file.
+Cases go to a temporary SQLite file. The live site keeps them in Postgres. To put your own copy on Cloudflare, see [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## More
 
@@ -80,7 +82,7 @@ Set `DATABASE_URL` to a Postgres address to keep cases. Without it the site uses
 
 Built during the Zyrelyx Global AI Hackathon, with Claude Code as a coding assistant. The running system uses OpenAI Codex (`gpt-6.3-astra`), Claude (`claude-opus-5-6`) and Gemini (`gemini-helium`).
 
-Libraries: Next.js, React, zod, decimal.js, Bun, Biome and TypeScript. Font: Barlow by Jeremy Tribby, SIL Open Font License.
+Hosting: Cloudflare Workers and Neon Postgres. Libraries: Next.js, React, zod, decimal.js, the Neon driver, Bun, Biome, Wrangler and TypeScript. Font: Barlow by Jeremy Tribby, SIL Open Font License.
 
 Data: the [Kingsport Power price book and bill calculator](https://www.appalachianpower.com), New York City Housing Authority electricity bills (NYC Open Data `jr24-e7cr`) and New York Power Authority supply prices (`tj6m-a24c`).
 

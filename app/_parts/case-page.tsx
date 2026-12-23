@@ -1,16 +1,12 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+"use client";
+import Link from "next/link";
+import { type SubmitEvent, useEffect, useState } from "react";
 import type { CaseEvent, CaseState } from "@/cases/case";
 import { describeCause, NAME_TOKEN } from "@/cases/letter";
-import type { StoredEvent } from "@/cases/store";
 import { D, dollars } from "@/tariff/money";
-import { caseStore, visitor } from "@/web/cases";
-import { loadTitles } from "@/web/shelf";
+import { ApiProblem, type CaseRecord, postCase, problemText, readCase } from "@/web/api";
 import { STATUS } from "@/web/status";
-import { Amounts } from "../../_parts/amounts";
-import { creditCase, decideCase } from "../actions";
-
-export const metadata: Metadata = { title: "Case" };
+import { Amounts } from "./amounts";
 
 function describeEvent(event: CaseEvent): string {
   switch (event.type) {
@@ -39,7 +35,7 @@ function describeEvent(event: CaseEvent): string {
   }
 }
 
-function History({ history }: { history: StoredEvent[] }) {
+function History({ history }: Pick<CaseRecord, "history">) {
   return (
     <ol className="steps">
       {history.map(({ seq, at, event }) => (
@@ -55,10 +51,21 @@ function History({ history }: { history: StoredEvent[] }) {
   );
 }
 
-function Approval({ id }: { id: string }) {
+interface Answer {
+  /** Sends the visitor's answer. The case on the page is replaced by what the server recorded. */
+  send(step: "decision" | "credit", body: unknown): Promise<void>;
+  busy: boolean;
+}
+
+function Approval({ send, busy }: Answer) {
+  const submit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const { submitter } = event.nativeEvent;
+    const form = new FormData(event.currentTarget, submitter);
+    void send("decision", { by: form.get("by"), note: form.get("note"), approve: form.get("decision") === "approve" });
+  };
   return (
-    <form action={decideCase} className="fields">
-      <input type="hidden" name="case" value={id} />
+    <form onSubmit={submit} className="fields">
       <label>
         Your name
         <input name="by" required maxLength={80} autoComplete="name" />
@@ -68,10 +75,10 @@ function Approval({ id }: { id: string }) {
         <input name="note" maxLength={500} />
       </label>
       <div className="row">
-        <button type="submit" name="decision" value="approve">
+        <button type="submit" name="decision" value="approve" disabled={busy}>
           Approve letter
         </button>
-        <button type="submit" name="decision" value="reject" className="plain">
+        <button type="submit" name="decision" value="reject" className="plain" disabled={busy}>
           Reject letter
         </button>
       </div>
@@ -80,10 +87,14 @@ function Approval({ id }: { id: string }) {
   );
 }
 
-function Credit({ id, left }: { id: string; left: string }) {
+function Credit({ left, send, busy }: Answer & { left: string }) {
+  const submit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    void send("credit", { amount: form.get("amount"), month: form.get("month") });
+  };
   return (
-    <form action={creditCase} className="fields">
-      <input type="hidden" name="case" value={id} />
+    <form onSubmit={submit} className="fields">
       <p>{left} is still to come. Record each credit when it appears on a bill.</p>
       <label>
         Amount credited
@@ -94,37 +105,70 @@ function Credit({ id, left }: { id: string; left: string }) {
         <input name="month" required type="month" defaultValue="2027-01" />
       </label>
       <div>
-        <button type="submit">Record credit</button>
+        <button type="submit" disabled={busy}>
+          Record credit
+        </button>
       </div>
     </form>
   );
 }
 
-const waitingFor = (state: CaseState, id: string) => {
-  if (state.status === "awaiting-approval") return <Approval id={id} />;
+const waitingFor = (state: CaseState, answer: Answer) => {
+  if (state.status === "awaiting-approval") return <Approval {...answer} />;
   if (state.status !== "awaiting-credit") return null;
-  return <Credit id={id} left={dollars(new D(state.audit.difference).minus(state.credited))} />;
+  const left = dollars(new D(state.audit.difference).minus(state.credited));
+  return <Credit key={left} left={left} {...answer} />;
 };
 
-export default async function CasePage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const tenant = await visitor();
-  const found = tenant ? await (await caseStore()).read(tenant, id) : null;
-  if (!found) notFound();
-  const { state, history } = found;
-  const titles = await loadTitles();
+function Missing() {
+  return (
+    <div className="stack">
+      <h1>There is no such case</h1>
+      <p>Cases belong to the browser that opened them. This one may have been opened somewhere else.</p>
+      <p>
+        <Link className="button" href="/cases">
+          See your cases
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+export function CasePage({ titles }: { titles: Readonly<Record<string, string>> }) {
+  const [found, setFound] = useState<CaseRecord | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<{ text: string; missing: boolean } | null>(null);
+  const failed = (error: unknown) =>
+    setProblem({ text: problemText(error), missing: error instanceof ApiProblem && error.status === 404 });
+
+  useEffect(() => {
+    readCase(new URLSearchParams(window.location.search).get("id") ?? "none").then(setFound, failed);
+  }, []);
+
+  if (!found) {
+    if (problem?.missing) return <Missing />;
+    return <h1>{problem ? problem.text : "Opening the case…"}</h1>;
+  }
+  const { id, state, history } = found;
+  const send: Answer["send"] = async (step, body) => {
+    setBusy(true);
+    setProblem(null);
+    await postCase(`cases/${id}/${step}`, body).then(setFound, failed);
+    setBusy(false);
+  };
   return (
     <div className="gap-large">
       <header className="stack">
-        <h1>{STATUS[state.status].title}</h1>
+        <h1 aria-live="polite">{STATUS[state.status].title}</h1>
         <p>
-          Account {state.bill.account}, {titles.get(state.bill.schedule) ?? state.bill.schedule}, bill for{" "}
+          Account {state.bill.account}, {titles[state.bill.schedule] ?? state.bill.schedule}, bill for{" "}
           {state.bill.month}
         </p>
       </header>
       <div className="check">
         <div className="stack">
-          {waitingFor(state, id)}
+          {problem && <p role="alert">{problem.text}</p>}
+          {waitingFor(state, { send, busy })}
           <h2>What happened</h2>
           <History history={history} />
         </div>

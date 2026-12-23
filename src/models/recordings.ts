@@ -1,23 +1,9 @@
-import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ModelRequest, RawReply, Vendor } from "./types";
+import type { Recording, RecordingStore } from "./recording";
 
-export interface Recording extends RawReply {
-  purpose: string;
-  vendor: Vendor;
-  recordedAt: string;
-  milliseconds: number;
-}
-
-/** The key covers everything the model saw, so editing a prompt can never replay a stale answer. */
-export const recordingKey = (model: string, request: ModelRequest<unknown>, jsonSchema: object): string =>
-  createHash("sha256")
-    .update(JSON.stringify([model, request.effort, request.system, request.prompt, jsonSchema]))
-    .digest("hex")
-    .slice(0, 24);
-
-export class Recordings {
+/** One file for each answer, so a recording can be read and compared like any other text. */
+export class Recordings implements RecordingStore {
   constructor(private readonly directory: string) {}
 
   private path(key: string): string {

@@ -1,0 +1,14 @@
+{
+  // Pages are prerendered by `next build` into out/. The Worker answers only /api/*.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "to-the-cent",
+  "main": "src/api/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./out", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  // The database is in this region. One case takes about ten round trips.
+  "placement": { "region": "aws:us-east-1" },
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "2201", "simple": { "limit": 60, "period": 60 } }],
+  "observability": { "enabled": true },
+  "upload_source_maps": true
+}

@@ -1,13 +1,13 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import { z } from "zod";
-import { type Recordings, recordingKey } from "./recordings";
+import { type RecordingStore, recordingKey } from "./recording";
 import { vendorSchema } from "./schema";
 import { ModelError, type ModelRequest, NoIndependentVendor, type Reply, type Transport, type Vendor } from "./types";
 
 export interface AskOptions {
   /** live: always call. record: use a saved answer, else call and save. replay: saved answers only. */
   mode: "live" | "record" | "replay";
-  recordings: Recordings;
+  recordings: RecordingStore;
   timeoutMs: number;
   attempts: number;
   backoffMs: number;
