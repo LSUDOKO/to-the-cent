@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Draft({ draft }: { draft: CheckedReading }) {
   const { reading } = draft;
   return (
-    <section className="bill">
+    <section className="panel">
       <div className="stack">
         <h3>First draft by {VENDORS[draft.vendor]}</h3>
         <p className="quiet">
@@ -78,7 +78,7 @@ export default async function PriceBook({ params }: Props) {
       {decision.kind === "disputed" && (
         <section className="stack">
           <h2>Where the calculator disagrees with both readings</h2>
-          <div className="bill">
+          <div className="panel">
             <div className="scroll">
               <table className="lines">
                 <thead>
@@ -108,7 +108,7 @@ export default async function PriceBook({ params }: Props) {
             <>
               <h3>What the spreadsheet really contains</h3>
               <p>No agent saw these cells. Compare them with the explanation above.</p>
-              <div className="bill">
+              <div className="panel">
                 <div className="scroll">
                   <table className="lines">
                     <thead>
@@ -139,7 +139,7 @@ export default async function PriceBook({ params }: Props) {
       )}
       {decision.kind === "proven" && (
         <p>
-          <Link className="button" href={`/?schedule=${schedule.id}`}>
+          <Link className="button glass" href={`/?schedule=${schedule.id}`}>
             Check a bill on this schedule
           </Link>
         </p>

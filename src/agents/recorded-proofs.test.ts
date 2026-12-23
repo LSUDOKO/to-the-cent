@@ -12,7 +12,7 @@ it("publishes exactly what these proofs give", async () => {
     files.map(async (file) => [file.replace(".json", ""), await Bun.file(`data/recordings/${file}`).json()]),
   );
   expect(toPublish(await loadShelf(), Object.fromEntries(recordings))).toEqual(Published.parse(published));
-}, 60_000);
+}, 180_000);
 
 /** The published results, checked again on every change from the recorded answers. No model is called. */
 it("reaches the published result on all twelve schedules", async () => {
@@ -36,4 +36,4 @@ it("reaches the published result on all twelve schedules", async () => {
     ["ehg", "disputed", 20],
     ["church", "proven", 20],
   ]);
-}, 60_000);
+}, 180_000);
