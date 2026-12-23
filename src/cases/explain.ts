@@ -25,7 +25,7 @@ const isMetered = (name: UsageName): boolean => name !== "power_factor" && name 
 function knownMistakes(bill: Bill, programs: ProvenPrograms, own: ProvenProgram): Cause[] {
   const wrongSchedule = [...programs]
     .filter(([id, program]) => id !== bill.schedule && reproduces(program, bill.usage, bill.billed))
-    .map(([used]): Cause => ({ kind: "wrong-schedule", used }));
+    .map(([, { schedule: used }]): Cause => ({ kind: "wrong-schedule", used }));
 
   const wrongInput = own.needs.filter(isMetered).flatMap((input): Cause[] => {
     const metered = bill.usage[input];

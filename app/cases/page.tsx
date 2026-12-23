@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { D, dollars } from "@/tariff/money";
 import { caseStore, visitor } from "@/web/cases";
+import { loadTitles } from "@/web/shelf";
 import { STATUS } from "@/web/status";
 
 export const metadata: Metadata = { title: "Your cases" };
 
 export default async function Cases() {
   const tenant = await visitor();
-  const store = await caseStore();
+  const [store, titles] = await Promise.all([caseStore(), loadTitles()]);
   const ids = tenant ? await store.list(tenant) : [];
   const cases = await Promise.all(ids.map(async (id) => ({ id, found: tenant ? await store.read(tenant, id) : null })));
   return (
@@ -44,7 +45,7 @@ export default async function Cases() {
                     <tr key={id}>
                       <th scope="row">
                         <Link href={`/cases/${id}`}>
-                          {state.bill.month}, {state.bill.schedule}
+                          {state.bill.month}, {titles.get(state.bill.schedule) ?? state.bill.schedule}
                         </Link>
                       </th>
                       <td>

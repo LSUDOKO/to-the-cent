@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [typecheck, lint, test]
+        task: [typecheck, lint, test, build]
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2

@@ -55,6 +55,13 @@ function uncitedNumbers(expr: Expr, quotes: string): string[] {
   return missing;
 }
 
+/** The quotes behind a step, with the ones that hold the most of its numbers first. */
+export function decidingFirst(formula: string, cites: readonly Citation[]): Citation[] {
+  const expr = parseFormula(formula);
+  const missing = new Map(cites.map((cite) => [cite, uncitedNumbers(expr, cite.quote).length]));
+  return [...cites].sort((a, b) => (missing.get(a) ?? 0) - (missing.get(b) ?? 0));
+}
+
 /**
  * Two checks, both by code: every quote is really on the page it names, and every number in a
  * formula appears in that step's quotes, either as written or converted from cents or percent.

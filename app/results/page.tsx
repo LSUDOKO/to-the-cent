@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { type ApproachResult, compareApproaches } from "@/bench/approaches";
-import type { PricingScore } from "@/bench/benchmark";
+import type { AuditScore, PricingScore } from "@/bench/benchmark";
 import { loadShelf } from "@/web/shelf";
 
 export const metadata: Metadata = { title: "Results" };
@@ -37,6 +37,18 @@ function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) 
   );
 }
 
+function Audit({ results, pick }: { results: ApproachResult[]; pick: (result: ApproachResult) => AuditScore }) {
+  return (
+    <Table
+      head={["Approach", "Wrong bills caught", "With the right amount", "Right bills accused", "No answer"]}
+      rows={results.map((result) => {
+        const { caught, wrongBills, rightAmount, accused, rightBills, noAnswer } = pick(result);
+        return [result.name, `${caught} of ${wrongBills}`, rightAmount, `${accused} of ${rightBills}`, noAnswer];
+      })}
+    />
+  );
+}
+
 const pricing = (results: ApproachResult[], pick: (result: ApproachResult) => PricingScore) =>
   results.map((result) => {
     const { right, wrong, noAnswer } = pick(result);
@@ -44,7 +56,9 @@ const pricing = (results: ApproachResult[], pick: (result: ApproachResult) => Pr
   });
 
 export default async function Results() {
-  const results = compareApproaches(await loadShelf());
+  const entries = await loadShelf();
+  const results = compareApproaches(entries);
+  const proven = entries.filter(({ outcome }) => outcome.decision.kind === "proven").length;
   const ours = results.at(-1);
   if (!ours) return null;
   return (
@@ -61,16 +75,14 @@ export default async function Results() {
       <section className="stack">
         <h2>Finding wrong bills</h2>
         <p>Half of these bills are right. The other half carry one mistake each, planted by this project.</p>
-        <Table
-          head={["Approach", "Wrong bills caught", "With the right amount", "Right bills accused", "No answer"]}
-          rows={results.map(({ name, audit }) => [
-            name,
-            `${audit.caught} of ${audit.wrongBills}`,
-            audit.rightAmount,
-            `${audit.accused} of ${audit.rightBills}`,
-            audit.noAnswer,
-          ])}
-        />
+        <h3>All {entries.length} rate schedules</h3>
+        <Audit results={results} pick={({ audit }) => audit} />
+        <h3>Only the {proven} schedules that To The Cent proved</h3>
+        <Audit results={results} pick={({ auditProven }) => auditProven} />
+        <p>
+          Read the two tables together. On the other {entries.length - proven} schedules the utility’s calculator
+          disagrees with both readings, so a “right” bill there is right only according to the calculator.
+        </p>
       </section>
       <section className="stack">
         <h2>Pricing bills when demand is a whole number</h2>

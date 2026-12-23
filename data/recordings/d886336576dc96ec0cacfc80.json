@@ -1,0 +1,12 @@
+{
+ "json": {
+  "letter": "Subject: Request for correction of 2026-11 bill, account [ACCOUNT]\n\nDear Customer Service,\n\nI am writing to ask for your help with the 2026-11 bill for account [ACCOUNT]. The account's rate schedule is Medium General Service (M.G.S.), Secondary voltage. Metered demand for the month was 32 kW and metered energy was 1920 kWh.\n\nThe bill shows $1,579.23 before discount and taxes. That amount is exactly what the Large General Service (L.G.S.), Secondary voltage schedule would charge for this usage, so it appears the bill may have been calculated on that schedule.\n\nUnder Medium General Service (M.G.S.), Secondary voltage, I understand the charges to be:\n\n- Monthly service charge: $69.28 (price book page 50)\n- Energy charge for first 200 kWh per kW: $66.01 (price book page 50, 3.438 cents per kWh)\n- Monthly demand charge: $113.28 (price book page 50, $3.54 per kW)\n- Fuel and purchased power adjustment for first 200 kWh per kW: $183.80 (price book page 33, 9.573 cents per kWh)\n- Fuel and purchased power adjustment over 200 kWh per kW: $0.00 (price book page 33)\n- Administrative cost rider: $0.21 (price book page 79, 0.011¢/kWh)\n- Targeted Reliability Plan and Major Storm rider demand charge: $158.40 (price book page 81, $4.95 per kW)\n\nCorrect total before discount and taxes: $590.98\nDifference from the billed amount: $988.25\n\nWould you please review the bill, confirm the rate schedule used, and issue a corrected bill reflecting the $988.25 difference, with any discount and taxes adjusted to match? If you find that a different schedule or amount applies, I would appreciate an explanation.\n\nThank you for your time and help.\n\nSincerely,\n[NAME]"
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 1962,
+ "outputTokens": 703,
+ "purpose": "letter.write",
+ "vendor": "anthropic",
+ "milliseconds": 6617,
+ "recordedAt": "2026-12-23T16:04:26.192Z"
+}

@@ -33,6 +33,11 @@ async function proveAll(): Promise<ProvenSchedule[]> {
   );
 }
 
+/** Names people know, for the ids that cases are stored under. */
+export async function loadTitles(): Promise<ReadonlyMap<string, string>> {
+  return new Map((await loadShelf()).map(({ schedule: { id, title } }) => [id, title]));
+}
+
 export async function loadPrograms(): Promise<ProvenPrograms> {
   const proven = (await loadShelf()).flatMap(({ schedule, outcome }): [string, ProvenProgram][] =>
     outcome.decision.kind === "proven" ? [[schedule.id, outcome.decision.program]] : [],

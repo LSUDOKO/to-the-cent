@@ -10,7 +10,7 @@
     "build": "bun --bun next build",
     "start": "bun --bun next start",
     "check": "bun run typecheck && bun run lint && bun run test",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun --bun next typegen && tsc --noEmit",
     "lint": "biome check --error-on-warnings .",
     "format": "biome check --write .",
     "test": "bun test src --pass-with-no-tests"

@@ -57,7 +57,7 @@ const bill = (fields: Partial<Bill>): Bill => ({
   ...fields,
 });
 const goodLetter = (difference: string) => ({
-  letter: `Re: account [ACCOUNT]. The bill for 2026-11 is higher than your price book gives. Please review it and credit the difference of ${difference} to the account. Thank you for your help.`,
+  letter: `Re: account [ACCOUNT]. The bill for 2026-11 is higher than your price book gives. Please review it and credit the difference of ${difference} to the account. Thank you for your help. [NAME]`,
 });
 
 const ref = { tenant: "school-district", caseId: "case-1" };

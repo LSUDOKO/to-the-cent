@@ -89,8 +89,8 @@ p {
     sans-serif;
   margin-right: auto;
 }
-main {
-  padding: 2rem 0 5rem;
+main.wrap {
+  padding-block: 2rem 5rem;
 }
 .foot {
   border-top: 1px solid var(--rule);
@@ -206,6 +206,7 @@ textarea {
   margin-top: 0.3rem;
   padding: 0.6rem 0.7rem;
   font: inherit;
+  font-weight: 400;
   color: inherit;
   background: var(--sheet);
   border: 1px solid var(--quiet);
@@ -239,9 +240,16 @@ button.plain {
   gap: 0.75rem;
   align-items: center;
 }
-.problem {
-  border-left: 4px solid #b3261e;
-  padding-left: 0.9rem;
+input[type="checkbox"] {
+  width: auto;
+  margin: 0 0.5rem 0 0;
+}
+label.tick {
+  font-weight: 400;
+}
+details > summary {
+  cursor: pointer;
+  font-weight: 600;
 }
 
 .status {
@@ -256,7 +264,7 @@ button.plain {
 }
 
 .steps {
-  margin: 0;
+  margin-bottom: 0;
   padding: 0;
   list-style: none;
   border-left: 2px solid var(--rule);
@@ -287,7 +295,7 @@ blockquote {
   max-width: 66ch;
 }
 pre.letter {
-  margin: 0;
+  margin-bottom: 0;
   font: inherit;
   white-space: pre-wrap;
   max-width: 72ch;

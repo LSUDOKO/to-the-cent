@@ -1,0 +1,12 @@
+{
+ "json": {
+  "letter": "Subject: Request for bill correction, account [ACCOUNT], bill month 2026-11\n\nDear Customer Service,\n\nI am writing about the 2026-11 bill for account [ACCOUNT]. I believe it may have been calculated on the wrong voltage level, and I would be grateful if you could review it.\n\nThe account's rate schedule is Large General Service (L.G.S.), Subtransmission/Transmission voltage. The billed amount before discount and taxes, $15,734.50, is exactly what Large General Service (L.G.S.), Primary voltage would charge for this usage.\n\nThe metered values for the month were:\n- Highest metered demand: 472 kW\n- Average monthly power factor: 1.000\n- Contract demand: 0\n- Highest billing demand of the past 11 months: 720\n- Energy used: 94401 kWh\n\nUsing the Subtransmission/Transmission rates in your price book, the charges are:\n- Monthly service charge (page 55): $1,113.49\n- Demand charge (page 55, $4.43): $2,090.96\n- Energy charge (page 55, 0.835 cents): $788.25\n- Fuel and Purchased Power Adjustment Rider demand charge (page 34, $6.22): $2,935.84\n- Fuel and Purchased Power Adjustment Rider energy charge (page 34, 5.798 cents): $5,473.37\n- Administrative Cost Rider (page 79, 0.011¢/kWh): $10.38\n- Targeted Reliability Plan and Major Storm Rider demand charge (page 81, $4.45): $2,100.40\n\nCorrect total before discount and taxes: $14,512.69\nDifference from the billed amount: $1,221.81\n\nCould you please check the voltage level applied to this account, correct the 2026-11 bill, and adjust any discount and taxes to match? If your records show a different voltage level for this account, please let me know so that we can resolve the question.\n\nThank you for your time and help.\n\nSincerely,\n[NAME]"
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 1895,
+ "outputTokens": 708,
+ "purpose": "letter.write",
+ "vendor": "anthropic",
+ "milliseconds": 7425,
+ "recordedAt": "2026-12-23T16:04:26.999Z"
+}

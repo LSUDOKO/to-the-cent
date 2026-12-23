@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { D, dollars, matchesToTheCent } from "@/tariff/money";
 import { price } from "@/tariff/program";
-import { type Fields, readBillForm } from "@/web/bill-form";
+import { type BillForm, type Fields, readBillForm } from "@/web/bill-form";
 import { loadShelf } from "@/web/shelf";
 import { Amounts } from "./_parts/amounts";
 import { BillLines } from "./_parts/bill-lines";
@@ -9,6 +9,16 @@ import { ProofStory } from "./_parts/proof-story";
 import { openCaseFromForm } from "./cases/actions";
 
 const DEFAULT = "mgs-secondary";
+
+function Reading({ name, label, value, problem }: BillForm["inputs"][number]) {
+  return (
+    <label>
+      {label}
+      <input name={name} defaultValue={value} inputMode="decimal" aria-invalid={problem !== null} />
+      {problem && <span className="quiet">{problem}</span>}
+    </label>
+  );
+}
 
 export default async function CheckBill({ searchParams }: { searchParams: Promise<Fields> }) {
   const fields = await searchParams;
@@ -23,7 +33,9 @@ export default async function CheckBill({ searchParams }: { searchParams: Promis
   if (!chosen) return <h1>No price book has been proven yet, so no bill can be checked.</h1>;
 
   const { schedule, outcome, program } = chosen;
-  const form = readBillForm(fields, schedule, program.needs);
+  const form = readBillForm(fields, schedule, program.needs, [
+    ...new Set(proven.flatMap((entry) => entry.program.needs)),
+  ]);
   const bill = form.valid ? price(program, form.usage) : null;
   const billed = new D(form.valid ? form.billed : 0);
   const difference = bill ? billed.minus(bill.total) : new D(0);
@@ -58,13 +70,23 @@ export default async function CheckBill({ searchParams }: { searchParams: Promis
               ))}
             </select>
           </label>
-          {form.inputs.map(({ name, label, value, problem }) => (
-            <label key={name}>
-              {label}
-              <input name={name} defaultValue={value} inputMode="decimal" aria-invalid={problem !== null} />
-              {problem && <span className="quiet">{problem}</span>}
-            </label>
+          {form.inputs.map((field) => (
+            <Reading key={field.name} {...field} />
           ))}
+          {form.others.length > 0 && (
+            <details open={form.others.some(({ problem }) => problem !== null)}>
+              <summary>Other readings on the bill</summary>
+              <div className="fields">
+                <p className="quiet">
+                  This schedule does not use them. They help to find out whether another schedule was applied by
+                  mistake.
+                </p>
+                {form.others.map((field) => (
+                  <Reading key={field.name} {...field} />
+                ))}
+              </div>
+            </details>
+          )}
           <label>
             Amount billed
             <span className="quiet">Base charges and riders, before discounts and taxes</span>
@@ -101,9 +123,13 @@ export default async function CheckBill({ searchParams }: { searchParams: Promis
                 <form action={openCaseFromForm} className="row">
                   <input type="hidden" name="schedule" value={schedule.id} />
                   <input type="hidden" name="billed" value={form.billed} />
-                  {form.inputs.map(({ name, value }) => (
+                  {[...form.inputs, ...form.others].map(({ name, value }) => (
                     <input key={name} type="hidden" name={name} value={value} />
                   ))}
+                  <label className="tick">
+                    <input type="checkbox" name="estimated" />
+                    The utility estimated this meter reading
+                  </label>
                   <button type="submit">Find out why</button>
                   <span className="quiet">Opens a case. Nothing is sent to anyone.</span>
                 </form>

@@ -17,7 +17,7 @@ const Amount = z
 export async function openCaseFromForm(form: FormData): Promise<void> {
   const text = (name: string) => String(form.get(name) ?? "");
   const usage = Object.fromEntries(
-    (Object.keys(USAGE_NAMES) as UsageName[]).filter((name) => form.has(name)).map((name) => [name, text(name)]),
+    (Object.keys(USAGE_NAMES) as UsageName[]).filter((name) => text(name) !== "").map((name) => [name, text(name)]),
   );
   const bill = Bill.parse({
     account: "EXAMPLE-0001",
@@ -25,7 +25,7 @@ export async function openCaseFromForm(form: FormData): Promise<void> {
     month: "2026-11",
     usage,
     billed: Amount.parse(text("billed")),
-    estimated: false,
+    estimated: form.has("estimated"),
   });
   const ref = { tenant: await ensureVisitor(), caseId: crypto.randomUUID() };
   const tools = await flowTools();

@@ -1,0 +1,12 @@
+{
+ "json": {
+  "letter": "Re: Request for correction of bill, account [ACCOUNT], bill month 2026-11\n\nDear Customer Service,\n\nI am writing to ask you to review and correct my bill for 2026-11. My account is on the General Service Time-of-Day (G.S.-T.O.D.) rate schedule. The metered usage for the month was 3152 kWh on-peak and 447 kWh off-peak, for a total of 3599 kWh.\n\nThe bill shows $690.76 before discount and taxes. Under the General Service Time-of-Day schedule, I understand the charges should be:\n\n- Monthly service charge: $72.23 (price book page 53)\n- On-peak energy charge, at 4.422 cents per kWh: $139.38 (price book page 53)\n- Fuel and Purchased Power Adjustment Rider, on-peak: $322.99 (price book page 33)\n- Fuel and Purchased Power Adjustment Rider, off-peak: $35.52 (price book page 33)\n- Administrative Cost Rider: $0.40 (price book page 79)\n- Targeted Reliability Plan and Major Storm Rider: $25.98 (price book page 81)\n- Correct total: $596.50\n\nThe difference is $94.26. The billed amount is exactly what the \"Medium General Service (M.G.S.), Secondary voltage\" rate schedule would charge for this usage, so it appears that schedule may have been applied to this bill.\n\nWould you please review the bill, correct it to the General Service Time-of-Day schedule, and adjust my account for the difference of $94.26, along with any related discount and taxes? If you find that the bill is correct as issued, I would be grateful for an explanation of how it was calculated.\n\nThank you for your time and help.\n\nSincerely,\n[NAME]"
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 1783,
+ "outputTokens": 633,
+ "purpose": "letter.write",
+ "vendor": "anthropic",
+ "milliseconds": 6772,
+ "recordedAt": "2026-12-23T16:04:26.347Z"
+}

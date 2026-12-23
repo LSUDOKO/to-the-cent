@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { CaseEvent, CaseState } from "@/cases/case";
-import { describeCause } from "@/cases/letter";
+import { describeCause, NAME_TOKEN } from "@/cases/letter";
 import type { StoredEvent } from "@/cases/store";
 import { D, dollars } from "@/tariff/money";
 import { caseStore, visitor } from "@/web/cases";
+import { loadTitles } from "@/web/shelf";
 import { STATUS } from "@/web/status";
 import { Amounts } from "../../_parts/amounts";
 import { creditCase, decideCase } from "../actions";
@@ -109,12 +110,14 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
   const found = tenant ? await (await caseStore()).read(tenant, id) : null;
   if (!found) notFound();
   const { state, history } = found;
+  const titles = await loadTitles();
   return (
     <div className="gap-large">
       <header className="stack">
         <h1>{STATUS[state.status].title}</h1>
         <p>
-          Account {state.bill.account}, {state.bill.schedule}, bill for {state.bill.month}
+          Account {state.bill.account}, {titles.get(state.bill.schedule) ?? state.bill.schedule}, bill for{" "}
+          {state.bill.month}
         </p>
       </header>
       <div className="check">
@@ -152,7 +155,12 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
           {"letter" in state && (
             <div className="stub stack">
               <h2>Letter</h2>
-              <pre className="letter">{state.letter}</pre>
+              <pre className="letter">
+                {state.letter.replaceAll(
+                  NAME_TOKEN,
+                  "decision" in state && state.decision.approve ? state.decision.by : "[your name]",
+                )}
+              </pre>
             </div>
           )}
         </div>

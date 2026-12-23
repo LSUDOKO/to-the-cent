@@ -77,7 +77,7 @@ export function ProofStory({ outcome, schedule }: { outcome: Outcome; schedule: 
           </li>
           <li className="done stack">
             <h3>
-              Then it was tried on {schedule.heldOut.length} bills nobody had seen, and got{" "}
+              Then it was tried on {schedule.heldOut.length} bills no agent had seen, and got{" "}
               {score(decision.program, schedule)} right
             </h3>
             <p>
