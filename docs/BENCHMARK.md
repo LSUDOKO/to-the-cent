@@ -29,7 +29,7 @@ Take each held-out bill. Leave half of them as they are. Put one mistake in each
 4. One rider charged twice.
 5. One digit pair swapped in the total.
 
-These mistakes are planted, and the results must say so. The first three copy mistakes that utilities have reported in public. The seed is fixed.
+These mistakes are planted, and the results must say so. The first copies a mistake that cities have reported in public. The other four are plausible, and we have no source for them. The seed is fixed.
 
 For each approach, count the wrong bills it caught, the right bills it accused, and the bills it gave no answer on. A bill counts as wrong when it differs from the calculator by more than one cent.
 
