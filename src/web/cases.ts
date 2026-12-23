@@ -5,7 +5,12 @@ import { loadPrograms, recordedAsk } from "./shelf";
 
 let store: Promise<CaseStore> | null = null;
 export const caseStore = (): Promise<CaseStore> => {
-  store ??= CaseStore.open(new Bun.SQL(process.env.DATABASE_URL ?? "sqlite:///tmp/to-the-cent.db"));
+  store ??= CaseStore.open(new Bun.SQL(process.env.DATABASE_URL ?? "sqlite:///tmp/to-the-cent.db")).catch(
+    (error: unknown) => {
+      store = null; // Try again on the next request instead of failing until a restart.
+      throw error;
+    },
+  );
   return store;
 };
 

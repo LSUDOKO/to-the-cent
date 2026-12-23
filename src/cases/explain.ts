@@ -5,7 +5,7 @@ import type { ProvenProgram } from "@/proof/prove";
 import { FormulaError, parseFormula } from "@/tariff/formula";
 import { D, dollars, matchesToTheCent } from "@/tariff/money";
 import { type Program, price, USAGE_NAMES, type Usage, type UsageName } from "@/tariff/program";
-import type { Bill, Cause } from "./case";
+import type { Bill, CaseEvent, Cause } from "./case";
 
 export type ProvenPrograms = ReadonlyMap<string, ProvenProgram>;
 
@@ -92,12 +92,14 @@ export interface Investigator {
   mostTests: number;
 }
 
+type Explained = Omit<Extract<CaseEvent, { type: "explained" }>, "type">;
+
 /** Every cause returned here reproduces the billed amount to the cent. Several may fit, and all are kept. */
-export async function explain(bill: Bill, programs: ProvenPrograms, investigator: Investigator): Promise<Cause[]> {
+export async function explain(bill: Bill, programs: ProvenPrograms, investigator: Investigator): Promise<Explained> {
   const own = programs.get(bill.schedule);
   if (!own) throw new Error(`No proven program for ${bill.schedule}`);
   const known = knownMistakes(bill, programs, own);
-  if (known.length > 0) return known;
+  if (known.length > 0) return { causes: known, agent: "not-needed" };
 
   const correct = price(own, bill.usage);
   const lines = [
@@ -124,13 +126,14 @@ Formulas may use numbers, + - * /, comparisons, min, max, round(x, places) and i
         effort: "medium",
       });
       const { cause, result } = test(own, bill, value);
-      if (cause) return [cause];
+      if (cause) return { causes: [cause], agent: "searched" };
       log.push(
         `TEST ${count}: ${JSON.stringify(value.change)}\nRESULT: ${result}. It must be ${dollars(new D(bill.billed))}.`,
       );
     }
   } catch (error) {
     if (!(error instanceof ModelError)) throw error; // A vendor outage leaves the bill unexplained, for a person.
+    return { causes: [], agent: "unavailable" };
   }
-  return [];
+  return { causes: [], agent: "searched" };
 }

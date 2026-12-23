@@ -23,7 +23,7 @@ export function apply(state: CaseState | null, event: CaseEvent): CaseState {
     }
     case "differs":
       if (event.type !== "explained") break;
-      if (event.causes.length === 0) return { ...state, status: "unexplained" };
+      if (event.causes.length === 0) return { ...state, status: "unexplained", agent: event.agent };
       return { ...state, status: "explained", causes: event.causes };
     case "explained":
       if (event.type !== "drafted") break;

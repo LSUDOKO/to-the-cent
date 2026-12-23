@@ -104,7 +104,7 @@ export default async function PriceBook({ params }: Props) {
           {cells.length > 0 && (
             <>
               <h3>What the spreadsheet really contains</h3>
-              <p>No agent saw these cells. We opened the calculator afterwards to check the explanation above.</p>
+              <p>No agent saw these cells. Compare them with the explanation above.</p>
               <div className="bill">
                 <div className="scroll">
                   <table className="lines">

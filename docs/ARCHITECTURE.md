@@ -46,10 +46,10 @@ In words: two vendors read the same pages. Code checks their quotes, compares th
 `ProvenProgram` is a branded TypeScript type. Only `prove` in `src/proof/prove.ts` makes one, and it refuses to unless:
 
 - the two readings come from two different vendors,
-- the two programs agree on every bill that the search tries,
+- the two programs agree on every bill that the search tries, up to 60,000 for each schedule,
 - the program matches every outside answer within one cent. The gate refuses fewer than 8 answers. These proofs use 20 each.
 
-Code that checks a bill or writes a letter takes a `ProvenProgram`, so using an unproven reading there does not compile. A stored proof is not trusted: the website runs each proof again from the recorded answers.
+Code that checks a bill or writes a letter takes a `ProvenProgram`, so using an unproven reading there does not compile. A stored proof is not trusted: the website runs each proof again from the recorded answers when it starts, which takes about 7 seconds.
 
 **What we considered instead:** letting a majority of models vote. It is simpler, but on Medium General Service both models agreed with each other and both got 4 of 20 held-out bills wrong. Agreement alone would have passed them.
 

@@ -20,7 +20,9 @@ function describeEvent(event: CaseEvent): string {
       return `The bill was compared with the proven price book. It should be ${dollars(new D(event.expected))}`;
     case "explained":
       return event.causes.length === 0
-        ? "No single mistake gives the billed amount"
+        ? event.agent === "searched"
+          ? "Neither the common mistakes nor an agent's search gave the billed amount"
+          : "None of the common mistakes gives the billed amount"
         : `${event.causes.length} ${event.causes.length === 1 ? "mistake gives" : "mistakes give"} exactly the billed amount`;
     case "drafted":
       return event.author === "agent"
@@ -146,6 +148,8 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
               )}
               {state.status === "unexplained" && (
                 <p>
+                  {state.agent === "unavailable" &&
+                    "This site replays recorded answers, so no agent looked further at these numbers. "}
                   No letter was written, because a letter must say what went wrong. Ask the utility how it worked out
                   this bill.
                 </p>
