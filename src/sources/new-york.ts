@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { z } from "zod";
 import type { EnergyCharge, PublishedPrice } from "@/replay/triage";
 
-const FOLDER = new URL("../../data/new-york/", import.meta.url);
+const file = (name: string): string => join(process.cwd(), "data", "new-york", name);
 const Quantity = z.string().regex(/^\d+(\.\d+)?$/);
 const PricesFile = z.object({
   published: z.array(
@@ -13,12 +14,12 @@ const PricesFile = z.object({
 const Row = z.tuple([z.string().regex(/^\d{4}-\d{2}$/), z.string(), Quantity, Quantity, z.string(), z.string()]);
 
 export async function loadNewYorkPrices(): Promise<PublishedPrice[]> {
-  const file = PricesFile.parse(JSON.parse(await readFile(new URL("prices.json", FOLDER), "utf8")));
-  return file.published.map(({ class: serviceClass, ...price }) => ({ ...price, serviceClass }));
+  const prices = PricesFile.parse(JSON.parse(await readFile(file("prices.json"), "utf8")));
+  return prices.published.map(({ class: serviceClass, ...price }) => ({ ...price, serviceClass }));
 }
 
 export async function loadNewYorkCharges(): Promise<EnergyCharge[]> {
-  const text = gunzipSync(await readFile(new URL("bills.csv.gz", FOLDER))).toString("utf8");
+  const text = gunzipSync(await readFile(file("bills.csv.gz"))).toString("utf8");
   return text
     .trimEnd()
     .split("\n")

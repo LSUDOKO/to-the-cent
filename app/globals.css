@@ -1,0 +1,311 @@
+:root {
+  --paper: #dfeaf1;
+  --sheet: #ffffff;
+  --ink: #13233f;
+  --quiet: #50627c;
+  --rule: #b4c6d4;
+  --mark: #ffe14a;
+  --proven: #0b6b4d;
+  --action: #1c4fc4;
+  --wrap: 72rem;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 1.0625rem / 1.55 var(--font-text),
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+a {
+  color: var(--action);
+  text-underline-offset: 0.18em;
+}
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-figure), sans-serif;
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.85rem;
+}
+h3 {
+  font-size: 1.3rem;
+}
+p {
+  margin: 0;
+  max-width: 66ch;
+}
+.quiet {
+  color: var(--quiet);
+}
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+.stack > * + * {
+  margin-top: 1rem;
+}
+.gap-large > * + * {
+  margin-top: 3.5rem;
+}
+
+.masthead {
+  padding: 1.1rem 0;
+}
+.masthead .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+}
+.masthead a {
+  color: inherit;
+  text-decoration: none;
+}
+.masthead a:hover {
+  text-decoration: underline;
+}
+.masthead .name {
+  font:
+    700 1.5rem / 1 var(--font-figure),
+    sans-serif;
+  margin-right: auto;
+}
+main {
+  padding: 2rem 0 5rem;
+}
+.foot {
+  border-top: 1px solid var(--rule);
+  padding: 1.5rem 0 3rem;
+  font-size: 0.95rem;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (max-width: 56rem) {
+  .check {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The bill. The dashed edge is where the payment stub tears off. */
+.bill {
+  background: var(--sheet);
+  box-shadow: 0 1px 0 var(--rule);
+}
+.bill > * {
+  padding: 1.5rem clamp(1rem, 3vw, 2rem);
+}
+.stub {
+  border-top: 2px dashed var(--rule);
+}
+.lines {
+  width: 100%;
+  border-collapse: collapse;
+}
+.lines th,
+.lines td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--paper);
+  font-weight: 400;
+}
+.lines :is(td, th) + :is(td, th) {
+  padding-left: 1.25rem;
+}
+.lines .money {
+  text-align: right;
+  white-space: nowrap;
+}
+.lines thead th {
+  color: var(--quiet);
+}
+.lines tfoot th,
+.lines tfoot td {
+  font-weight: 600;
+  border-bottom: 0;
+}
+.quote {
+  display: block;
+  color: var(--quiet);
+  font-size: 0.93rem;
+}
+.scroll {
+  overflow-x: auto;
+}
+
+/* Two amounts set on the same decimal point. Digits that differ are marked. */
+.amounts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1.5rem;
+  align-items: baseline;
+  margin: 0;
+}
+.amounts dt {
+  color: var(--quiet);
+}
+.amounts dd {
+  margin: 0;
+  text-align: right;
+  font:
+    600 clamp(2rem, 7vw, 3.75rem) / 1.05 var(--font-figure),
+    sans-serif;
+  white-space: pre;
+}
+.amounts mark,
+.key mark {
+  background: var(--mark);
+  color: inherit;
+}
+.amounts .small {
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+}
+
+.fields {
+  display: grid;
+  gap: 1rem;
+}
+label,
+legend {
+  display: block;
+  font-weight: 600;
+}
+label .quiet {
+  display: block;
+  font-weight: 400;
+  font-size: 0.93rem;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  color: inherit;
+  background: var(--sheet);
+  border: 1px solid var(--quiet);
+  border-radius: 3px;
+}
+button,
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  font:
+    600 1.0625rem / 1.2 var(--font-text),
+    sans-serif;
+  color: #fff;
+  background: var(--action);
+  border: 1px solid var(--action);
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover,
+.button:hover {
+  background: #163f9e;
+}
+button.plain {
+  color: var(--action);
+  background: transparent;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.problem {
+  border-left: 4px solid #b3261e;
+  padding-left: 0.9rem;
+}
+
+.status {
+  font-weight: 600;
+}
+.status.proven {
+  color: var(--proven);
+}
+.status.open {
+  background: var(--mark);
+  padding: 0 0.3em;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--rule);
+}
+.steps li {
+  position: relative;
+  padding: 0 0 1.75rem 1.5rem;
+}
+.steps li::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  top: 0.45rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--quiet);
+}
+.steps li.done::before {
+  background: var(--proven);
+  border-color: var(--proven);
+}
+blockquote {
+  margin: 0.6rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--sheet);
+  max-width: 66ch;
+}
+pre.letter {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  max-width: 72ch;
+}
+code {
+  font:
+    500 0.95em var(--font-figure),
+    sans-serif;
+  letter-spacing: 0.01em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .amounts mark {
+    animation: mark 500ms ease-out both;
+    background: linear-gradient(var(--mark), var(--mark)) no-repeat left / 100% 100%;
+  }
+  @keyframes mark {
+    from {
+      background-size: 0 100%;
+    }
+  }
+}

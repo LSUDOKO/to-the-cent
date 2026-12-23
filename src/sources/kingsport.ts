@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { z } from "zod";
 import type { PriceBook } from "@/tariff/citations";
 import { type Amount, D } from "@/tariff/money";
 import type { Usage } from "@/tariff/program";
 
-const FOLDER = new URL("../../data/kingsport/", import.meta.url);
+const file = (name: string): string => join(process.cwd(), "data", "kingsport", name);
 
 const BookFile = z.object({
   id: z.string(),
@@ -74,13 +75,13 @@ export interface Schedule {
 }
 
 export async function loadKingsportBook(): Promise<PriceBook> {
-  const file = BookFile.parse(JSON.parse(await readFile(new URL("book.json", FOLDER), "utf8")));
-  return { id: file.id, title: file.title, pages: new Map(file.pages.map(({ page, text }) => [page, text])) };
+  const book = BookFile.parse(JSON.parse(await readFile(file("book.json"), "utf8")));
+  return { id: book.id, title: book.title, pages: new Map(book.pages.map(({ page, text }) => [page, text])) };
 }
 
 export async function loadKingsportSchedules(): Promise<Schedule[]> {
-  const file = AnswersFile.parse(JSON.parse(await readFile(new URL("answers.json", FOLDER), "utf8")));
-  return Object.entries(file.schedules).map(([id, { title, cases }]) => {
+  const answers = AnswersFile.parse(JSON.parse(await readFile(file("answers.json"), "utf8")));
+  return Object.entries(answers.schedules).map(([id, { title, cases }]) => {
     const examples = cases.map((example) => ({
       id: example.id,
       usage: example.usage,
