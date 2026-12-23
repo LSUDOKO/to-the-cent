@@ -1,0 +1,331 @@
+{
+ "bills": "https://data.cityofnewyork.us/d/jr24-e7cr",
+ "prices": "https://data.ny.gov/d/tj6m-a24c",
+ "skippedZeroCharges": 47462,
+ "published": [
+  {
+   "year": "2017",
+   "class": "62",
+   "season": "summer",
+   "mills": "64.65"
+  },
+  {
+   "year": "2017",
+   "class": "62",
+   "season": "winter",
+   "mills": "59.55"
+  },
+  {
+   "year": "2017",
+   "class": "68",
+   "season": "summer",
+   "mills": "46.06"
+  },
+  {
+   "year": "2017",
+   "class": "68",
+   "season": "winter",
+   "mills": "40.97"
+  },
+  {
+   "year": "2017",
+   "class": "69",
+   "season": "summer",
+   "mills": "46.79"
+  },
+  {
+   "year": "2017",
+   "class": "69",
+   "season": "winter",
+   "mills": "41.71"
+  },
+  {
+   "year": "2018",
+   "class": "62",
+   "season": "summer",
+   "mills": "51.84"
+  },
+  {
+   "year": "2018",
+   "class": "62",
+   "season": "winter",
+   "mills": "48.40"
+  },
+  {
+   "year": "2018",
+   "class": "68",
+   "season": "summer",
+   "mills": "41.52"
+  },
+  {
+   "year": "2018",
+   "class": "68",
+   "season": "winter",
+   "mills": "38.08"
+  },
+  {
+   "year": "2018",
+   "class": "69",
+   "season": "summer",
+   "mills": "41.82"
+  },
+  {
+   "year": "2018",
+   "class": "69",
+   "season": "winter",
+   "mills": "38.38"
+  },
+  {
+   "year": "2019",
+   "class": "62",
+   "season": "summer",
+   "mills": "50.57"
+  },
+  {
+   "year": "2019",
+   "class": "62",
+   "season": "winter",
+   "mills": "47.12"
+  },
+  {
+   "year": "2019",
+   "class": "68",
+   "season": "summer",
+   "mills": "41.40"
+  },
+  {
+   "year": "2019",
+   "class": "68",
+   "season": "winter",
+   "mills": "37.95"
+  },
+  {
+   "year": "2019",
+   "class": "69",
+   "season": "summer",
+   "mills": "41.78"
+  },
+  {
+   "year": "2019",
+   "class": "69",
+   "season": "winter",
+   "mills": "38.38"
+  },
+  {
+   "year": "2020",
+   "class": "62",
+   "season": "summer",
+   "mills": "46.60"
+  },
+  {
+   "year": "2020",
+   "class": "62",
+   "season": "winter",
+   "mills": "43.15"
+  },
+  {
+   "year": "2020",
+   "class": "68",
+   "season": "summer",
+   "mills": "37.13"
+  },
+  {
+   "year": "2020",
+   "class": "68",
+   "season": "winter",
+   "mills": "33.68"
+  },
+  {
+   "year": "2020",
+   "class": "69",
+   "season": "summer",
+   "mills": "37.30"
+  },
+  {
+   "year": "2020",
+   "class": "69",
+   "season": "winter",
+   "mills": "33.86"
+  },
+  {
+   "year": "2021",
+   "class": "62",
+   "season": "summer",
+   "mills": "51.56"
+  },
+  {
+   "year": "2021",
+   "class": "62",
+   "season": "winter",
+   "mills": "48.11"
+  },
+  {
+   "year": "2021",
+   "class": "68",
+   "season": "summer",
+   "mills": "40.44"
+  },
+  {
+   "year": "2021",
+   "class": "68",
+   "season": "winter",
+   "mills": "37.00"
+  },
+  {
+   "year": "2021",
+   "class": "69",
+   "season": "summer",
+   "mills": "40.51"
+  },
+  {
+   "year": "2021",
+   "class": "69",
+   "season": "winter",
+   "mills": "37.07"
+  },
+  {
+   "year": "2022",
+   "class": "62",
+   "season": "summer",
+   "mills": "60.08"
+  },
+  {
+   "year": "2022",
+   "class": "62",
+   "season": "winter",
+   "mills": "56.63"
+  },
+  {
+   "year": "2022",
+   "class": "68",
+   "season": "summer",
+   "mills": "42.15"
+  },
+  {
+   "year": "2022",
+   "class": "68",
+   "season": "winter",
+   "mills": "38.71"
+  },
+  {
+   "year": "2022",
+   "class": "69",
+   "season": "summer",
+   "mills": "43.27"
+  },
+  {
+   "year": "2022",
+   "class": "69",
+   "season": "winter",
+   "mills": "39.53"
+  },
+  {
+   "year": "2023",
+   "class": "62",
+   "season": "summer",
+   "mills": "81.88"
+  },
+  {
+   "year": "2023",
+   "class": "62",
+   "season": "winter",
+   "mills": "78.45"
+  },
+  {
+   "year": "2023",
+   "class": "68",
+   "season": "summer",
+   "mills": "55.7"
+  },
+  {
+   "year": "2023",
+   "class": "68",
+   "season": "winter",
+   "mills": "52.26"
+  },
+  {
+   "year": "2023",
+   "class": "69",
+   "season": "summer",
+   "mills": "55.82"
+  },
+  {
+   "year": "2023",
+   "class": "69",
+   "season": "winter",
+   "mills": "52.39"
+  },
+  {
+   "year": "2024",
+   "class": "62",
+   "season": "summer",
+   "mills": "72.42"
+  },
+  {
+   "year": "2024",
+   "class": "62",
+   "season": "winter",
+   "mills": "67.6"
+  },
+  {
+   "year": "2024",
+   "class": "68",
+   "season": "summer",
+   "mills": "55.28"
+  },
+  {
+   "year": "2024",
+   "class": "68",
+   "season": "winter",
+   "mills": "50.46"
+  },
+  {
+   "year": "2024",
+   "class": "69",
+   "season": "summer",
+   "mills": "55.81"
+  },
+  {
+   "year": "2024",
+   "class": "69",
+   "season": "winter",
+   "mills": "50.99"
+  },
+  {
+   "year": "2025",
+   "class": "62",
+   "season": "summer",
+   "mills": "66.89"
+  },
+  {
+   "year": "2025",
+   "class": "62",
+   "season": "winter",
+   "mills": "62.07"
+  },
+  {
+   "year": "2025",
+   "class": "68",
+   "season": "summer",
+   "mills": "47.99"
+  },
+  {
+   "year": "2025",
+   "class": "68",
+   "season": "winter",
+   "mills": "43.17"
+  },
+  {
+   "year": "2025",
+   "class": "69",
+   "season": "summer",
+   "mills": "51.24"
+  },
+  {
+   "year": "2025",
+   "class": "69",
+   "season": "winter",
+   "mills": "46.42"
+  }
+ ]
+}
