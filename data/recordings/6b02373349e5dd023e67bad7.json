@@ -1,0 +1,12 @@
+{
+ "json": {
+  "letter": "Subject: Request to review and correct the 2026-11 bill, account [ACCOUNT]\n\nDear Customer Service,\n\nI am writing about the 2026-11 bill for account [ACCOUNT]. The account's rate schedule is Large General Service (L.G.S.), Primary voltage, but the billed amount appears to have been calculated on a different schedule.\n\nThe bill shows $3,951.93 before discount and taxes. That is exactly what the Medium General Service (M.G.S.), Primary voltage schedule would charge for this usage. Under L.G.S., Primary voltage, the total comes to $4,315.61. The difference is -$363.68, meaning the bill appears to be lower than it should be.\n\nThe metered values used were:\n- Highest metered demand: 112 kW\n- Average monthly power factor: 0.894\n- Energy used: 22400 kWh\n\nThe charges under L.G.S., Primary voltage are:\n- Monthly service charge: $441.64 (price book page 55)\n- Primary demand charge: $997.50 (page 55)\n- Primary energy charge: $190.62 (page 55)\n- Fuel and Purchased Power Adjustment Rider demand charge: $792.50 (page 33)\n- Fuel and Purchased Power Adjustment Rider energy charge: $1,323.39 (page 33)\n- Administrative Cost Rider: $2.46 (page 79)\n- Targeted Reliability Plan and Major Storm Rider demand charge: $567.50 (page 81)\n- Total: $4,315.61\n\nCould you please confirm which rate schedule was applied to this bill and, if it was not L.G.S., Primary voltage, send a corrected bill? If M.G.S. is the schedule you have on file for this account, please let me know so that we can clear up the difference.\n\nThank you for your help.\n\nSincerely,\n[NAME]"
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 1903,
+ "outputTokens": 730,
+ "purpose": "letter.write",
+ "vendor": "anthropic",
+ "milliseconds": 7109,
+ "recordedAt": "2026-12-23T16:04:26.684Z"
+}

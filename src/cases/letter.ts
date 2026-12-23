@@ -2,16 +2,19 @@ import { z } from "zod";
 import type { Ask } from "@/models/ask";
 import { ModelError, type Vendor } from "@/models/types";
 import type { ProvenProgram } from "@/proof/prove";
+import { decidingFirst } from "@/tariff/citations";
 import { D, dollars } from "@/tariff/money";
 import { price, USAGE_NAMES } from "@/tariff/program";
 import type { Bill, Cause } from "./case";
 
 /** Models see this instead of the account number. Code puts the real one back. */
 export const ACCOUNT_TOKEN = "[ACCOUNT]";
+/** Stays in the stored letter. The person who approves the letter signs it. */
+export const NAME_TOKEN = "[NAME]";
 
 const SYSTEM = `You write short, polite letters asking an electric utility to correct a bill.
 Use only the facts given. Copy every number exactly as it is written in the facts. Do not work out new numbers.
-Do not accuse anyone, threaten, or cite laws. Write ${ACCOUNT_TOKEN} where the account number belongs.
+Do not accuse anyone, threaten, or cite laws. Write ${ACCOUNT_TOKEN} where the account number belongs and ${NAME_TOKEN} as the signature.
 Answer only with the requested JSON.`;
 
 const Letter = z.object({ letter: z.string().min(100).max(3000) });
@@ -19,7 +22,7 @@ const Letter = z.object({ letter: z.string().min(100).max(3000) });
 export function describeCause(cause: Cause): string {
   switch (cause.kind) {
     case "wrong-schedule":
-      return `The billed amount is exactly what the ${cause.used} schedule would charge for this usage.`;
+      return `The billed amount is exactly what the rate schedule "${cause.used}" would charge for this usage.`;
     case "wrong-input":
       return `The billed amount is exactly what ${cause.used} would give in place of the metered ${cause.metered} for ${cause.input}. ${cause.why}.`;
     case "wrong-formula":
@@ -47,10 +50,10 @@ export function factSheet({ bill, program, causes }: LetterFacts): string {
     ...program.needs.map((name) => `Metered ${name}: ${bill.usage[name]} (${USAGE_NAMES[name]})`),
     `Billed before discount and taxes: ${dollars(new D(bill.billed))}`,
     "Correct charges:",
-    ...correct.lines.map(
-      ({ label, amount, cites: [cite] }) =>
-        `  ${label}: ${dollars(amount)}${cite ? `, price book page ${cite.page}: "${cite.quote}"` : ""}`,
-    ),
+    ...correct.lines.map(({ label, amount, formula, cites }) => {
+      const [cite] = decidingFirst(formula, cites);
+      return `  ${label}: ${dollars(amount)}${cite ? `, price book page ${cite.page}: "${cite.quote}"` : ""}`;
+    }),
     `  Correct total: ${dollars(correct.total)}`,
     `Difference: ${dollars(new D(bill.billed).minus(correct.total))}`,
     ...causes.map((cause) => `Finding: ${describeCause(cause)}`),
@@ -66,6 +69,7 @@ export function letterProblems(letter: string, facts: string, difference: string
   return [
     ...invented.map((number) => `The number ${number} is not in the facts`),
     ...(letter.includes(difference) ? [] : [`The letter must state the difference, ${difference}`]),
+    ...(letter.includes(NAME_TOKEN) ? [] : [`The letter must be signed ${NAME_TOKEN}`]),
     ...(letter.includes(ACCOUNT_TOKEN) ? [] : [`The letter must contain ${ACCOUNT_TOKEN}`]),
   ];
 }
@@ -77,7 +81,8 @@ We checked this bill against your published price book and found a difference of
 
 ${facts}
 
-Thank you.`;
+Thank you.
+${NAME_TOKEN}`;
 }
 
 export interface Writer {

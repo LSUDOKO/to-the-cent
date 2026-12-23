@@ -1,0 +1,30 @@
+{
+ "schedule": "ip-secondary",
+ "sheet": "IP Sec",
+ "cells": [
+  {
+   "step": "billing_demand",
+   "cell": "D28",
+   "holds": "=MAX($E$16,ROUND(('Customer Load Information'!$B$17)*0.6,0),ROUND(('Customer Load Information'!$B$18)*0.6,0))",
+   "meaning": "Billing demand. E16 is the on-peak demand, rounded. B17 is contract capacity and B18 the highest previous demand"
+  },
+  {
+   "step": "demand_charge",
+   "cell": "G28",
+   "holds": "7.25",
+   "meaning": "Price per kW of billing demand"
+  },
+  {
+   "step": "excess_reactive_demand",
+   "cell": "D30",
+   "holds": "=ROUND(($D$18*$D$21)-(MAX($D$16*$D$21*0.5,$D$17*$D$21*0.5)),0)",
+   "meaning": "Reactive demand billed. D16, D17 and D18 are on-peak, off-peak and reactive demand"
+  },
+  {
+   "step": "trp_ms",
+   "cell": "D38",
+   "holds": "=D16",
+   "meaning": "Demand used for the storm rider. D16 is the on-peak demand as metered"
+  }
+ ]
+}
