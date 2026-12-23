@@ -19,6 +19,7 @@ const UsageFile = z.object({
   on_peak_kwh: Quantity,
   off_peak_kwh: Quantity,
   kw: Quantity,
+  on_peak_kw: Quantity,
   off_peak_kw: Quantity,
   kvar: Quantity,
   power_factor: Quantity,
