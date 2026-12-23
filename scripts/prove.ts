@@ -30,16 +30,22 @@ const heldOutScore = (program: Program, { heldOut }: Schedule): string => {
   return `${right} of ${heldOut.length} held-out bills to the cent`;
 };
 
-function describe(outcome: Outcome): string[] {
-  switch (outcome.kind) {
+function describe({ decision }: Outcome, tested: Schedule): string[] {
+  switch (decision.kind) {
     case "proven":
-      return [`PROVEN ${JSON.stringify(outcome.record)}`, heldOutScore(outcome.program, schedule as Schedule)];
+      return [`PROVEN ${JSON.stringify(decision.record)}`, heldOutScore(decision.program, tested)];
     case "disputed":
-      return [`DISPUTED ${outcome.count} of ${outcome.outOf} bills differ. ${outcome.ruling.reason}`];
+      return [
+        `DISPUTED ${decision.count} of ${decision.outOf} bills differ. Found in ${decision.explanation.tests} tests:`,
+        ...decision.explanation.departures.map(
+          ({ step, priceBook, calculator }) => `  ${step}: price book ${priceBook} | calculator ${calculator}`,
+        ),
+        `The explanation predicts ${heldOutScore(decision.explanation.imitation, tested)}`,
+      ];
     case "needs-person":
-      return [`NEEDS A PERSON ${outcome.reason}`];
+      return [`NEEDS A PERSON ${decision.reason}`];
     default: {
-      const unknown: never = outcome;
+      const unknown: never = decision;
       return unknown;
     }
   }
@@ -51,6 +57,7 @@ const outcome = await proveSchedule({
   schedule,
   vendors: ["openai", "anthropic", "google"],
 });
+const drafts = outcome.drafts.map((draft) => `${draft.vendor} first draft: ${heldOutScore(draft.program, schedule)}`);
 const rounds = outcome.rounds.map((round) =>
   round.kind === "split"
     ? `split on ${JSON.stringify(round.split.usage)}: ${round.split.totals.map(dollars).join(" or ")}. ${round.arbiter} says ${round.ruling.right}, page ${round.ruling.page}: "${round.ruling.quote}"`
@@ -58,5 +65,5 @@ const rounds = outcome.rounds.map((round) =>
 );
 const seconds = outcome.calls.reduce((sum, { milliseconds }) => sum + milliseconds, 0) / 1000;
 process.stdout.write(
-  `${[schedule.id, ...rounds, ...describe(outcome), `${outcome.calls.length} model calls, ${seconds.toFixed(0)}s of model time`].join("\n")}\n`,
+  `${[schedule.id, ...drafts, ...rounds, ...describe(outcome, schedule), `${outcome.calls.length} model calls, ${seconds.toFixed(0)}s of model time`].join("\n")}\n`,
 );
