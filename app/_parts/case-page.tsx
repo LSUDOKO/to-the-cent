@@ -95,10 +95,10 @@ function Approval({ send, busy }: Answer) {
       </label>
       <SignIn token={token} />
       <div className="row">
-        <button type="submit" name="decision" value="approve" disabled={busy}>
+        <button type="submit" className="glass" name="decision" value="approve" disabled={busy}>
           Approve letter
         </button>
-        <button type="submit" name="decision" value="reject" className="plain" disabled={busy}>
+        <button type="submit" name="decision" value="reject" className="glass plain" disabled={busy}>
           Reject letter
         </button>
       </div>
@@ -125,7 +125,7 @@ function Credit({ left, send, busy }: Answer & { left: string }) {
         <input name="month" required type="month" defaultValue="2027-01" />
       </label>
       <div>
-        <button type="submit" disabled={busy}>
+        <button type="submit" className="glass" disabled={busy}>
           Record credit
         </button>
       </div>
@@ -146,7 +146,7 @@ function Missing() {
       <h1>There is no such case</h1>
       <p>Cases belong to the browser that opened them. This one may have been opened somewhere else.</p>
       <p>
-        <Link className="button" href="/cases">
+        <Link className="button glass" href="/cases">
           See your cases
         </Link>
       </p>

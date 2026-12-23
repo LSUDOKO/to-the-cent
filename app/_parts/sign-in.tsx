@@ -5,7 +5,19 @@ import { ApiProblem, type GetToken } from "@/web/api";
 import { CLERK_PUBLISHABLE_KEY } from "@/web/clerk";
 
 /** The colours and corners of the rest of the site. */
-const LOOK = { variables: { colorPrimary: "#1c4fc4", borderRadius: "3px" } };
+const LOOK = {
+  variables: {
+    colorPrimary: "#ffd23f",
+    colorPrimaryForeground: "#17130a",
+    colorBackground: "#14130e",
+    colorForeground: "#f5f3ec",
+    colorMutedForeground: "#aaaca6",
+    colorNeutral: "#ffffff",
+    colorInput: "#22201a",
+    colorInputForeground: "#f5f3ec",
+    borderRadius: "12px",
+  },
+};
 
 interface SignInProps {
   /** Filled while the visitor is signed in, so the form can prove who approves. */

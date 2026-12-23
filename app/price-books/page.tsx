@@ -23,8 +23,8 @@ export default async function PriceBooks() {
         All are from one price book, the Kingsport Power tariff of November 2026. A schedule that is not proven is never
         used to judge a bill.
       </p>
-      <div className="bill">
-        <div className="scroll">
+      <div className="panel">
+        <div className="rows">
           <table className="lines">
             <thead>
               <tr>
@@ -46,7 +46,9 @@ export default async function PriceBooks() {
                       {RESULT[outcome.decision.kind]}
                     </span>
                   </td>
-                  <td className="money">{outcome.rounds.length}</td>
+                  <td className="money" data-label="Rulings needed">
+                    {outcome.rounds.length}
+                  </td>
                 </tr>
               ))}
             </tbody>

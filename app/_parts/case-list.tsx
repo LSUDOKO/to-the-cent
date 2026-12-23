@@ -19,15 +19,15 @@ export function CaseList({ titles }: { titles: Readonly<Record<string, string>> 
       <>
         <p>A case follows one wrong bill until the credit arrives. You have none yet.</p>
         <p>
-          <Link className="button" href="/">
+          <Link className="button glass" href="/">
             Check a bill
           </Link>
         </p>
       </>
     );
   return (
-    <div className="bill">
-      <div className="scroll">
+    <div className="panel">
+      <div className="rows">
         <table className="lines">
           <thead>
             <tr>
@@ -51,7 +51,9 @@ export function CaseList({ titles }: { titles: Readonly<Record<string, string>> 
                     {STATUS[state.status].title}
                   </span>
                 </td>
-                <td className="money">{"audit" in state ? dollars(new D(state.audit.difference)) : ""}</td>
+                <td className="money" data-label="Difference">
+                  {"audit" in state ? dollars(new D(state.audit.difference)) : ""}
+                </td>
               </tr>
             ))}
           </tbody>

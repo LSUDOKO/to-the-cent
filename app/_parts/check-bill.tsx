@@ -108,7 +108,7 @@ export function CheckBill({ books, first }: { books: Book[]; first: string }) {
               ? "This bill is right"
               : `This bill is ${dollars(difference.abs())} too ${difference.gt(0) ? "high" : "low"}`}
         </h1>
-        <p>
+        <p className="lede">
           To The Cent checks electricity bills against the utility’s own price book. Its AI agents may not judge a bill
           until they have reproduced the utility’s own answers to the cent.
         </p>
@@ -116,7 +116,7 @@ export function CheckBill({ books, first }: { books: Book[]; first: string }) {
 
       <section className="check" aria-label="Bill check">
         <form
-          className="fields"
+          className="panel fields"
           key={`${example.id} ${formKey}`}
           onSubmit={(event) => {
             event.preventDefault();
@@ -167,7 +167,9 @@ export function CheckBill({ books, first }: { books: Book[]; first: string }) {
             {form.billedProblem && <span className="quiet">{form.billedProblem}</span>}
           </label>
           <div>
-            <button type="submit">Check this bill</button>
+            <button type="submit" className="glass">
+              Check this bill
+            </button>
           </div>
           <p className="quiet">
             The first bill shown is an example. Its amount comes from the utility’s calculator, set to the wrong rate
@@ -198,12 +200,14 @@ export function CheckBill({ books, first }: { books: Book[]; first: string }) {
         )}
       </section>
 
-      <section className="stack">
+      <section className="beside">
         <h2>Why this answer can be trusted</h2>
-        {book.story}
-        <p>
-          <Link href={`/price-books/${example.id}`}>See both readings and every check</Link>
-        </p>
+        <div className="stack">
+          {book.story}
+          <p>
+            <Link href={`/price-books/${example.id}`}>See both readings and every check</Link>
+          </p>
+        </div>
       </section>
     </div>
   );

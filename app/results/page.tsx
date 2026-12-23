@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { type ApproachResult, compareApproaches } from "@/bench/approaches";
 import type { AuditScore, PricingScore } from "@/bench/benchmark";
 import { loadShelf } from "@/web/shelf";
+import { Tally } from "../_parts/tally";
 
 export const metadata: Metadata = { title: "Results" };
 
 function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
   return (
-    <div className="bill">
-      <div className="scroll">
+    <div className="panel">
+      <div className="rows">
         <table className="lines">
           <thead>
             <tr>
@@ -24,7 +25,7 @@ function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) 
               <tr key={name}>
                 <th scope="row">{name}</th>
                 {cells.map((cell, index) => (
-                  <td key={head[index + 1]} className="money">
+                  <td key={head[index + 1]} className="money" data-label={head[index + 1]}>
                     {cell}
                   </td>
                 ))}
@@ -46,27 +47,6 @@ function Audit({ results, pick }: { results: ApproachResult[]; pick: (result: Ap
         return [result.name, `${caught} of ${wrongBills}`, rightAmount, `${accused} of ${rightBills}`, noAnswer];
       })}
     />
-  );
-}
-
-/** One square for each right bill. A marked square is a bill that was called wrong. */
-function Tally({ results }: { results: ApproachResult[] }) {
-  return (
-    <dl className="bill tally">
-      {results.map(({ name, auditProven: { accused, rightBills } }) => (
-        <div key={name}>
-          <dt>{name}</dt>
-          <dd>
-            {accused} of {rightBills} accused
-          </dd>
-          <dd className="squares" aria-hidden="true">
-            {Array.from({ length: rightBills }, (_, index) => (
-              <span key={index} className={index < accused ? "accused" : undefined} />
-            ))}
-          </dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -96,8 +76,8 @@ export default async function Results() {
       <section className="stack">
         <h2>The same {ours.auditProven.rightBills} right bills, judged three ways</h2>
         <p>
-          Each square is a bill with no mistake on it, from the {proven} rate schedules that To The Cent proved. A
-          marked square is a customer sent to argue about nothing.
+          Each square is a bill with no mistake on it, from the {proven} rate schedules that To The Cent proved. A lit
+          square is a customer sent to argue about nothing.
         </p>
         <Tally results={results} />
       </section>

@@ -31,7 +31,7 @@ export default async function RealBills() {
           it.
         </p>
         {result.suspects.map(({ year, serviceClass, chargedMills, nearestPublished, bills, difference }) => (
-          <div className="bill" key={`${year}-${serviceClass}`}>
+          <div className="panel" key={`${year}-${serviceClass}`}>
             <div className="stack">
               <h3>
                 {year}, service class {serviceClass}: {count(bills)} bills
