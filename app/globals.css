@@ -101,6 +101,9 @@ p {
 .gap-large > * + * {
   margin-top: clamp(4rem, 9vw, 7rem);
 }
+.gap-large > :where(header) + * {
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+}
 .stack > .panel + h3 {
   margin-top: 2.5rem;
 }
@@ -381,7 +384,7 @@ main.wrap {
 /* Two amounts set on the same decimal point. Digits that differ are marked. */
 .amounts {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.35rem 1.5rem;
   align-items: baseline;
   margin: 0;
@@ -637,9 +640,6 @@ code {
   font:
     400 0.88em / 1.5 var(--font-code),
     monospace;
-}
-.gap-large > header + * {
-  margin-top: clamp(2.5rem, 5vw, 3.75rem);
 }
 @media (prefers-reduced-motion: no-preference) {
   .steps li.working::before {
