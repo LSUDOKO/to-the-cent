@@ -2,13 +2,14 @@
 
 Each claim, and where to check it. No account or key is needed. The live site is [to-the-cent.adoranto737.workers.dev](https://to-the-cent.adoranto737.workers.dev). For the commands, start with `bun install`.
 
-## Two minutes on the site
+## Three minutes on the site
 
 1. Open the first page. A bill of $1,579.23 is checked, and the price book gives $590.98.
 2. Press **Find out why**. The case names the wrong rate schedule and shows a letter.
-3. Enter any name and press **Approve letter**. Record a credit of 988.25. The case closes.
-4. Open **Price books**, then **Electric Heating General**. The two readings gave $76.61 and $76.71 for a bill of 1 kWh, because one had missed a rider. Gemini settled it. This is the only schedule where the first drafts split in the final runs.
-5. Open **Industrial Power, Secondary voltage**. The proof stopped there. Compare the agent's explanation with the calculator's own cells.
+3. Go back and press **Try a harder one**, then **Find out why**. The service charge was taken from the wrong column of page 50. Code finds no common mistake, so an agent proposes one and code tests it. This answer is recorded from Claude. If you change the numbers, an open model does it live, as long as its daily allowance lasts.
+4. In either case, enter any name and press **Approve letter**. Record the difference as a credit. The case closes.
+5. Open **Price books**, then **Electric Heating General**. The two readings gave $76.61 and $76.71 for a bill of 1 kWh, because one had missed a rider. Gemini settled it. This is the only schedule where the first drafts split in the final runs.
+6. Open **Industrial Power, Secondary voltage**. The proof stopped there. Compare the agent's explanation with the calculator's own cells.
 
 ## Claims
 
@@ -26,12 +27,14 @@ Each claim, and where to check it. No account or key is needed. The live site is
 | The live API refuses to start with a damaged proof                                           | `src/api/api.test.ts`, "refuses a program that no longer gives the utility's answers"                                       |
 | Case history cannot be changed or deleted by the website                                     | `migrations/0002_website_role.sql`                                                                                          |
 | A crash or a double click cannot repeat a step                                               | `src/cases/flow.test.ts`, "crashes and conflicts"                                                                           |
+| An agent cannot explain a bill with an invented price                                        | `src/cases/flow.test.ts`, "only with printed numbers"                                                                       |
 | A model never sees the account number                                                        | `src/cases/flow.test.ts`, "keeps the account number away from every model"                                                  |
 | A letter cannot contain an invented number                                                   | `src/cases/flow.test.ts`, "rejects an invented number"                                                                      |
 
 ## What did not work
 
 - An early arbiter prompt contained a hint. We removed it and repeated every proof. The correction is on pull request 7.
+- Until pull request 16, an agent could "explain" a bill with a price worked out backwards from the total. A test with a weaker model showed it. Now an idea may use only numbers that the price book prints.
 - The first drafts disagreed on one schedule of twelve. On the other eleven, the outside answers did the work and the arbiter for split readings was not needed.
 - The explanation for Industrial Power, Primary voltage fits all 20 calibration bills but predicts 18 of 20 unseen ones.
 - On Electric Heating both readers may have misread the storm rider. The price book is not clear, so the site does not say who is right.
@@ -44,4 +47,4 @@ Each claim, and where to check it. No account or key is needed. The live site is
 | Technical architecture and engineering depth | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), with a test named for each failure                                            |
 | Innovation and originality                   | Agents must pass an outside exam before they may advise. A disagreement becomes one tiny bill that a third agent can settle |
 | Real-world utility and scalability           | A real price book, real bills, and a case that stays open until the money is back. Checking a bill uses no model            |
-| Execution and demo clarity                   | The two minutes above                                                                                                       |
+| Execution and demo clarity                   | The three minutes above                                                                                                     |

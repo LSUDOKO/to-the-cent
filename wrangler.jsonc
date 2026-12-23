@@ -8,7 +8,16 @@
   "assets": { "directory": "./out", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
   // The database is in this region. One case takes about ten round trips.
   "placement": { "region": "aws:us-east-1" },
-  "ratelimits": [{ "name": "LIMIT", "namespace_id": "2201", "simple": { "limit": 60, "period": 60 } }],
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "2201", "simple": { "limit": 60, "period": 60 } },
+    { "name": "AGENT_LIMIT", "namespace_id": "2202", "simple": { "limit": 12, "period": 60 } }
+  ],
+  "ai": { "binding": "AI" },
+  // Error reports. Remove this line in your own copy.
+  "vars": {
+    "SENTRY_DSN": "https://a96283fc9ee07bc2f12cb034f621f8ab@o4511904490717184.ingest.us.sentry.io/4512651975196672"
+  },
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
   "observability": { "enabled": true },
   "upload_source_maps": true
 }

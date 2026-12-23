@@ -36,13 +36,15 @@ const Search = z.enum(["not-needed", "searched", "unavailable"]);
 export const CaseEvent = z.discriminatedUnion("type", [
   z.object({ type: z.literal("opened"), bill: Bill }),
   z.object({ type: z.literal("audited"), expected: Money, difference: Money, proof: z.string() }),
+  /** One idea of an agent, and what code said about it. */
+  z.object({ type: z.literal("tested"), step: z.string(), formula: z.string(), result: z.string() }),
   z.object({ type: z.literal("explained"), causes: z.array(Cause), agent: Search }),
   z.object({ type: z.literal("drafted"), letter: z.string(), author: z.enum(["agent", "template"]) }),
   z.object({ type: z.literal("decided"), by: z.string().min(1), approve: z.boolean(), note: z.string().max(500) }),
   z.object({ type: z.literal("credited"), amount: Money, onBill: z.string() }),
 ]);
 export type CaseEvent = z.infer<typeof CaseEvent>;
-type Of<T extends CaseEvent["type"]> = Extract<CaseEvent, { type: T }>;
+export type Of<T extends CaseEvent["type"]> = Extract<CaseEvent, { type: T }>;
 
 interface Audited {
   bill: Bill;
@@ -56,7 +58,7 @@ export type CaseState =
   | { status: "opened"; bill: Bill }
   | ({ status: "correct" } & Audited)
   | ({ status: "wait-for-reading" } & Audited)
-  | ({ status: "differs" } & Audited)
+  | ({ status: "differs"; tests: Of<"tested">[] } & Audited)
   /** The bill is wrong but nothing reproduces it. No letter is written on a guess. */
   | ({ status: "unexplained"; agent: z.infer<typeof Search> } & Audited)
   | ({ status: "explained"; causes: Cause[] } & Audited)

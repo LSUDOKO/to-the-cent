@@ -19,12 +19,16 @@ export function apply(state: CaseState | null, event: CaseEvent): CaseState {
       if (event.type !== "audited") break;
       const facts = { bill: state.bill, audit: event };
       if (matchesToTheCent(new D(event.difference), new D(0))) return { status: "correct", ...facts };
-      return { status: state.bill.estimated ? "wait-for-reading" : "differs", ...facts };
+      return state.bill.estimated
+        ? { status: "wait-for-reading", ...facts }
+        : { status: "differs", ...facts, tests: [] };
     }
     case "differs":
+      if (event.type === "tested") return { ...state, tests: [...state.tests, event] };
       if (event.type !== "explained") break;
-      if (event.causes.length === 0) return { ...state, status: "unexplained", agent: event.agent };
-      return { ...state, status: "explained", causes: event.causes };
+      if (event.causes.length === 0)
+        return { status: "unexplained", bill: state.bill, audit: state.audit, agent: event.agent };
+      return { status: "explained", bill: state.bill, audit: state.audit, causes: event.causes };
     case "explained":
       if (event.type !== "drafted") break;
       return { ...state, status: "awaiting-approval", letter: event.letter };

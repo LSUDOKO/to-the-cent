@@ -3,7 +3,7 @@ import { SQL } from "bun";
 import { CaseStore } from "@/cases/store";
 import { replayAsk } from "@/models/replay";
 import { loadKingsportSchedules } from "@/sources/kingsport";
-import { exampleOf, readBillForm } from "@/web/bill-form";
+import { exampleOf, readBillForm, WRONG_COLUMN } from "@/web/bill-form";
 import { type CaseView, handle, type Services } from "./handle";
 import { openPublished } from "./published";
 import published from "./published.json";
@@ -48,7 +48,15 @@ function browser(origin = SITE) {
     cookie = response.headers.get("set-cookie")?.split(";")[0] ?? cookie;
     return { status: response.status, body: await response.json() };
   };
-  return { get: (path: string) => send("GET", path), post: (path: string, body: unknown) => send("POST", path, body) };
+  const post = (path: string, body: unknown) => send("POST", path, body);
+  /** Opens a case and asks for steps until it waits for a person, as the page does. */
+  const open = async (bill: unknown) => {
+    let { status, body } = await post("cases", bill);
+    while (["differs", "explained"].includes(body.state?.status))
+      ({ status, body } = await post(`cases/${body.id}/step`, {}));
+    return { status, body };
+  };
+  return { get: (path: string) => send("GET", path), post, open };
 }
 
 describe("published proofs", () => {
@@ -60,18 +68,32 @@ describe("published proofs", () => {
   });
 
   it("carries the letter an agent wrote for every example bill on the site", async () => {
-    const cases = await Promise.all(schedules.map(({ id }) => browser().post("cases", exampleBill(id))));
+    const cases = await Promise.all(schedules.map(({ id }) => browser().open(exampleBill(id))));
     const authors = cases.map(({ body }) =>
       body.history.flatMap(({ event }: CaseView["history"][number]) => (event.type === "drafted" ? event.author : [])),
     );
     expect(authors).toEqual(Array(8).fill(["agent"]));
+  });
+
+  it("carries an agent's search for a price from the wrong column", async () => {
+    const { body } = await browser().open({
+      schedule: WRONG_COLUMN.schedule,
+      usage: { kw: WRONG_COLUMN.kw, kwh: WRONG_COLUMN.kwh },
+      billed: WRONG_COLUMN.billed,
+      estimated: false,
+    });
+    expect(body.state).toMatchObject({
+      status: "awaiting-approval",
+      causes: [{ step: "service_charge", used: "216.28", proven: "69.28" }],
+    });
+    expect(body.history.at(-1).event).toMatchObject({ type: "drafted", author: "agent" });
   });
 });
 
 describe("a case over the API", () => {
   it("goes from a wrong bill to a closed credit", async () => {
     const visitor = browser();
-    const opened = await visitor.post("cases", exampleBill("mgs-secondary"));
+    const opened = await visitor.open(exampleBill("mgs-secondary"));
     expect(opened.body.state).toMatchObject({ status: "awaiting-approval", audit: { difference: "988.25" } });
     const { id } = opened.body;
     const approved = await visitor.post(`cases/${id}/decision`, { by: "Dana Reyes", approve: true });
@@ -99,7 +121,7 @@ describe("a case over the API", () => {
     expect((await visitor.post("cases", { ...exampleBill("sgs"), billed: "lots" })).status).toBe(400);
     expect((await visitor.post("cases", { ...exampleBill("sgs"), schedule: "ehg" })).status).toBe(400);
     expect((await visitor.post("cases", { ...exampleBill("sgs"), usage: {} })).status).toBe(400);
-    const { body } = await visitor.post("cases", exampleBill("sgs"));
+    const { body } = await visitor.open(exampleBill("sgs"));
     const decision = { by: "Dana Reyes", approve: true };
     await visitor.post(`cases/${body.id}/decision`, decision);
     expect((await visitor.post(`cases/${body.id}/decision`, decision)).status).toBe(409);

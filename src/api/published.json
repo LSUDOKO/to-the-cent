@@ -3818,6 +3818,31 @@
     }
   ],
   "recordings": {
+    "0141b12eebd0daf514090e56": {
+      "json": {
+        "letter": "Re: Request for bill correction, account [ACCOUNT], bill month 2026-11\n\nDear Customer Service,\n\nI am writing to ask for a review and correction of my bill for 2026-11. The account is on Medium General Service (M.G.S.), Secondary voltage. The metered demand for the month was 32 kW and the metered energy was 8320 kWh.\n\nThe bill shows $1,498.85 before discount and taxes. Using the rates in your price book, I arrive at $1,351.85, made up of these charges:\n\n- Monthly service charge (page 50): $69.28\n- Energy charge for first 200 kWh per kW (page 50): $220.03\n- Monthly demand charge (page 50): $113.28\n- Fuel and purchased power adjustment for first 200 kWh per kW (page 33): $612.67\n- Fuel and purchased power adjustment over 200 kWh per kW (page 33): $177.27\n- Administrative cost rider (page 79): $0.92\n- Targeted Reliability Plan and Major Storm rider demand charge (page 81): $158.40\n\nThe difference is $147.00. The billed amount is exactly what results if a monthly service charge of $216.28 is used in place of $69.28. Both figures are printed on the \"Per Customer\" line on page 50 of the price book, and $69.28 is the one that applies to Secondary voltage.\n\nWould you please check which service charge was applied to this account? If you agree, I would appreciate a corrected bill for 2026-11 and a credit of $147.00, along with any related adjustment to the discount and taxes. If I have misunderstood the charge, I would be grateful for an explanation of how it was calculated.\n\nThank you for your time and help.\n\nSincerely,\n[NAME]"
+      },
+      "model": "claude-opus-5-6",
+      "inputTokens": 1961,
+      "outputTokens": 622,
+      "purpose": "letter.write",
+      "vendor": "anthropic",
+      "milliseconds": 6892,
+      "recordedAt": "2026-12-23T17:08:05.669Z"
+    },
+    "15aee868da5be3e13964c63c": {
+      "json": {
+        "step": "service_charge",
+        "formula": "216.28"
+      },
+      "model": "claude-opus-5-6",
+      "inputTokens": 3300,
+      "outputTokens": 78,
+      "purpose": "bill.investigate",
+      "vendor": "anthropic",
+      "milliseconds": 3649,
+      "recordedAt": "2026-12-23T17:07:58.776Z"
+    },
     "6b02373349e5dd023e67bad7": {
       "json": {
         "letter": "Subject: Request to review and correct the 2026-11 bill, account [ACCOUNT]\n\nDear Customer Service,\n\nI am writing about the 2026-11 bill for account [ACCOUNT]. The account's rate schedule is Large General Service (L.G.S.), Primary voltage, but the billed amount appears to have been calculated on a different schedule.\n\nThe bill shows $3,951.93 before discount and taxes. That is exactly what the Medium General Service (M.G.S.), Primary voltage schedule would charge for this usage. Under L.G.S., Primary voltage, the total comes to $4,315.61. The difference is -$363.68, meaning the bill appears to be lower than it should be.\n\nThe metered values used were:\n- Highest metered demand: 112 kW\n- Average monthly power factor: 0.894\n- Energy used: 22400 kWh\n\nThe charges under L.G.S., Primary voltage are:\n- Monthly service charge: $441.64 (price book page 55)\n- Primary demand charge: $997.50 (page 55)\n- Primary energy charge: $190.62 (page 55)\n- Fuel and Purchased Power Adjustment Rider demand charge: $792.50 (page 33)\n- Fuel and Purchased Power Adjustment Rider energy charge: $1,323.39 (page 33)\n- Administrative Cost Rider: $2.46 (page 79)\n- Targeted Reliability Plan and Major Storm Rider demand charge: $567.50 (page 81)\n- Total: $4,315.61\n\nCould you please confirm which rate schedule was applied to this bill and, if it was not L.G.S., Primary voltage, send a corrected bill? If M.G.S. is the schedule you have on file for this account, please let me know so that we can clear up the difference.\n\nThank you for your help.\n\nSincerely,\n[NAME]"

@@ -18,7 +18,7 @@ To The Cent makes the agents earn the right to an opinion.
 2. **Code looks for a bill they disagree on** and shrinks it to the smallest one. **Gemini** reads the pages again for that one bill.
 3. **The program must reproduce 20 answers from the utility's own bill calculator**, each within one cent. If it cannot, no bill on that schedule is judged.
 4. A proven program checks the bill. The example bill is $988.25 too high.
-5. Code finds the mistake that gives exactly the billed amount. Here, the wrong rate schedule was applied.
+5. Code finds the mistake that gives exactly the billed amount. Here, the wrong rate schedule was applied. If no common mistake fits, an agent proposes one idea at a time and code tests it. An idea may use only numbers that the price book prints, because a price worked out backwards from the total would "explain" any bill.
 6. An agent writes the letter, and code rejects any number that is not in the evidence.
 7. A named person approves the letter. The case stays open until the credit arrives.
 
@@ -80,9 +80,9 @@ Cases go to a temporary SQLite file. The live site keeps them in Postgres. To pu
 
 ## Credits
 
-Built during the Zyrelyx Global AI Hackathon, with Claude Code as a coding assistant. The running system uses OpenAI Codex (`gpt-6.3-astra`), Claude (`claude-opus-5-6`) and Gemini (`gemini-helium`).
+Built during the Zyrelyx Global AI Hackathon, with Claude Code as a coding assistant. The running system uses OpenAI Codex (`gpt-6.3-astra`), Claude (`claude-opus-5-6`) and Gemini (`gemini-helium`). On the live site, bills without a recorded answer go to the open model `gpt-oss-120b` on Cloudflare Workers AI.
 
-Hosting: Cloudflare Workers and Neon Postgres. Libraries: Next.js, React, zod, decimal.js, the Neon driver, Bun, Biome, Wrangler and TypeScript. Font: Barlow by Jeremy Tribby, SIL Open Font License.
+Hosting: Cloudflare Workers, Workers AI and Neon Postgres. Error reports: Sentry. Libraries: Next.js, React, zod, decimal.js, the Neon driver, Bun, Biome, Wrangler and TypeScript. Font: Barlow by Jeremy Tribby, SIL Open Font License.
 
 Data: the [Kingsport Power price book and bill calculator](https://www.appalachianpower.com), New York City Housing Authority electricity bills (NYC Open Data `jr24-e7cr`) and New York Power Authority supply prices (`tj6m-a24c`).
 

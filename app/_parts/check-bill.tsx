@@ -6,7 +6,7 @@ import { type PublishedProgram, unpack } from "@/proof/prove";
 import { D, dollars, matchesToTheCent } from "@/tariff/money";
 import { price } from "@/tariff/program";
 import { postCase, problemText } from "@/web/api";
-import { type BillForm, type ExampleBill, type Fields, readBillForm } from "@/web/bill-form";
+import { type BillForm, type ExampleBill, type Fields, readBillForm, WRONG_COLUMN } from "@/web/bill-form";
 import { Amounts } from "./amounts";
 import { BillLines } from "./bill-lines";
 
@@ -66,11 +66,11 @@ function OpenCase({ schedule, form }: { schedule: string; form: BillForm }) {
 export function CheckBill({ books, first }: { books: Book[]; first: string }) {
   const [fields, setFields] = useState<Fields>({});
   // The page is a file, so a shared link is read here and not on the server.
-  const [fromLink, setFromLink] = useState(false);
+  const [formKey, setFormKey] = useState(0);
   useEffect(() => {
     if (window.location.search === "") return;
     setFields(Object.fromEntries(new URLSearchParams(window.location.search)));
-    setFromLink(true);
+    setFormKey((key) => key + 1);
   }, []);
 
   const pick = (id: string | undefined) => books.find(({ example }) => example.id === id);
@@ -92,6 +92,12 @@ export function CheckBill({ books, first }: { books: Book[]; first: string }) {
     window.history.replaceState(null, "", `?${query}`);
   };
 
+  /** The inputs keep what was typed, so new values need a new form. */
+  const startFrom = (next: Fields) => {
+    show(next);
+    setFormKey((key) => key + 1);
+  };
+
   return (
     <div className="gap-large">
       <header className="stack">
@@ -111,7 +117,7 @@ export function CheckBill({ books, first }: { books: Book[]; first: string }) {
       <section className="check" aria-label="Bill check">
         <form
           className="fields"
-          key={`${example.id} ${fromLink}`}
+          key={`${example.id} ${formKey}`}
           onSubmit={(event) => {
             event.preventDefault();
             show(fieldsOf(event.currentTarget));
@@ -166,6 +172,11 @@ export function CheckBill({ books, first }: { books: Book[]; first: string }) {
           <p className="quiet">
             The first bill shown is an example. Its amount comes from the utility’s calculator, set to the wrong rate
             schedule on purpose.
+          </p>
+          <p>
+            <button type="button" className="link" onClick={() => startFrom(WRONG_COLUMN)}>
+              Try a harder one, with a price from the wrong column
+            </button>
           </p>
         </form>
 

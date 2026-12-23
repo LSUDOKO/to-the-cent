@@ -8,18 +8,28 @@ import { ApiProblem, type CaseRecord, postCase, problemText, readCase } from "@/
 import { STATUS } from "@/web/status";
 import { Amounts } from "./amounts";
 
+/** What the machine is doing in the states it can leave on its own. */
+const WORKING: Partial<Record<CaseState["status"], string>> = {
+  differs: "Code tries the common mistakes. If none fits, an agent proposes one idea at a time and code tests it.",
+  explained: "Writing the letter and checking every number in it.",
+};
+
 function describeEvent(event: CaseEvent): string {
   switch (event.type) {
     case "opened":
       return "The case was opened";
     case "audited":
       return `The bill was compared with the proven price book. It should be ${dollars(new D(event.expected))}`;
+    case "tested":
+      return `An agent proposed ${event.step} = ${event.formula}. ${event.result}`;
     case "explained":
       return event.causes.length === 0
         ? event.agent === "searched"
           ? "Neither the common mistakes nor an agent's search gave the billed amount"
           : "None of the common mistakes gives the billed amount"
-        : `${event.causes.length} ${event.causes.length === 1 ? "mistake gives" : "mistakes give"} exactly the billed amount`;
+        : event.agent === "searched"
+          ? "An agent proposed a change that gives exactly the billed amount"
+          : `${event.causes.length} ${event.causes.length === 1 ? "mistake gives" : "mistakes give"} exactly the billed amount`;
     case "drafted":
       return event.author === "agent"
         ? "An agent wrote the letter, and code checked every number in it"
@@ -35,7 +45,7 @@ function describeEvent(event: CaseEvent): string {
   }
 }
 
-function History({ history }: Pick<CaseRecord, "history">) {
+function History({ history, state }: CaseRecord) {
   return (
     <ol className="steps">
       {history.map(({ seq, at, event }) => (
@@ -47,6 +57,11 @@ function History({ history }: Pick<CaseRecord, "history">) {
           </span>
         </li>
       ))}
+      {WORKING[state.status] && (
+        <li className="working" aria-live="polite">
+          {WORKING[state.status]}
+        </li>
+      )}
     </ol>
   );
 }
@@ -145,11 +160,21 @@ export function CasePage({ titles }: { titles: Readonly<Record<string, string>> 
     readCase(new URLSearchParams(window.location.search).get("id") ?? "none").then(setFound, failed);
   }, []);
 
+  // The server takes one step for each request. The page keeps asking until the case waits for a person.
+  useEffect(() => {
+    if (!found || !WORKING[found.state.status]) return;
+    let left = false;
+    postCase(`cases/${found.id}/step`, {}).then((next) => left || setFound(next), failed);
+    return () => {
+      left = true;
+    };
+  }, [found]);
+
   if (!found) {
     if (problem?.missing) return <Missing />;
     return <h1>{problem ? problem.text : "Opening the case…"}</h1>;
   }
-  const { id, state, history } = found;
+  const { id, state } = found;
   const send: Answer["send"] = async (step, body) => {
     setBusy(true);
     setProblem(null);
@@ -170,7 +195,7 @@ export function CasePage({ titles }: { titles: Readonly<Record<string, string>> 
           {problem && <p role="alert">{problem.text}</p>}
           {waitingFor(state, { send, busy })}
           <h2>What happened</h2>
-          <History history={history} />
+          <History {...found} />
         </div>
         <div className="bill">
           {"audit" in state && (
@@ -193,7 +218,7 @@ export function CasePage({ titles }: { titles: Readonly<Record<string, string>> 
               {state.status === "unexplained" && (
                 <p>
                   {state.agent === "unavailable" &&
-                    "This site replays recorded answers, so no agent looked further at these numbers. "}
+                    "The live agent was not available, so nobody looked further at these numbers. "}
                   No letter was written, because a letter must say what went wrong. Ask the utility how it worked out
                   this bill.
                 </p>

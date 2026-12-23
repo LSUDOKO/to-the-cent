@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ReportErrors } from "./_parts/report-errors";
 import "./globals.css";
 
 const text = Barlow({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-text" });
@@ -29,12 +30,14 @@ export default function Layout({ children }: { children: ReactNode }) {
             <Link href="/results">Results</Link>
           </nav>
         </header>
+        <ReportErrors />
         <main className="wrap">{children}</main>
         <footer className="foot">
           <div className="wrap stack quiet">
             <p>
-              Agent answers on this site are recorded from live runs of Codex, Claude and Gemini. The arithmetic and
-              every check run live.
+              Codex, Claude and Gemini read the price book before this site was built, and their answers are recorded.
+              When you enter a bill of your own that code cannot explain, an open model (gpt-oss-120b) looks for the
+              mistake live. Code does all arithmetic and every check.
             </p>
             <p>
               Example prices are from the Kingsport Power tariff of November 2026. This project is not connected to the
