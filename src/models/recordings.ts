@@ -11,9 +11,9 @@ export interface Recording extends RawReply {
 }
 
 /** The key covers everything the model saw, so editing a prompt can never replay a stale answer. */
-export const recordingKey = (vendor: Vendor, request: ModelRequest<unknown>, jsonSchema: object): string =>
+export const recordingKey = (model: string, request: ModelRequest<unknown>, jsonSchema: object): string =>
   createHash("sha256")
-    .update(JSON.stringify([vendor, request.effort, request.system, request.prompt, jsonSchema]))
+    .update(JSON.stringify([model, request.effort, request.system, request.prompt, jsonSchema]))
     .digest("hex")
     .slice(0, 24);
 

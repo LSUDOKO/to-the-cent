@@ -22,6 +22,8 @@ export interface RawReply {
 /** One way to reach one vendor. It returns whatever the model said; `ask` decides if it is usable. */
 export interface Transport {
   vendor: Vendor;
+  /** The exact model asked for. It is part of a recording's key, so two models never share an answer. */
+  model: string;
   send(request: ModelRequest<unknown>, jsonSchema: object, signal: AbortSignal): Promise<RawReply>;
 }
 
@@ -47,4 +49,9 @@ export class ModelError extends Error {
   ) {
     super(message, options);
   }
+}
+
+/** Nobody left to ask who has not already taken part. */
+export class NoIndependentVendor extends Error {
+  override name = "NoIndependentVendor";
 }

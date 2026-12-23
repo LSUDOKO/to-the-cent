@@ -2,7 +2,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { z } from "zod";
 import { type Recordings, recordingKey } from "./recordings";
 import { vendorSchema } from "./schema";
-import { ModelError, type ModelRequest, type Reply, type Transport, type Vendor } from "./types";
+import { ModelError, type ModelRequest, NoIndependentVendor, type Reply, type Transport, type Vendor } from "./types";
 
 export interface AskOptions {
   /** live: always call. record: use a saved answer, else call and save. replay: saved answers only. */
@@ -18,7 +18,9 @@ export type Ask = <T>(vendor: Vendor, request: ModelRequest<T>) => Promise<Reply
 export function createAsk(transports: Partial<Record<Vendor, Transport>>, options: AskOptions): Ask {
   return async <T>(vendor: Vendor, request: ModelRequest<T>): Promise<Reply<T>> => {
     const jsonSchema = vendorSchema(request.schema);
-    const key = recordingKey(vendor, request, jsonSchema);
+    const transport = transports[vendor];
+    if (!transport) throw new ModelError(`${vendor} is not configured`, vendor, false);
+    const key = recordingKey(transport.model, request, jsonSchema);
     if (options.mode !== "live") {
       const saved = await options.recordings.read(key);
       if (saved) {
@@ -37,8 +39,6 @@ export function createAsk(transports: Partial<Record<Vendor, Transport>>, option
       if (options.mode === "replay")
         throw new ModelError(`No recorded answer for ${request.purpose} (${vendor}, ${key})`, vendor, false);
     }
-    const transport = transports[vendor];
-    if (!transport) throw new ModelError(`${vendor} is not configured`, vendor, false);
 
     let prompt = request.prompt;
     let failure: unknown;
@@ -112,5 +112,5 @@ export async function askFirstAvailable<T>(
       failures.push(error.message);
     }
   }
-  throw new Error(`No independent vendor could answer ${request.purpose}. ${failures.join(" ")}`);
+  throw new NoIndependentVendor(`No independent vendor could answer ${request.purpose}. ${failures.join(" ")}`);
 }
