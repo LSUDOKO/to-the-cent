@@ -1,124 +1,106 @@
 import { writeFile } from "node:fs/promises";
 import { type Outcome, proveSchedule } from "@/agents/prove-schedule";
-import {
-  type AuditScore,
-  auditBills,
-  hasWholeDemand,
-  type Judge,
-  type PricingScore,
-  scoreAudit,
-  scorePricing,
-} from "@/bench/benchmark";
-import type { Vendor } from "@/models/types";
+import { type ApproachResult, compareApproaches, type ProvenSchedule } from "@/bench/approaches";
+import type { AuditScore, PricingScore } from "@/bench/benchmark";
 import { loadKingsportBook, loadKingsportSchedules } from "@/sources/kingsport";
-import { FormulaError } from "@/tariff/formula";
-import { compile, type Program } from "@/tariff/program";
 import { localAsk } from "./local-ask";
 
 /** Rebuild docs/RESULTS.md from recorded model answers. No model is called, and all arithmetic runs again. */
 const [book, schedules] = await Promise.all([loadKingsportBook(), loadKingsportSchedules()]);
 const ask = localAsk("replay");
-const outcomes = new Map<string, Outcome>();
+const entries: ProvenSchedule[] = [];
 for (const schedule of schedules) {
-  outcomes.set(schedule.id, await proveSchedule({ ask, book, schedule, vendors: ["openai", "anthropic", "google"] }));
+  entries.push({
+    schedule,
+    outcome: await proveSchedule({ ask, book, schedule, vendors: ["openai", "anthropic", "google"] }),
+  });
 }
+const results = compareApproaches(entries);
 
-const gated: Judge = (id) => {
-  const decision = outcomes.get(id)?.decision;
-  return decision?.kind === "proven" ? decision.program : null;
-};
-const NOTHING: Program = { schedule: "none", quantities: [], charges: [], minimum: null, needs: [], rounding: {} };
-const alone =
-  (vendor: Vendor): Judge =>
-  (id) => {
-    const draft = outcomes.get(id)?.drafts.find((candidate) => candidate.vendor === vendor);
-    if (!draft) return null;
-    try {
-      return compile(id, draft.firstAnswer);
-    } catch (error) {
-      if (error instanceof FormulaError) return NOTHING; // It was used and did not run, so it is wrong.
-      throw error;
-    }
-  };
+const table = (head: string[], rows: (string | number)[][]): string =>
+  [head, head.map(() => "---"), ...rows].map((cells) => `| ${cells.join(" | ")} |`).join("\n");
+const pricing = (pick: (result: ApproachResult) => PricingScore): string =>
+  table(
+    ["Approach", "Right", "Wrong", "No answer"],
+    results.map((result) => {
+      const { right, wrong, noAnswer } = pick(result);
+      return [result.name, right, wrong, noAnswer];
+    }),
+  );
 
-const approaches: [string, Judge][] = [
-  ["Claude alone (claude-opus-5-6)", alone("anthropic")],
-  ["Codex alone (gpt-6.3-astra)", alone("openai")],
-  ["To The Cent", gated],
-];
-const bills = auditBills(schedules);
-const row = (cells: (string | number)[]): string => `| ${cells.join(" | ")} |`;
-const pricing = ({ right, wrong, noAnswer }: PricingScore) => [right, wrong, noAnswer];
-const audit = (s: AuditScore) => [
-  `${s.caught} of ${s.wrongBills}`,
-  s.rightAmount,
-  `${s.accused} of ${s.rightBills}`,
-  s.noAnswer,
-];
+const audit = (pick: (result: ApproachResult) => AuditScore): string =>
+  table(
+    ["Approach", "Wrong bills caught", "With the right amount", "Right bills accused", "No answer"],
+    results.map((result) => {
+      const score = pick(result);
+      return [
+        result.name,
+        `${score.caught} of ${score.wrongBills}`,
+        score.rightAmount,
+        `${score.accused} of ${score.rightBills}`,
+        score.noAnswer,
+      ];
+    }),
+  );
 
 const describe = ({ decision, rounds }: Outcome): string => {
   if (decision.kind === "proven") {
     const { unwritten } = decision.record;
-    return `Proven after ${rounds.length} rulings${unwritten ? `. Found an unstated rule: ${unwritten.input} is rounded ${unwritten.mode}` : ""}`;
+    const rule = unwritten ? `. Found an unstated rule: \`${unwritten.input}\` is rounded ${unwritten.mode}` : "";
+    return `Proven. Rulings needed: ${rounds.length}${rule}`;
   }
-  if (decision.kind === "disputed")
-    return `Disputed. The calculator departs from the price book in ${decision.explanation.departures.length} places`;
+  if (decision.kind === "disputed") {
+    return `Disputed. Steps where the calculator disagrees with both readings: ${decision.explanation.departures.length}`;
+  }
   return "Needs a person";
 };
 
-const calls = [...outcomes.values()].flatMap((outcome) => outcome.calls);
-const minutes = calls.reduce((sum, { milliseconds }) => sum + milliseconds, 0) / 60_000;
-const disputes = [...outcomes].flatMap(([id, { decision }]) =>
+const disputes = entries.flatMap(({ schedule, outcome: { decision } }) =>
   decision.kind === "disputed"
     ? [
-        `### ${schedules.find((schedule) => schedule.id === id)?.title ?? id}`,
-        "",
-        row(["Step", "Price book", "Calculator"]),
-        row(["---", "---", "---"]),
-        ...decision.explanation.departures.map(({ label, priceBook, calculator }) =>
-          row([label, `\`${priceBook}\``, `\`${calculator}\``]),
+        `### ${schedule.title}`,
+        table(
+          ["Step", "Both readings", "Calculator behaves like"],
+          decision.explanation.departures.map(({ label, reading, calculator }) => [
+            label,
+            `\`${reading}\``,
+            `\`${calculator}\``,
+          ]),
         ),
-        "",
       ]
     : [],
 );
+const calls = entries.flatMap(({ outcome }) => outcome.calls);
+const minutes = calls.reduce((sum, { milliseconds }) => sum + milliseconds, 0) / 60_000;
 
-const report = `# Benchmark results
-
-Made by \`bun scripts/benchmark.ts\` from the recorded model answers in \`data/recordings\`. The plan is in [BENCHMARK.md](BENCHMARK.md). It was written before these runs.
-
-## Test 1: price ${bills.length} held-out bills to the cent
-
-Whole-number demand:
-
-${row(["Approach", "Right", "Wrong", "No answer"])}
-${row(["---", "---", "---", "---"])}
-${approaches.map(([name, judge]) => row([name, ...pricing(scorePricing(schedules, judge, hasWholeDemand))])).join("\n")}
-
-Fractional demand:
-
-${row(["Approach", "Right", "Wrong", "No answer"])}
-${row(["---", "---", "---", "---"])}
-${approaches.map(([name, judge]) => row([name, ...pricing(scorePricing(schedules, judge, (bill) => !hasWholeDemand(bill)))])).join("\n")}
-
-## Test 2: find the wrong bills
-
-The mistakes in these bills were planted by this project.
-
-${row(["Approach", "Wrong bills caught", "With the right amount", "Right bills accused", "No answer"])}
-${row(["---", "---", "---", "---", "---"])}
-${approaches.map(([name, judge]) => row([name, ...audit(scoreAudit(bills, judge))])).join("\n")}
-
-## What happened on each schedule
-
-${row(["Schedule", "Outcome"])}
-${row(["---", "---"])}
-${schedules.map(({ id, title }) => row([title, outcomes.has(id) ? describe(outcomes.get(id) as Outcome) : ""])).join("\n")}
-
-${disputes.length > 0 ? `## Where the calculator departs from the price book\n\nThe right-hand column reproduces every calibration answer of the calculator. It does not show which side is correct.\n\n${disputes.join("\n")}` : ""}
-## Cost
-
-${calls.length} model calls and ${minutes.toFixed(1)} minutes of model time for ${schedules.length} schedules. Reading happens once for each price book. Checking a bill afterwards uses no model.
-`;
-await writeFile("docs/RESULTS.md", report);
-process.stdout.write(report);
+const report = [
+  "# Benchmark results",
+  "Made by `bun scripts/benchmark.ts` from the recorded model answers in `data/recordings`. The plan is in [BENCHMARK.md](BENCHMARK.md). It was written before these runs.",
+  "## Test 1: price held-out bills to the cent",
+  "Whole-number demand:",
+  pricing(({ whole }) => whole),
+  "Fractional demand:",
+  pricing(({ fractional }) => fractional),
+  "## Test 2: find the wrong bills",
+  "The mistakes in these bills were planted by this project. All twelve schedules:",
+  audit((result) => result.audit),
+  `Only the ${entries.filter(({ outcome }) => outcome.decision.kind === "proven").length} schedules that To The Cent proved:`,
+  audit((result) => result.auditProven),
+  "Read the two tables together. On the other schedules the calculator disagrees with both readings, so a right bill there is only right according to the calculator. To The Cent gives no answer on them.",
+  "## What happened on each schedule",
+  table(
+    ["Schedule", "Outcome"],
+    entries.map(({ schedule, outcome }) => [schedule.title, describe(outcome)]),
+  ),
+  ...(disputes.length > 0
+    ? [
+        "## Where the calculator disagrees with both readings",
+        "The right-hand column reproduces every calibration answer of the calculator. It does not show which side is correct: the calculator may depart from the price book, or both readers may have misread it.",
+        ...disputes,
+      ]
+    : []),
+  "## Cost",
+  `${calls.length} model calls and ${minutes.toFixed(1)} minutes of model time for ${schedules.length} schedules. Reading happens once for each price book. Checking a bill afterwards uses no model.`,
+].join("\n\n");
+await writeFile("docs/RESULTS.md", `${report}\n`);
+process.stdout.write(`${report}\n`);
