@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Price books" };
 
 const RESULT: Record<Decision["kind"], string> = {
   proven: "Proven, bills can be checked",
-  disputed: "Calculator and price book disagree",
+  disputed: "Calculator disagrees with both readings",
   "needs-person": "Needs a person",
 };
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CheckedReading } from "@/readers/read";
+import { loadCalculatorCells } from "@/sources/kingsport";
 import { loadShelf } from "@/web/shelf";
 import { ProofStory, VENDORS } from "../../_parts/proof-story";
 
@@ -59,6 +60,7 @@ export default async function PriceBook({ params }: Props) {
   if (!entry) notFound();
   const { schedule, outcome } = entry;
   const { decision } = outcome;
+  const cells = await loadCalculatorCells(schedule.id);
   const seconds = outcome.calls.reduce((sum, { milliseconds }) => sum + milliseconds, 0) / 1000;
   return (
     <div className="gap-large">
@@ -66,29 +68,29 @@ export default async function PriceBook({ params }: Props) {
         <h1>{schedule.title}</h1>
         <p>
           {outcome.calls.length} recorded agent answers, {Math.round(seconds)} seconds of model time. The checks below
-          ran again when this site started.
+          ran again when this site was built.
         </p>
       </header>
       <ProofStory outcome={outcome} schedule={schedule} />
       {decision.kind === "disputed" && (
         <section className="stack">
-          <h2>Where the calculator departs from the price book</h2>
+          <h2>Where the calculator disagrees with both readings</h2>
           <div className="bill">
             <div className="scroll">
               <table className="lines">
                 <thead>
                   <tr>
                     <th scope="col">Step</th>
-                    <th scope="col">Price book</th>
+                    <th scope="col">Both readings</th>
                     <th scope="col">Calculator behaves like</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {decision.explanation.departures.map(({ step, label, priceBook, calculator }) => (
+                  {decision.explanation.departures.map(({ step, label, reading, calculator }) => (
                     <tr key={step}>
                       <th scope="row">{label}</th>
                       <td>
-                        <code>{priceBook}</code>
+                        <code>{reading}</code>
                       </td>
                       <td>
                         <code>{calculator}</code>
@@ -99,6 +101,37 @@ export default async function PriceBook({ params }: Props) {
               </table>
             </div>
           </div>
+          {cells.length > 0 && (
+            <>
+              <h3>What the spreadsheet really contains</h3>
+              <p>No agent saw these cells. We opened the calculator afterwards to check the explanation above.</p>
+              <div className="bill">
+                <div className="scroll">
+                  <table className="lines">
+                    <thead>
+                      <tr>
+                        <th scope="col">Cell</th>
+                        <th scope="col">Holds</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {cells.map(({ cell, holds, meaning }) => (
+                        <tr key={cell}>
+                          <th scope="row">
+                            {cell}
+                            <span className="quote">{meaning}</span>
+                          </th>
+                          <td>
+                            <code>{holds}</code>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </>
+          )}
         </section>
       )}
       {decision.kind === "proven" && (

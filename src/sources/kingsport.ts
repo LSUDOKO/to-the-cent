@@ -97,3 +97,14 @@ export async function loadKingsportSchedules(): Promise<Schedule[]> {
     };
   });
 }
+
+const CellsFile = z.object({
+  schedule: z.string(),
+  cells: z.array(z.object({ step: z.string(), cell: z.string(), holds: z.string(), meaning: z.string() })),
+});
+
+/** Formulas copied out of the calculator. For people to compare with an explanation, never for an agent. */
+export async function loadCalculatorCells(schedule: string): Promise<z.infer<typeof CellsFile>["cells"]> {
+  const found = CellsFile.parse(JSON.parse(await readFile(file("ip-secondary-cells.json"), "utf8")));
+  return found.schedule === schedule ? found.cells : [];
+}

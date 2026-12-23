@@ -27,5 +27,5 @@ if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
 sheet = openpyxl.load_workbook(path)["IP Sec"]
 cells = [{"step": step, "cell": ref, "holds": str(sheet[ref].value), "meaning": meaning} for step, (ref, meaning) in CELLS.items()]
 out = pathlib.Path(__file__).resolve().parents[2] / "data" / "kingsport" / "ip-secondary-cells.json"
-out.write_text(json.dumps({"sheet": "IP Sec", "cells": cells}, indent=1) + "\n")
+out.write_text(json.dumps({"schedule": "ip-secondary", "sheet": "IP Sec", "cells": cells}, indent=1) + "\n")
 print(out.read_text())

@@ -89,12 +89,13 @@ export function ProofStory({ outcome, schedule }: { outcome: Outcome; schedule: 
       )}
       {decision.kind === "disputed" && (
         <li className="stack">
-          <h3>The calculator does not follow the price book, so no bill is judged</h3>
+          <h3>The calculator disagrees with both readings, so no bill is judged</h3>
           <p>
             An agent proposed what the calculator does instead, and code tested each idea. After{" "}
             {decision.explanation.tests} {decision.explanation.tests === 1 ? "test" : "tests"} the changes below
             reproduced all {decision.outOf} answers. On the {schedule.heldOut.length} unseen bills they predict{" "}
-            {score(decision.explanation.imitation, schedule)}. Only the utility can say which side is right.
+            {score(decision.explanation.imitation, schedule)}. Either the calculator departs from the price book or both
+            readers misread it. Only the utility can say.
           </p>
         </li>
       )}
