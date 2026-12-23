@@ -46,40 +46,43 @@ async function nextStep(state: CaseState, { programs, investigator }: FlowTools)
   }
 }
 
+export class NoSuchCase extends Error {
+  override name = "NoSuchCase";
+}
+
 async function mustRead(store: CaseStore, { tenant, caseId }: CaseRef): Promise<StoredCase> {
   const found = await store.read(tenant, caseId);
-  if (!found) throw new Error("No such case");
+  if (!found) throw new NoSuchCase("No such case");
   return found;
 }
 
 /** Opening the same case twice is harmless. The first bill stays. */
-export async function openCase({ store }: FlowTools, { tenant, caseId }: CaseRef, bill: Bill): Promise<void> {
-  if (await store.read(tenant, caseId)) return;
-  await store.append(tenant, caseId, null, { type: "opened", bill });
+export async function openCase({ store }: FlowTools, ref: CaseRef, bill: Bill): Promise<StoredCase> {
+  return (await store.append(ref.tenant, ref.caseId, null, { type: "opened", bill })) ?? mustRead(store, ref);
 }
 
 /**
  * Carry a case as far as a machine may. Safe to call again after a crash and safe to call twice at
  * once: finished steps are read from the log, and the log accepts each step only once.
  */
-export async function advance(tools: FlowTools, ref: CaseRef): Promise<CaseState> {
+export async function advance(tools: FlowTools, ref: CaseRef, from?: StoredCase): Promise<StoredCase> {
+  let current = from ?? (await mustRead(tools.store, ref));
   for (;;) {
-    const current = await mustRead(tools.store, ref);
     const event = await nextStep(current.state, tools);
-    if (!event) return current.state;
-    await tools.store.append(ref.tenant, ref.caseId, current, event);
+    if (!event) return current;
+    current = (await tools.store.append(ref.tenant, ref.caseId, current, event)) ?? (await mustRead(tools.store, ref));
   }
 }
 
-async function record(store: CaseStore, ref: CaseRef, event: CaseEvent): Promise<CaseState> {
+async function record(store: CaseStore, ref: CaseRef, event: CaseEvent): Promise<StoredCase> {
   const current = await mustRead(store, ref);
-  const added = await store.append(ref.tenant, ref.caseId, current, event);
-  if (!added) throw new InvalidTransition(current.state.status, event.type);
-  return (await mustRead(store, ref)).state;
+  const after = await store.append(ref.tenant, ref.caseId, current, event);
+  if (!after) throw new InvalidTransition(current.state.status, event.type);
+  return after;
 }
 
-export const decide = (store: CaseStore, ref: CaseRef, by: string, approve: boolean, note = ""): Promise<CaseState> =>
+export const decide = (store: CaseStore, ref: CaseRef, by: string, approve: boolean, note = ""): Promise<StoredCase> =>
   record(store, ref, { type: "decided", by, approve, note });
 
-export const recordCredit = (store: CaseStore, ref: CaseRef, amount: string, onBill: string): Promise<CaseState> =>
+export const recordCredit = (store: CaseStore, ref: CaseRef, amount: string, onBill: string): Promise<StoredCase> =>
   record(store, ref, { type: "credited", amount, onBill });

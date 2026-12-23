@@ -1,7 +1,7 @@
 import type { Schedule } from "@/sources/kingsport";
 import type { Usage, UsageName } from "@/tariff/program";
 
-export type Fields = Record<string, string | string[] | undefined>;
+export type Fields = Readonly<Record<string, string | undefined>>;
 
 const QUANTITY = /^\d{1,9}(\.\d{1,4})?$/;
 const MONEY = /^\d{1,9}(\.\d{1,2})?$/;
@@ -36,28 +36,38 @@ export interface BillForm {
   valid: boolean;
 }
 
-const one = (value: string | string[] | undefined): string | undefined => (Array.isArray(value) ? value[0] : value);
+/** What the form needs to know about a rate schedule. Plain data, so a page can hand it to the browser. */
+export interface ExampleBill {
+  id: string;
+  usage: Usage;
+  billed: string;
+}
+
+/** A held-out bill with the amount the utility's calculator gives on the wrong schedule. */
+export function exampleOf({ id, heldOut }: Schedule): ExampleBill {
+  const example = heldOut[4];
+  if (!example) throw new Error(`${id} has no example bill`);
+  return { id, usage: example.usage, billed: Number(example.mistakes.wrongSchedule.total).toFixed(2) };
+}
 
 /** Read the form, or fill it with an example: a bill worked out on the wrong rate schedule. */
 export function readBillForm(
   fields: Fields,
-  schedule: Schedule,
+  example: ExampleBill,
   needs: readonly UsageName[],
   known: readonly UsageName[],
 ): BillForm {
-  const example = schedule.heldOut[4];
   // Numbers typed for another schedule are not carried over, because each schedule needs different ones.
-  const submitted = one(fields.filledFor) === schedule.id;
+  const submitted = fields.filledFor === example.id;
   const field = (name: UsageName, optional: boolean): Field => {
-    const value = (submitted ? one(fields[name]) : example?.usage[name])?.trim() ?? "";
+    const value = (submitted ? fields[name] : example.usage[name])?.trim() ?? "";
     const problem = QUANTITY.test(value) || (optional && value === "") ? null : "Enter a number, such as 125 or 88.5";
     return { name, label: LABELS[name], value, problem };
   };
   const inputs = needs.map((name) => field(name, false));
   const others = known.filter((name) => !needs.includes(name)).map((name) => field(name, true));
   const all = [...inputs, ...others];
-  const wrong = Number(example?.mistakes.wrongSchedule.total ?? 0).toFixed(2);
-  const billed = (submitted ? one(fields.billed) : wrong)?.trim().replace(/[$,]/g, "") ?? "";
+  const billed = (submitted ? fields.billed : example.billed)?.trim().replace(/[$,]/g, "") ?? "";
   const billedProblem = MONEY.test(billed) ? null : "Enter the amount in dollars, such as 1579.23";
   return {
     usage: Object.fromEntries(all.filter(({ value }) => value !== "").map(({ name, value }) => [name, value])),

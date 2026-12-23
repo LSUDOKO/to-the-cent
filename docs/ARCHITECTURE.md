@@ -39,41 +39,62 @@ In words: two vendors read the same pages. Code checks their quotes, compares th
 | Real bills       | `src/replay`     | Sort real charges into matches, price list suspects and single cases                    |
 | Cases            | `src/cases`      | Event log, cause, letter, approval and credit                                           |
 | Benchmark        | `src/bench`      | One model alone against the gated system                                                |
-| Website          | `app`, `src/web` | Pages, and replay of recorded answers                                                   |
+| API              | `src/api`        | Cases over HTTP, and the published proofs that it loads                                 |
+| Website          | `app`, `src/web` | Pages, built once as files                                                              |
 
 ## The decision everything rests on
 
-`ProvenProgram` is a branded TypeScript type. Only `prove` in `src/proof/prove.ts` makes one, and it refuses to unless:
+`ProvenProgram` is a branded TypeScript type. Only `prove` in `src/proof/prove.ts` makes a new one, and it refuses to unless:
 
 - the two readings come from two different vendors,
 - the two programs agree on every bill that the search tries, up to 60,000 for each schedule,
 - the program matches every outside answer within one cent. The gate refuses fewer than 8 answers. These proofs use 20 each.
 
-Code that checks a bill or writes a letter takes a `ProvenProgram`, so using an unproven reading there does not compile. A stored proof is not trusted: the website runs each proof again from the recorded answers when it starts, which takes about 7 seconds.
+Code that checks a bill or writes a letter takes a `ProvenProgram`, so using an unproven reading there does not compile.
+
+A stored proof is not trusted. Each build runs every proof again in full from the recorded answers. The search for a bill that splits the two readings takes most of that time, about 7 seconds. The API receives the proven programs as plain data, and `restore` checks each of them against all its outside answers again when a server starts. If one answer is wrong, the server does not start.
 
 **What we considered instead:** letting a majority of models vote. It is simpler, but on Medium General Service both models agreed with each other and both got 4 of 20 held-out bills wrong. Agreement alone would have passed them.
 
+## How the site runs
+
+```mermaid
+flowchart LR
+  B[Build: all proofs run again] --> P[Pages as files]
+  B --> D[Published proofs]
+  V[Visitor] --> P
+  V --> W[Cloudflare Worker, /api only]
+  D --> W
+  W --> N[(Neon Postgres, add and read only)]
+```
+
+In words: the pages are files, so reading them needs no server code. The first page prices a bill in the browser. When a visitor opens a case, a Worker prices the bill again itself and records each step in Postgres. The Worker runs near the database, because one case takes several round trips.
+
+**What we considered instead:** rendering each page on the server. The proofs would then have to run on every new server, and the free plan allows 10 ms of processor time for a request.
+
 ## When something fails
 
-| Failure                                                      | What happens                                                                                                      | Test                                |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| A model call hangs                                           | Stopped after 90 seconds with all its child processes, then tried again, up to 4 times                            | `src/models/cli.test.ts`            |
-| A model returns the wrong shape                              | It is told what was wrong and asked again, up to a limit                                                          | `src/models/ask.test.ts`            |
-| A vendor is down                                             | The third vendor reads instead. If an independent arbiter is then needed, the proof stops, because nobody is left | `src/agents/prove-schedule.test.ts` |
-| A quote is not on its page, or a number is not in a quote    | The reading is rejected and repaired, or the proof stops                                                          | `src/tariff/tariff.test.ts`         |
-| Both readers share a mistake                                 | The outside answers do not match, so there is no proof                                                            | `src/agents/prove-schedule.test.ts` |
-| The calculator rounds in a way the price book does not state | Accepted only if exactly one rounding rule fits every answer                                                      | `src/proof/prove.test.ts`           |
-| No single mistake gives the billed amount                    | The case stays unexplained and no letter is written                                                               | `src/cases/flow.test.ts`            |
-| A letter contains an invented number                         | Rejected once with the reason, then code writes the letter                                                        | `src/cases/flow.test.ts`            |
-| The server stops in the middle of a case                     | Finished steps are read from the log and the next step runs                                                       | `src/cases/flow.test.ts`            |
-| Two workers run one case, or a person clicks twice           | The log accepts each step number once                                                                             | `src/cases/flow.test.ts`            |
+| Failure                                                            | What happens                                                                                                      | Test                                |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| A model call hangs                                                 | Stopped after 90 seconds with all its child processes, then tried again, up to 4 times                            | `src/models/cli.test.ts`            |
+| A model returns the wrong shape                                    | It is told what was wrong and asked again, up to a limit                                                          | `src/models/ask.test.ts`            |
+| A vendor is down                                                   | The third vendor reads instead. If an independent arbiter is then needed, the proof stops, because nobody is left | `src/agents/prove-schedule.test.ts` |
+| A quote is not on its page, or a number is not in a quote          | The reading is rejected and repaired, or the proof stops                                                          | `src/tariff/tariff.test.ts`         |
+| Both readers share a mistake                                       | The outside answers do not match, so there is no proof                                                            | `src/agents/prove-schedule.test.ts` |
+| The calculator rounds in a way the price book does not state       | Accepted only if exactly one rounding rule fits every answer                                                      | `src/proof/prove.test.ts`           |
+| No single mistake gives the billed amount                          | The case stays unexplained and no letter is written                                                               | `src/cases/flow.test.ts`            |
+| A letter contains an invented number                               | Rejected once with the reason, then code writes the letter                                                        | `src/cases/flow.test.ts`            |
+| The server stops in the middle of a case                           | Finished steps are read from the log and the next step runs                                                       | `src/cases/flow.test.ts`            |
+| A published proof is damaged                                       | The API does not start                                                                                            | `src/api/api.test.ts`               |
+| Another site posts in a visitor's name, or a caller floods the API | The request is refused                                                                                            | `src/api/api.test.ts`               |
+| Two workers run one case, or a person clicks twice                 | The log accepts each step number once                                                                             | `src/cases/flow.test.ts`            |
 
 ## Data and privacy
 
 - A model never receives the account number. It sees `[ACCOUNT]`, and code puts the real number into the finished letter.
 - Text from price books and bills is data. A model can only return typed values, and a formula cannot do anything except arithmetic.
 - Every read and write of a case names its tenant. The website gives each visitor a tenant of their own.
-- The case log is the audit trail: who approved, when, and with which note.
+- The case log is the audit trail: who approved, when, and with which note. The website's database role may add and read events. Postgres refuses a change or a deletion, even if the code is wrong (`migrations/0002_website_role.sql`).
 
 ## Scale and cost
 

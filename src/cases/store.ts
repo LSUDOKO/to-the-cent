@@ -1,4 +1,4 @@
-import type { SQL } from "bun";
+import { z } from "zod";
 import { CaseEvent, type CaseState } from "./case";
 import { apply, replay } from "./state";
 
@@ -12,55 +12,66 @@ export interface StoredCase {
   history: StoredEvent[];
 }
 
-interface Row {
-  seq: number;
-  at: string;
-  body: string;
+const Rows = z.array(z.object({ case_id: z.string(), seq: z.number(), at: z.string(), body: z.string() }));
+type Row = z.infer<typeof Rows>[number];
+
+function rebuild(rows: readonly Row[]): StoredCase | null {
+  const history = rows.map(({ seq, at, body }) => ({ seq, at, event: CaseEvent.parse(JSON.parse(body)) }));
+  const state = replay(history.map(({ event }) => event));
+  return state && { state, history };
 }
 
+/** What `Bun.SQL` and Neon's HTTP driver have in common. */
+export type Sql = (query: TemplateStringsArray, ...values: (string | number)[]) => PromiseLike<unknown>;
+
 /**
- * An append-only log. The event number is part of the primary key, so two workers that finish the
- * same step cannot both record it. The SQL is the part that Postgres and SQLite share.
+ * An append-only log. See `migrations/0001_case_events.sql` for the table. The SQL here is the part
+ * that Postgres and SQLite share.
  */
 export class CaseStore {
-  private constructor(private readonly sql: SQL) {}
-
-  static async open(sql: SQL): Promise<CaseStore> {
-    await sql`create table if not exists case_events (
-      tenant text not null,
-      case_id text not null,
-      seq integer not null,
-      at text not null,
-      body text not null,
-      primary key (tenant, case_id, seq)
-    )`;
-    return new CaseStore(sql);
-  }
+  constructor(private readonly sql: Sql) {}
 
   async read(tenant: string, caseId: string): Promise<StoredCase | null> {
-    const rows: Row[] = await this.sql`
-      select seq, at, body from case_events
-      where tenant = ${tenant} and case_id = ${caseId} order by seq`;
-    const history = rows.map(({ seq, at, body }) => ({ seq, at, event: CaseEvent.parse(JSON.parse(body)) }));
-    const state = replay(history.map(({ event }) => event));
-    return state && { state, history };
+    return rebuild(
+      Rows.parse(
+        await this.sql`
+          select case_id, seq, at, body from case_events
+          where tenant = ${tenant} and case_id = ${caseId} order by seq`,
+      ),
+    );
   }
 
-  async list(tenant: string): Promise<string[]> {
-    const rows: { case_id: string }[] = await this.sql`
-      select case_id from case_events where tenant = ${tenant} and seq = 1 order by at, case_id`;
-    return rows.map((row) => row.case_id);
+  /** Every case of one tenant, newest first, in one query. */
+  async list(tenant: string): Promise<{ id: string; found: StoredCase }[]> {
+    const rows = Rows.parse(
+      await this.sql`select case_id, seq, at, body from case_events where tenant = ${tenant} order by seq`,
+    );
+    const cases = new Map<string, Row[]>();
+    for (const row of rows) cases.set(row.case_id, [...(cases.get(row.case_id) ?? []), row]);
+    return [...cases]
+      .flatMap(([id, events]) => {
+        const found = rebuild(events);
+        return found ? [{ id, found }] : [];
+      })
+      .sort((a, b) => (b.found.history[0]?.at ?? "").localeCompare(a.found.history[0]?.at ?? ""));
   }
 
-  /** Returns false if someone else recorded this step first. The caller reads again and carries on. */
-  async append(tenant: string, caseId: string, before: StoredCase | null, event: CaseEvent): Promise<boolean> {
-    apply(before?.state ?? null, event);
-    const seq = (before?.history.at(-1)?.seq ?? 0) + 1;
-    const body = JSON.stringify(event);
-    const added: unknown[] = await this.sql`
+  /** The case with its new event, or null if someone else recorded this step first. */
+  async append(
+    tenant: string,
+    caseId: string,
+    before: StoredCase | null,
+    event: CaseEvent,
+  ): Promise<StoredCase | null> {
+    const state = apply(before?.state ?? null, event);
+    const history = before?.history ?? [];
+    const seq = (history.at(-1)?.seq ?? 0) + 1;
+    const at = new Date().toISOString();
+    const added = await this.sql`
       insert into case_events (tenant, case_id, seq, at, body)
-      values (${tenant}, ${caseId}, ${seq}, ${new Date().toISOString()}, ${body})
+      values (${tenant}, ${caseId}, ${seq}, ${at}, ${JSON.stringify(event)})
       on conflict do nothing returning seq`;
-    return added.length === 1;
+    if (z.array(z.unknown()).parse(added).length === 0) return null;
+    return { state, history: [...history, { seq, at, event }] };
   }
 }

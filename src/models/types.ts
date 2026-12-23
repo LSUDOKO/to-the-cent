@@ -1,6 +1,12 @@
 import type { z } from "zod";
 
 export type Vendor = "openai" | "anthropic" | "google";
+/** The model each vendor is asked for. It is part of every recording's key. */
+export const MODELS: Record<Vendor, string> = {
+  openai: "gpt-6.3-astra",
+  anthropic: "claude-opus-5-6",
+  google: "gemini-helium",
+};
 export type Effort = "low" | "medium" | "high";
 
 export interface ModelRequest<T> {

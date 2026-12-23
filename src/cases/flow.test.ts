@@ -78,7 +78,8 @@ const ask: Ask = async <T>(vendor: "openai" | "anthropic" | "google", request: M
 
 beforeEach(async () => {
   sql = new SQL(process.env.TEST_DATABASE_URL ?? "sqlite://:memory:");
-  store = await CaseStore.open(sql);
+  await sql.file("migrations/0001_case_events.sql");
+  store = new CaseStore(sql);
   await sql`delete from case_events`;
   prompts = [];
   answers = {};
@@ -90,30 +91,33 @@ afterEach(() => sql.close());
 describe("a case", () => {
   it("closes at once, with no agent, when the bill is right", async () => {
     await openCase(tools, ref, bill({}));
-    expect(await advance(tools, ref)).toMatchObject({ status: "correct" });
+    expect((await advance(tools, ref)).state).toMatchObject({ status: "correct" });
     expect(prompts).toHaveLength(0);
   });
 
   it("runs to a closed credit and waits for the person and the utility on the way", async () => {
     answers = { "letter.write": [goodLetter("$100.00")] };
     await openCase(tools, ref, bill({ billed: "190" })); // Exactly what "large" charges for 40 kW.
-    expect(await advance(tools, ref)).toMatchObject({
+    expect((await advance(tools, ref)).state).toMatchObject({
       status: "awaiting-approval",
       audit: { expected: "90", difference: "100" },
       causes: [{ kind: "wrong-schedule", used: "large" }],
     });
-    expect(await decide(store, ref, "Dana", true)).toMatchObject({ status: "awaiting-credit" });
-    expect(await recordCredit(store, ref, "30", "2027-01")).toMatchObject({
+    expect((await decide(store, ref, "Dana", true)).state).toMatchObject({ status: "awaiting-credit" });
+    expect((await recordCredit(store, ref, "30", "2027-01")).state).toMatchObject({
       status: "awaiting-credit",
       credited: "30",
     });
-    expect(await recordCredit(store, ref, "70", "2027-02")).toMatchObject({ status: "closed", credited: "100" });
+    expect((await recordCredit(store, ref, "70", "2027-02")).state).toMatchObject({
+      status: "closed",
+      credited: "100",
+    });
   });
 
   it("keeps every explanation that fits, so a person can see the doubt", async () => {
     answers = { "letter.write": [goodLetter("$160.00")] };
     await openCase(tools, ref, bill({ usage: { kw: "80" }, billed: "330" }));
-    expect(await advance(tools, ref)).toMatchObject({
+    expect((await advance(tools, ref)).state).toMatchObject({
       causes: [
         { kind: "wrong-schedule", used: "large" },
         { kind: "wrong-input", input: "kw", used: "160" },
@@ -130,7 +134,7 @@ describe("a case", () => {
       "letter.write": [goodLetter("$20.00")],
     };
     await openCase(tools, ref, bill({ billed: "110" }));
-    expect(await advance(tools, ref)).toMatchObject({
+    expect((await advance(tools, ref)).state).toMatchObject({
       causes: [{ kind: "wrong-formula", used: "kw * 2.5", proven: "kw * 2" }],
     });
     expect(prompts[1]).toContain("RESULT: total $106.00. It must be $110.00.");
@@ -140,18 +144,18 @@ describe("a case", () => {
     const wrong = { change: { kind: "input", input: "kw", value: "41" }, why: "The reading may be off by one" };
     answers = { "bill.investigate": [wrong, wrong, wrong, new ModelError("down", "openai", false)] };
     await openCase(tools, ref, bill({ billed: "111.11" }));
-    expect(await advance(tools, ref)).toMatchObject({ status: "unexplained", agent: "searched" });
+    expect((await advance(tools, ref)).state).toMatchObject({ status: "unexplained", agent: "searched" });
     const outage = { ...ref, caseId: "case-2" };
     await openCase(tools, outage, bill({ billed: "111.11" }));
-    expect(await advance(tools, outage)).toMatchObject({ status: "unexplained", agent: "unavailable" });
+    expect((await advance(tools, outage)).state).toMatchObject({ status: "unexplained", agent: "unavailable" });
   });
 
   it("does not claim on an estimated reading or judge a schedule that is not proven", async () => {
     await openCase(tools, ref, bill({ billed: "190", estimated: true }));
-    expect(await advance(tools, ref)).toMatchObject({ status: "wait-for-reading" });
+    expect((await advance(tools, ref)).state).toMatchObject({ status: "wait-for-reading" });
     const unproven = { ...ref, caseId: "case-2" };
     await openCase(tools, unproven, bill({ schedule: "unproven" }));
-    expect(await advance(tools, unproven)).toMatchObject({ status: "opened" });
+    expect((await advance(tools, unproven)).state).toMatchObject({ status: "opened" });
   });
 });
 
@@ -159,7 +163,7 @@ describe("letters", () => {
   it("rejects an invented number, then falls back to a letter written by code", async () => {
     answers = { "letter.write": [goodLetter("$100.00 plus $500.00 for our time"), goodLetter("$10.00")] };
     await openCase(tools, ref, bill({ billed: "190" }));
-    const state = await advance(tools, ref);
+    const { state } = await advance(tools, ref);
     if (state.status !== "awaiting-approval") throw new Error(state.status);
     expect(prompts[1]).toContain("The number 500.00 is not in the facts");
     expect(state.letter).toContain("a difference of $100.00");
@@ -168,7 +172,7 @@ describe("letters", () => {
   it("keeps the account number away from every model and puts it in the finished letter", async () => {
     answers = { "letter.write": [goodLetter("$100.00")] };
     await openCase(tools, ref, bill({ billed: "190" }));
-    const state = await advance(tools, ref);
+    const { state } = await advance(tools, ref);
     expect(prompts.join()).not.toContain(ACCOUNT);
     expect(state).toMatchObject({ letter: expect.stringContaining(ACCOUNT) });
   });
@@ -189,7 +193,7 @@ describe("crashes and conflicts", () => {
       }) as CaseStore;
       await openCase(tools, at, bill({ billed: "190" }));
       await expect(advance({ ...tools, store: failing }, at)).rejects.toThrow("power cut");
-      expect(await advance(tools, at)).toMatchObject({ status: "awaiting-approval" });
+      expect((await advance(tools, at)).state).toMatchObject({ status: "awaiting-approval" });
       const { history } = (await store.read(at.tenant, at.caseId)) ?? { history: [] };
       expect(history.map(({ event }) => event.type)).toEqual(["opened", "audited", "explained", "drafted"]);
     }
@@ -212,6 +216,6 @@ describe("crashes and conflicts", () => {
     await openCase(tools, ref, bill({}));
     expect(await store.read("someone-else", ref.caseId)).toBeNull();
     expect(await store.list("someone-else")).toEqual([]);
-    expect(await store.list(ref.tenant)).toEqual([ref.caseId]);
+    expect((await store.list(ref.tenant)).map(({ id }) => id)).toEqual([ref.caseId]);
   });
 });

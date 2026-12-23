@@ -7,8 +7,9 @@
   "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "bun --bun next dev",
-    "build": "bun --bun next build",
-    "start": "bun --bun next start",
+    "start": "bun scripts/serve.ts",
+    "build": "bun scripts/publish.ts && bun --bun next build",
+    "deploy": "bun run build && wrangler deploy",
     "check": "bun run typecheck && bun run lint && bun run test",
     "typecheck": "bun --bun next typegen && tsc --noEmit",
     "lint": "biome check --error-on-warnings .",
@@ -16,6 +17,7 @@
     "test": "bun test src --pass-with-no-tests"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "decimal.js": "^10.6.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
@@ -27,6 +29,7 @@
     "@types/bun": "^1.5.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
   }
 }

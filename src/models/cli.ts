@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ModelError, type RawReply, type Transport, type Vendor } from "./types";
+import { MODELS, ModelError, type RawReply, type Transport, type Vendor } from "./types";
 
 /**
  * Local transports. They use the logins already on this machine (Codex with ChatGPT, Claude Code,
@@ -85,7 +85,7 @@ const CODEX_TOOLS_OFF = ["shell_tool", "unified_exec", "apps", "plugins", "hooks
   feature,
 ]);
 
-export function codexCli(model = "gpt-6.3-astra"): Transport {
+export function codexCli(model = MODELS.openai): Transport {
   return {
     vendor: "openai",
     model,
@@ -137,7 +137,7 @@ export function codexCli(model = "gpt-6.3-astra"): Transport {
   };
 }
 
-export function claudeCli(model = "claude-opus-5-6"): Transport {
+export function claudeCli(model = MODELS.anthropic): Transport {
   return {
     vendor: "anthropic",
     model,
@@ -182,7 +182,7 @@ export function claudeCli(model = "claude-opus-5-6"): Transport {
   };
 }
 
-export function geminiCli(model = "gemini-helium"): Transport {
+export function geminiCli(model = MODELS.google): Transport {
   return {
     vendor: "google",
     model,

@@ -1,14 +1,24 @@
 import type { CheckedReading } from "@/readers/read";
 import type { WorkedExample } from "@/sources/kingsport";
 import { type Amount, D, matchesToTheCent } from "@/tariff/money";
-import { type PricedBill, type Program, price, type RoundingMode, USAGE_NAMES, type UsageName } from "@/tariff/program";
+import {
+  compile,
+  type PricedBill,
+  type Program,
+  price,
+  type Reading,
+  type RoundingMode,
+  USAGE_NAMES,
+  type UsageName,
+} from "@/tariff/program";
 import { findSplit, type SplittingBill } from "./split";
 
 declare const proven: unique symbol;
 
 /**
  * A reading that reproduced every outside answer and that a second vendor reached on its own.
- * Code that judges a customer's bill accepts only this type, and `prove` is the only way to get one.
+ * Code that judges a customer's bill accepts only this type. Only `prove` makes a new one, and
+ * `restore` brings a published one back.
  */
 export type ProvenProgram = Program & { readonly [proven]: true };
 
@@ -89,6 +99,43 @@ export function prove(a: Reader, b: Reader, examples: readonly WorkedExample[]):
     if (unwritten) return accept({ ...a.program, rounding: { [unwritten.input]: unwritten.mode } }, unwritten);
   }
   return { kind: "contradicted", simplest: simplest([first, ...rest]), count: failures.length, outOf: examples.length };
+}
+
+/** A proven program as plain data, so that a build can hand it to the website. */
+export interface PublishedProgram {
+  schedule: string;
+  reading: Reading;
+  rounding: Program["rounding"];
+}
+
+export function publish({ schedule, quantities, charges, minimum, rounding }: ProvenProgram): PublishedProgram {
+  const plain = <T extends { expr: unknown }>({ expr: _, ...step }: T) => step;
+  const reading = {
+    quantities: quantities.map(plain),
+    charges: charges.map(plain),
+    minimum: minimum ? [plain(minimum)] : [],
+  };
+  return { schedule, reading, rounding };
+}
+
+export const unpack = ({ schedule, reading, rounding }: PublishedProgram): Program => ({
+  ...compile(schedule, reading),
+  rounding,
+});
+
+/**
+ * A published program is not trusted because it was published. It must give every outside answer
+ * again. The slow half of the proof, the search for a bill that splits the two readers, ran at build.
+ */
+export function restore(
+  published: PublishedProgram,
+  examples: readonly Pick<WorkedExample, "usage" | "total">[],
+): ProvenProgram {
+  const program = unpack(published);
+  const right = examples.filter(({ usage, total }) => matchesToTheCent(price(program, usage).total, total)).length;
+  if (examples.length < FEWEST_EXAMPLES || right < examples.length)
+    throw new Error(`${published.schedule} gives ${right} of ${examples.length} outside answers, so it is not proven`);
+  return program as ProvenProgram;
 }
 
 export const difference = ({ example, ours }: Contradiction): Amount => ours.total.minus(example.total);

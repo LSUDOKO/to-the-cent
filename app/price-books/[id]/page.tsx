@@ -8,6 +8,9 @@ import { ProofStory, VENDORS } from "../../_parts/proof-story";
 
 type Props = { params: Promise<{ id: string }> };
 
+export const dynamicParams = false;
+export const generateStaticParams = async () => (await loadShelf()).map(({ schedule: { id } }) => ({ id }));
+
 const find = async (id: string) => (await loadShelf()).find(({ schedule }) => schedule.id === id);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
