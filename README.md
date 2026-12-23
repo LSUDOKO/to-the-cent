@@ -49,7 +49,7 @@ The person who pays such bills has a price book of about a hundred pages and no 
 
 ## See it working
 
-These are recordings of the live site. Nothing is mocked. The bill is an example, and its amount comes from the utility's calculator, set to the wrong rate schedule on purpose.
+These are recordings of the live site. The letters for the example bills were written earlier by Claude and are replayed, and code checks every number in them again each time. The bill is an example, and its amount comes from the utility's calculator, set to the wrong rate schedule on purpose.
 
 ### From a wrong bill to the credit
 
@@ -231,7 +231,7 @@ A model never receives the account number. It sees `[ACCOUNT]`, and code puts th
 - Each schedule was read once. Model answers vary, so small differences mean little.
 - Code finds one mistake at a time. A bill with two mistakes stays unexplained, and the site says so.
 - Cases belong to a browser, known by a cookie. Signing in does not carry cases to another device.
-- The live site uses a development instance of Clerk and the free daily allowance of Workers AI. When the allowance is used up, code writes the letter from a template.
+- The live site uses a development instance of Clerk and the free daily allowance of Workers AI. When the allowance is used up, code writes the letter from a template. That happened in every live test so far of a bill without a recorded letter.
 - Nobody outside the team has used it yet. This project is not connected to Kingsport Power, the New York City Housing Authority or the New York Power Authority.
 
 ## About the visuals
@@ -243,6 +243,12 @@ A model never receives the account number. It sees `[ACCOUNT]`, and code puts th
 ## Credits
 
 Built during the Zyrelyx Global AI Hackathon, with Claude Code as a coding assistant. The running system uses OpenAI Codex (`gpt-6.3-astra`), Claude (`claude-opus-5-6`) and Gemini (`gemini-helium`), and the open model `gpt-oss-120b` on Cloudflare Workers AI.
+
+Data:
+
+- [Kingsport Power tariff, 1 November 2026](https://www.appalachianpower.com/lib/docs/ratesandtariffs/Tennessee/KGPT_Tariff-Nov_1_2026_FPPAR_Update.pdf) and its [bill calculator](https://qa.appalachianpower.com/lib/docs/ratesandtariffs/Tennessee/KingsportPowerCompany-CommercialIndustrialBillCalculator-Nov_1_2026.xlsm), from Appalachian Power
+- [Electricity charges of New York City's public housing](https://data.cityofnewyork.us/d/jr24-e7cr), from NYC Open Data
+- [Published supply prices](https://data.ny.gov/d/tj6m-a24c), from Open Data NY
 
 Hosting: Cloudflare Workers, Workers AI and Neon Postgres. Error reports: Sentry. Sign-in: Clerk. Libraries: Next.js, React, zod, decimal.js, the Neon driver, Bun, Biome, Wrangler and TypeScript. Fonts: Outfit by the Outfit Project Authors and JetBrains Mono by JetBrains, both under the SIL Open Font License.
 
