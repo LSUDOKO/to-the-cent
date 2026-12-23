@@ -50,10 +50,9 @@ const site = {
       const visitor = request.headers.get("cf-connecting-ip") ?? "local";
       return await handle(request, {
         programs,
-        investigator: {
+        writer: {
           ask: recordedFirst(recorded, liveAsk(env, visitor), "openai"),
           vendor: "anthropic",
-          mostTests: 4,
         },
         store: new CaseStore(neon(env.DATABASE_URL)),
         verifiedEmail,

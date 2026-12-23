@@ -36,8 +36,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           <div className="wrap stack quiet">
             <p>
               Codex, Claude and Gemini read the price book before this site was built, and their answers are recorded.
-              When you enter a bill of your own that code cannot explain, an open model (gpt-oss-120b) looks for the
-              mistake live. Code does all arithmetic and every check.
+              The letter for a bill of your own is written live by an open model (gpt-oss-120b), or by code when that
+              model is not available. Code does all arithmetic and every check.
             </p>
             <p>
               Example prices are from the Kingsport Power tariff of November 2026. This project is not connected to the

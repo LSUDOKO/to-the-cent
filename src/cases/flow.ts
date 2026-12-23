@@ -1,15 +1,15 @@
 import { D } from "@/tariff/money";
 import { price } from "@/tariff/program";
 import type { Bill, CaseEvent, CaseState } from "./case";
-import { explain, type Investigator, type ProvenPrograms } from "./explain";
-import { writeLetter } from "./letter";
+import { explain, type ProvenPrograms } from "./explain";
+import { type Writer, writeLetter } from "./letter";
 import { InvalidTransition } from "./state";
 import type { CaseStore, StoredCase } from "./store";
 
 export interface FlowTools {
   store: CaseStore;
   programs: ProvenPrograms;
-  investigator: Investigator;
+  writer: Writer;
 }
 export interface CaseRef {
   tenant: string;
@@ -17,7 +17,7 @@ export interface CaseRef {
 }
 
 /** The next step a machine may take, or null when the case waits for a person, the utility, or nothing. */
-async function nextStep(state: CaseState, { programs, investigator }: FlowTools): Promise<CaseEvent | null> {
+async function nextStep(state: CaseState, { programs, writer }: FlowTools): Promise<CaseEvent | null> {
   switch (state.status) {
     case "opened": {
       const program = programs.get(state.bill.schedule);
@@ -32,13 +32,13 @@ async function nextStep(state: CaseState, { programs, investigator }: FlowTools)
       };
     }
     case "differs":
-      return explain(state.bill, state.tests, programs, investigator);
+      return explain(state.bill, programs);
     case "explained": {
       const program = programs.get(state.bill.schedule);
       if (!program) return null;
       return {
         type: "drafted",
-        ...(await writeLetter({ bill: state.bill, program, causes: state.causes }, investigator)),
+        ...(await writeLetter({ bill: state.bill, program, causes: state.causes }, writer)),
       };
     }
     default:

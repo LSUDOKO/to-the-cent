@@ -52,7 +52,7 @@ export function exampleOf({ id, heldOut }: Schedule): ExampleBill {
 
 /**
  * A bill that no common mistake explains: the service charge is the price from the next column of
- * page 50, $216.28 instead of $69.28. An agent has to find that.
+ * page 50, $216.28 instead of $69.28. Code has to try every number in the price book to find that.
  */
 export const WRONG_COLUMN = {
   filledFor: "mgs-secondary",
