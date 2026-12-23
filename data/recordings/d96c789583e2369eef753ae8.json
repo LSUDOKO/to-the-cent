@@ -1,0 +1,217 @@
+{
+ "json": {
+  "quantities": [
+   {
+    "name": "billing_demand",
+    "label": "Monthly billing demand (kW)",
+    "formula": "max(3000, max(on_peak_kw, 0.60 * max(contract_demand, prior_peak_demand)))",
+    "cites": [
+     {
+      "page": 58,
+      "quote": "The billing demand in KW shall be taken each month as the single highest 30-minute integrated peak in KW as registered during the on-peak period by a demand meter or indicator."
+     },
+     {
+      "page": 58,
+      "quote": "The monthly billing demand so established shall in no event be less than 60% of the greater of (a) the customer's contract capacity or (b) the customer's highest previously established monthly billing demand during the past 11 months nor less than 3,000 KW."
+     }
+    ]
+   },
+   {
+    "name": "off_peak_excess_demand",
+    "label": "Off-peak excess demand (kW)",
+    "formula": "max(0, off_peak_kw - billing_demand)",
+    "cites": [
+     {
+      "page": 58,
+      "quote": "The off-peak excess demand shall be the amount by which the demand created during the off-peak period exceeds the monthly billing demand."
+     }
+    ]
+   },
+   {
+    "name": "excess_reactive_demand",
+    "label": "Excess lagging reactive demand (kVAR)",
+    "formula": "max(0, kvar - 0.50 * kw)",
+    "cites": [
+     {
+      "page": 58,
+      "quote": "Reactive Demand Charge for each Kilovar of Lagging Reactive Demand in excess of 50 percent of the KW of monthly metered demand . . . . . . . . . . $0.75 per KVAR"
+     },
+     {
+      "page": 58,
+      "quote": "The reactive demand in KVARs shall be taken each month as the single highest 30-minute integrated peak in KVARs as registered during the month by a demand meter or indicator, or, at the Company's option, as the highest registration of a thermal type demand meter or indicator."
+     }
+    ]
+   }
+  ],
+  "charges": [
+   {
+    "name": "service_charge",
+    "label": "Monthly service charge",
+    "formula": "610.07",
+    "cites": [
+     {
+      "page": 58,
+      "quote": "Demand   Off-Peak   Energy\n   Tariff   Service   Charge   Excess Demand   Charge   Service\n   Code   Voltage   per KW   Charge per KW   per KWH   Charge"
+     },
+     {
+      "page": 58,
+      "quote": "322   Primary   $5.61   $4.41   0.000 cents   $610.07"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "demand_charge",
+    "label": "Monthly demand charge",
+    "formula": "5.61 * billing_demand",
+    "cites": [
+     {
+      "page": 58,
+      "quote": "Demand   Off-Peak   Energy\n   Tariff   Service   Charge   Excess Demand   Charge   Service\n   Code   Voltage   per KW   Charge per KW   per KWH   Charge"
+     },
+     {
+      "page": 58,
+      "quote": "322   Primary   $5.61   $4.41   0.000 cents   $610.07"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "off_peak_excess_charge",
+    "label": "Off-peak excess demand charge",
+    "formula": "4.41 * off_peak_excess_demand",
+    "cites": [
+     {
+      "page": 58,
+      "quote": "Demand   Off-Peak   Energy\n   Tariff   Service   Charge   Excess Demand   Charge   Service\n   Code   Voltage   per KW   Charge per KW   per KWH   Charge"
+     },
+     {
+      "page": 58,
+      "quote": "322   Primary   $5.61   $4.41   0.000 cents   $610.07"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "reactive_demand_charge",
+    "label": "Reactive demand charge",
+    "formula": "0.75 * excess_reactive_demand",
+    "cites": [
+     {
+      "page": 58,
+      "quote": "Reactive Demand Charge for each Kilovar of Lagging Reactive Demand in excess of 50 percent of the KW of monthly metered demand . . . . . . . . . . $0.75 per KVAR"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "fuel_purchased_power_demand",
+    "label": "Fuel and Purchased Power Adjustment Rider demand charge",
+    "formula": "13.55 * billing_demand",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "Pursuant to the provisions of this Rider, a Fuel and Purchased Power Adjustment Rider charge will be applied to each kilowatt-hour, kilowatt or lamp as billed under the Company’s filed tariffs."
+     },
+     {
+      "page": 34,
+      "quote": "Industrial Power (IP) Primary"
+     },
+     {
+      "page": 34,
+      "quote": "Demand - On-Peak kW   $13.55"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "fuel_purchased_power_energy",
+    "label": "Fuel and Purchased Power Adjustment Rider energy charge",
+    "formula": "0.05319 * kwh",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "Pursuant to the provisions of this Rider, a Fuel and Purchased Power Adjustment Rider charge will be applied to each kilowatt-hour, kilowatt or lamp as billed under the Company’s filed tariffs."
+     },
+     {
+      "page": 34,
+      "quote": "Industrial Power (IP) Primary"
+     },
+     {
+      "page": 34,
+      "quote": "All kWh   5.319"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "administrative_cost",
+    "label": "Administrative Cost Rider",
+    "formula": "0.00011 * kwh",
+    "cites": [
+     {
+      "page": 79,
+      "quote": "ADMINISTRATIVE COST RIDER"
+     },
+     {
+      "page": 79,
+      "quote": "The charge is 0.011¢/kWh and is in effect until modified by the T.P.U.C."
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "trp_ms",
+    "label": "Targeted Reliability Plan and Major Storm Rider",
+    "formula": "2.52 * billing_demand",
+    "cites": [
+     {
+      "page": 81,
+      "quote": "TRP & MS RIDER"
+     },
+     {
+      "page": 81,
+      "quote": "Tariff   Energy Rate   Demand Rate"
+     },
+     {
+      "page": 81,
+      "quote": "(¢) / kWh   ($) / KW or *KVA   ($) /Customer"
+     },
+     {
+      "page": 81,
+      "quote": "Industrial Power (IP) Primary   $2.52"
+     }
+    ],
+    "part": "rider"
+   }
+  ],
+  "minimum": [
+   {
+    "name": "minimum_monthly_charge",
+    "label": "Minimum monthly base charge",
+    "formula": "610.07 + 5.61 * billing_demand",
+    "cites": [
+     {
+      "page": 58,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the sum of the service charge and the product of the demand charge and the monthly billing demand."
+     },
+     {
+      "page": 58,
+      "quote": "Demand   Off-Peak   Energy\n   Tariff   Service   Charge   Excess Demand   Charge   Service\n   Code   Voltage   per KW   Charge per KW   per KWH   Charge"
+     },
+     {
+      "page": 58,
+      "quote": "322   Primary   $5.61   $4.41   0.000 cents   $610.07"
+     }
+    ]
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 20626,
+ "outputTokens": 1413,
+ "purpose": "reader.compile",
+ "vendor": "openai",
+ "milliseconds": 42456,
+ "recordedAt": "2026-12-23T13:49:30.265Z"
+}

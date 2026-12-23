@@ -1,0 +1,45 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 32,
+    "why": "Fuel and Purchased Power Adjustment Rider applicability and calculation rules."
+   },
+   {
+    "page": 33,
+    "why": "Fuel and purchased power adjustment rate table covering G.S.-T.O.D."
+   },
+   {
+    "page": 40,
+    "why": "Federal Tax Rate Adjustment Rider applicability and adjustment provisions."
+   },
+   {
+    "page": 53,
+    "why": "G.S.-T.O.D. monthly rates, time-of-day periods, demand determination and billing provisions."
+   },
+   {
+    "page": 54,
+    "why": "Continuation of G.S.-T.O.D. special terms and conditions."
+   },
+   {
+    "page": 79,
+    "why": "Administrative Cost Rider charge of 0.011¢ per kWh."
+   },
+   {
+    "page": 80,
+    "why": "TRP & MS Rider applicability and calculation provisions for all customer bills."
+   },
+   {
+    "page": 81,
+    "why": "TRP & MS Rider tariff-specific charge table covering G.S.-T.O.D."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 21322,
+ "outputTokens": 187,
+ "purpose": "reader.locate",
+ "vendor": "openai",
+ "milliseconds": 10948,
+ "recordedAt": "2026-12-23T13:39:19.867Z"
+}

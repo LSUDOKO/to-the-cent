@@ -1,0 +1,49 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 32,
+    "why": "Fuel and Purchased Power Adjustment Rider applicability and calculation rules."
+   },
+   {
+    "page": 33,
+    "why": "Fuel and purchased power adjustment rate table for M.G.S. Primary."
+   },
+   {
+    "page": 40,
+    "why": "Federal Tax Rate Adjustment Rider applicability and adjustment calculation."
+   },
+   {
+    "page": 50,
+    "why": "M.G.S. Primary monthly base rates, minimum charges and billing demand provisions."
+   },
+   {
+    "page": 51,
+    "why": "M.G.S. continuation covering applicable riders, prompt payment discount and additional billing provisions."
+   },
+   {
+    "page": 52,
+    "why": "M.G.S. continuation specifying the contract demand minimum where applicable."
+   },
+   {
+    "page": 79,
+    "why": "Administrative Cost Rider charge of 0.011 cents per kWh."
+   },
+   {
+    "page": 80,
+    "why": "TRP & MS Rider applicability and calculation provisions."
+   },
+   {
+    "page": 81,
+    "why": "TRP & MS Rider charge table specifying the applicable M.G.S. rate."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 21320,
+ "outputTokens": 199,
+ "purpose": "reader.locate",
+ "vendor": "openai",
+ "milliseconds": 11022,
+ "recordedAt": "2026-12-23T13:39:54.582Z"
+}

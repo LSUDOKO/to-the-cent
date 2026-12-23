@@ -23,6 +23,7 @@ function scripted(vendor: Vendor, script: unknown[]) {
   const prompts: string[] = [];
   const transport: Transport = {
     vendor,
+    model: `${vendor}-model`,
     async send(sent) {
       prompts.push(sent.prompt);
       const next = script.shift();
@@ -67,7 +68,7 @@ describe("ask", () => {
   it("replays a recorded answer, labels it, and never calls out", async () => {
     const live = scripted("anthropic", [good]);
     await createAsk({ anthropic: live.transport }, { ...options, mode: "record" })("anthropic", request);
-    const replay = createAsk({}, { ...options, mode: "replay" });
+    const replay = createAsk({ anthropic: scripted("anthropic", []).transport }, { ...options, mode: "replay" });
     expect(await replay("anthropic", request)).toMatchObject({ value: good, source: "recorded" });
     await expect(replay("anthropic", { ...request, prompt: "changed" })).rejects.toThrow(/No recorded answer/);
   });

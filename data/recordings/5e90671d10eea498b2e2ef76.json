@@ -1,0 +1,15 @@
+{
+ "json": {
+  "page": 58,
+  "quote": "The monthly billing demand so established shall in no event be less than 60% of the greater of (a) the customer's contract capacity or (b) the customer's highest previously established monthly billing demand during the past 11 months nor less than 3,000 KW.",
+  "reason": "The calculator bills all three demand-based charges using the metered on-peak demand of 2,795 kW instead of the Tariff I.P. minimum billing demand of 3,000 kW required on page 58. As a result, the calculator departs from the tariff on: (1) Demand Charge: calculator $8,552.70 (2,795 × $3.06) vs readers $9,180.00 (3,000 × $3.06); (2) Fuel and Purchased Power Adjustment Rider (kW): calculator $41,002.65 (2,795 × $14.67) vs readers $44,010.00 (3,000 × $14.67); and (3) Targeted Reliability Plan & Major Storm Rider: calculator $4,108.65 (2,795 × $1.47) vs readers $4,410.00 (3,000 × $1.47). Total: calculator $88,041.76 vs readers $91,977.76.",
+  "wrong": "calculator"
+ },
+ "model": "gemini-helium",
+ "inputTokens": 28674,
+ "outputTokens": 2697,
+ "purpose": "arbiter.contradiction",
+ "vendor": "google",
+ "milliseconds": 49293,
+ "recordedAt": "2026-12-23T13:48:58.110Z"
+}

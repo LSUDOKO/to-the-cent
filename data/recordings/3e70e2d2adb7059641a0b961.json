@@ -1,0 +1,49 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 32,
+    "why": "Explains the Fuel and Purchased Power Adjustment Rider and its application."
+   },
+   {
+    "page": 34,
+    "why": "Lists the LGS Subtransmission/Transmission fuel and purchased power charges of $6.22 per kVA and 5.798¢ per kWh."
+   },
+   {
+    "page": 40,
+    "why": "Provides the Federal Tax Rate Adjustment Rider and its applicability."
+   },
+   {
+    "page": 55,
+    "why": "Contains the L.G.S. monthly base rates, including the Subtransmission/Transmission voltage category, and billing demand provisions."
+   },
+   {
+    "page": 56,
+    "why": "Continues the L.G.S. tariff with metered-voltage adjustments and billing conditions."
+   },
+   {
+    "page": 57,
+    "why": "Completes the L.G.S. special conditions, including conditional billing demand requirements for standby or backup service."
+   },
+   {
+    "page": 79,
+    "why": "Specifies the Administrative Cost Rider charge of 0.011¢ per kWh."
+   },
+   {
+    "page": 80,
+    "why": "Explains the TRP & MS Rider and its application to all customer bills."
+   },
+   {
+    "page": 81,
+    "why": "Provides the tariff-specific TRP & MS Rider charge table needed to calculate the L.G.S. charge."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 21324,
+ "outputTokens": 252,
+ "purpose": "reader.locate",
+ "vendor": "openai",
+ "milliseconds": 20525,
+ "recordedAt": "2026-12-23T13:46:37.391Z"
+}

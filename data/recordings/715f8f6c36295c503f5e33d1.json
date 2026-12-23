@@ -1,0 +1,45 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 62,
+    "why": "Tariff C.S. (Church Service): availability, monthly rate, minimum charge and applicable riders"
+   },
+   {
+    "page": 63,
+    "why": "Continuation of the Tariff C.S. sheet"
+   },
+   {
+    "page": 32,
+    "why": "Fuel and Purchased Power Adjustment Rider explanation"
+   },
+   {
+    "page": 35,
+    "why": "Fuel and Purchased Power Adjustment Rider price table with the Church Service rate (9.776 cents/kWh)"
+   },
+   {
+    "page": 40,
+    "why": "Federal Tax Rate Adjustment Rider: applicability and any credit or charge by tariff"
+   },
+   {
+    "page": 79,
+    "why": "Administrative Cost Rider: 0.011 cents/kWh charge"
+   },
+   {
+    "page": 80,
+    "why": "TRP & MS Rider explanation, applied to all customer bills"
+   },
+   {
+    "page": 81,
+    "why": "TRP & MS Rider charge table by tariff"
+   }
+  ]
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 9992,
+ "outputTokens": 356,
+ "purpose": "reader.locate",
+ "vendor": "anthropic",
+ "milliseconds": 6468,
+ "recordedAt": "2026-12-23T13:44:56.258Z"
+}

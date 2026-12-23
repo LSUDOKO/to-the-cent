@@ -7,7 +7,8 @@ export const USAGE_NAMES = {
   kwh: "total energy used in the month, in kWh",
   on_peak_kwh: "energy used in on-peak hours, in kWh",
   off_peak_kwh: "energy used in off-peak hours, in kWh",
-  kw: "highest metered demand in the month, in kW",
+  kw: "highest metered demand in the month, at any hour, in kW",
+  on_peak_kw: "highest metered demand in on-peak hours, in kW",
   off_peak_kw: "highest metered demand in off-peak hours, in kW",
   kvar: "highest metered lagging reactive demand, in kVAR",
   power_factor: "average monthly power factor, from 0 to 1",
@@ -28,15 +29,20 @@ const Step = z.object({
   cites: z.array(Citation).min(1).max(8),
 });
 
+const Charge = Step.extend({
+  part: z.enum(["base", "rider"]).describe("base: set by the schedule itself. rider: added by a rider or adjustment"),
+});
+
 /** What a reader agent returns. Plain data: it becomes a program only through `compile`. */
 export const Reading = z.object({
   quantities: z.array(Step).max(8).describe("Billing quantities worked out before any charge, such as billing demand"),
-  charges: z.array(Step).min(1).max(20).describe("One entry per charge line, in dollars"),
-  minimum: z.array(Step).max(1).describe("The minimum bill before riders, or an empty list"),
+  charges: z.array(Charge).min(1).max(20).describe("One entry per charge line, in dollars"),
+  minimum: z.array(Step).max(1).describe("The least the base charges may come to, or an empty list"),
 });
 export type Reading = z.infer<typeof Reading>;
 
 type CompiledStep = z.infer<typeof Step> & { expr: Expr };
+type CompiledCharge = z.infer<typeof Charge> & { expr: Expr };
 /** How a utility rounds a meter reading before it bills on it. Price books often leave this out. */
 export type RoundingMode = "nearest" | "up" | "down";
 const ROUND: Record<RoundingMode, (value: Amount) => Amount> = {
@@ -48,7 +54,7 @@ const ROUND: Record<RoundingMode, (value: Amount) => Amount> = {
 export interface Program {
   schedule: string;
   quantities: CompiledStep[];
-  charges: CompiledStep[];
+  charges: CompiledCharge[];
   minimum: CompiledStep | null;
   /** Usage names the formulas read, so a missing input is an error and never a silent zero. */
   needs: UsageName[];
@@ -59,7 +65,7 @@ export interface Program {
 export function compile(schedule: string, reading: Reading): Program {
   const known = new Set<string>();
   const needs = new Set<UsageName>();
-  const step = (raw: z.infer<typeof Step>, register: boolean): CompiledStep => {
+  const step = <T extends z.infer<typeof Step>>(raw: T, register: boolean): T & { expr: Expr } => {
     const expr = parseFormula(raw.formula);
     walk(expr, (node) => {
       if (node.op !== "name" || known.has(node.name)) return;
@@ -81,9 +87,17 @@ export function compile(schedule: string, reading: Reading): Program {
   return { schedule, quantities, charges, minimum, needs: [...needs], rounding: {} };
 }
 
+/** A worked-out value together with the formula and the quotes behind it. */
+export interface PricedLine {
+  name: string;
+  label: string;
+  formula: string;
+  cites: Citation[];
+  amount: Amount;
+}
 export interface PricedBill {
-  quantities: { name: string; label: string; value: Amount }[];
-  lines: { name: string; label: string; amount: Amount }[];
+  quantities: PricedLine[];
+  lines: PricedLine[];
   total: Amount;
 }
 
@@ -96,17 +110,29 @@ export function price(program: Program, usage: Usage): PricedBill {
     const mode = program.rounding[name];
     names.set(name, mode ? ROUND[mode](new D(value)) : new D(value));
   }
-  const quantities = program.quantities.map(({ name, label, expr }) => {
-    const value = evaluate(expr, names);
-    names.set(name, value);
-    return { name, label, value };
+  const quantities = program.quantities.map(({ expr, ...step }) => {
+    const amount = evaluate(expr, names);
+    names.set(step.name, amount);
+    return { ...step, amount };
   });
-  const lines = program.charges.map(({ name, label, expr }) => ({
+  const charge = ({ name, label, formula, cites, expr }: CompiledStep): PricedLine => ({
     name,
     label,
+    formula,
+    cites,
     amount: toCents(evaluate(expr, names)),
-  }));
-  const sum = lines.reduce((total, line) => total.plus(line.amount), ZERO);
-  const floor = program.minimum ? toCents(evaluate(program.minimum.expr, names)) : ZERO;
-  return { quantities, lines, total: D.max(sum, floor) };
+  });
+  const base = program.charges.filter(({ part }) => part === "base").map(charge);
+  const riders = program.charges.filter(({ part }) => part === "rider").map(charge);
+  if (program.minimum) {
+    // The minimum covers the schedule's own charges. Riders are added on top of it.
+    const minimum = charge(program.minimum);
+    const shortfall = minimum.amount.minus(sum(base));
+    if (shortfall.gt(0)) base.push({ ...minimum, label: `${minimum.label} (added to reach it)`, amount: shortfall });
+  }
+  const lines = [...base, ...riders];
+  return { quantities, lines, total: sum(lines) };
 }
+
+const sum = (lines: readonly { amount: Amount }[]): Amount =>
+  lines.reduce((total, { amount }) => total.plus(amount), ZERO);

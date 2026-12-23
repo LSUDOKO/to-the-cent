@@ -1,0 +1,103 @@
+{
+ "json": {
+  "quantities": [],
+  "charges": [
+   {
+    "name": "service_charge",
+    "label": "Service Charge",
+    "formula": "69.16",
+    "part": "base",
+    "cites": [
+     {
+      "page": 62,
+      "quote": "$69.16 per customer"
+     }
+    ]
+   },
+   {
+    "name": "energy_charge",
+    "label": "Energy Charge",
+    "formula": "kwh * 0.03011",
+    "part": "base",
+    "cites": [
+     {
+      "page": 62,
+      "quote": "3.011 cents per KWH"
+     }
+    ]
+   },
+   {
+    "name": "fuel_purchased_power",
+    "label": "Fuel and Purchased Power Adjustment Rider",
+    "formula": "kwh * 0.09776",
+    "part": "rider",
+    "cites": [
+     {
+      "page": 35,
+      "quote": "All kWh   9.776"
+     },
+     {
+      "page": 35,
+      "quote": "Church Service"
+     },
+     {
+      "page": 35,
+      "quote": "(¢) / kWh   ($) / KW   ($) / Lamp"
+     }
+    ]
+   },
+   {
+    "name": "administrative_cost_rider",
+    "label": "Administrative Cost Rider",
+    "formula": "kwh * 0.00011",
+    "part": "rider",
+    "cites": [
+     {
+      "page": 79,
+      "quote": "The charge is 0.011¢/kWh and is in effect until modified by the T.P.U.C."
+     }
+    ]
+   },
+   {
+    "name": "trp_ms_rider",
+    "label": "TRP & MS Rider",
+    "formula": "kwh * 0.0195100",
+    "part": "rider",
+    "cites": [
+     {
+      "page": 81,
+      "quote": "Church Service   1.95100"
+     },
+     {
+      "page": 81,
+      "quote": "(¢) / kWh   ($) / KW or *KVA   ($) /Customer"
+     }
+    ]
+   }
+  ],
+  "minimum": [
+   {
+    "name": "minimum_charge",
+    "label": "Minimum monthly charge equal to the service charge",
+    "formula": "69.16",
+    "cites": [
+     {
+      "page": 62,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the service charge."
+     },
+     {
+      "page": 62,
+      "quote": "$69.16 per customer"
+     }
+    ]
+   }
+  ]
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 8031,
+ "outputTokens": 688,
+ "purpose": "reader.compile",
+ "vendor": "anthropic",
+ "milliseconds": 8109,
+ "recordedAt": "2026-12-23T13:45:04.372Z"
+}

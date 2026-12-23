@@ -1,0 +1,45 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 32,
+    "why": "Explains the Fuel and Purchased Power Adjustment Rider and its application."
+   },
+   {
+    "page": 34,
+    "why": "Contains the fuel and purchased power adjustment rate table covering Electric Heating General."
+   },
+   {
+    "page": 40,
+    "why": "Contains the Federal Tax Rate Adjustment Rider and its applicability and adjustment provisions."
+   },
+   {
+    "page": 60,
+    "why": "Contains the E.H.G. monthly rates, billing demand determination, and applicable billing provisions."
+   },
+   {
+    "page": 61,
+    "why": "Continues E.H.G. with the demand charge exemption for separately metered electrically heated churches."
+   },
+   {
+    "page": 79,
+    "why": "Establishes the Administrative Cost Rider charge of 0.011¢ per kWh."
+   },
+   {
+    "page": 80,
+    "why": "Establishes the TRP & MS Rider and its applicability to all customer bills."
+   },
+   {
+    "page": 81,
+    "why": "Provides the tariff-specific TRP & MS Rider charge applicable to E.H.G."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 21319,
+ "outputTokens": 200,
+ "purpose": "reader.locate",
+ "vendor": "openai",
+ "milliseconds": 12417,
+ "recordedAt": "2026-12-23T13:40:31.443Z"
+}

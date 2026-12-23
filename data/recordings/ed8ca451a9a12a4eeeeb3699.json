@@ -1,0 +1,49 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 32,
+    "why": "Explains the Fuel and Purchased Power Adjustment Rider and its application."
+   },
+   {
+    "page": 33,
+    "why": "Contains the fuel and purchased power adjustment rate table for M.G.S. Secondary."
+   },
+   {
+    "page": 40,
+    "why": "Specifies the Federal Tax Rate Adjustment Rider and its applicability."
+   },
+   {
+    "page": 50,
+    "why": "Contains the M.G.S. Secondary monthly base rates, minimum charges and billing demand provisions."
+   },
+   {
+    "page": 51,
+    "why": "Continues the M.G.S. tariff with applicable rider adjustments, prompt payment discount and billing conditions."
+   },
+   {
+    "page": 52,
+    "why": "Completes the M.G.S. demand provisions, including the conditional contract demand minimum."
+   },
+   {
+    "page": 79,
+    "why": "Specifies the Administrative Cost Rider charge of 0.011 cents per kWh."
+   },
+   {
+    "page": 80,
+    "why": "Establishes the TRP & MS Rider and its application to all customer bills."
+   },
+   {
+    "page": 81,
+    "why": "Contains the tariff-specific TRP & MS Rider charge table needed for M.G.S. Secondary."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 21320,
+ "outputTokens": 227,
+ "purpose": "reader.locate",
+ "vendor": "openai",
+ "milliseconds": 17110,
+ "recordedAt": "2026-12-23T13:38:42.278Z"
+}

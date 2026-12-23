@@ -1,0 +1,143 @@
+{
+ "json": {
+  "quantities": [],
+  "charges": [
+   {
+    "name": "service_charge",
+    "label": "Monthly service charge",
+    "formula": "72.23",
+    "cites": [
+     {
+      "page": 53,
+      "quote": "Service Charge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $72.23 per customer"
+     },
+     {
+      "page": 53,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the service charge."
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "on_peak_energy",
+    "label": "On-peak energy charge",
+    "formula": "on_peak_kwh * 0.04422",
+    "cites": [
+     {
+      "page": 53,
+      "quote": "For all KWH used during the on-peak billing period . . . . . . . . . . . . . . . 4.422 cents per KWH"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "fuel_purchased_power_on_peak",
+    "label": "Fuel and Purchased Power Adjustment Rider — on-peak",
+    "formula": "on_peak_kwh * 0.10247",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "FUEL AND PURCHASED POWER ADJUSTMENT RIDER"
+     },
+     {
+      "page": 33,
+      "quote": "Tariff   Energy Rate   Demand Rate   Lamp Rate"
+     },
+     {
+      "page": 33,
+      "quote": "(¢) / kWh   ($) / KW   ($) / Lamp"
+     },
+     {
+      "page": 33,
+      "quote": "General Service Time-of-Day (GS-TOD)"
+     },
+     {
+      "page": 33,
+      "quote": "On-peak kWh   10.247"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "fuel_purchased_power_off_peak",
+    "label": "Fuel and Purchased Power Adjustment Rider — off-peak",
+    "formula": "off_peak_kwh * 0.07946",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "FUEL AND PURCHASED POWER ADJUSTMENT RIDER"
+     },
+     {
+      "page": 33,
+      "quote": "Tariff   Energy Rate   Demand Rate   Lamp Rate"
+     },
+     {
+      "page": 33,
+      "quote": "(¢) / kWh   ($) / KW   ($) / Lamp"
+     },
+     {
+      "page": 33,
+      "quote": "General Service Time-of-Day (GS-TOD)"
+     },
+     {
+      "page": 33,
+      "quote": "Off-peak kWh   7.946"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "administrative_cost",
+    "label": "Administrative Cost Rider",
+    "formula": "kwh * 0.00011",
+    "cites": [
+     {
+      "page": 79,
+      "quote": "ADMINISTRATIVE COST RIDER"
+     },
+     {
+      "page": 79,
+      "quote": "Kingsport Power is authorized under the terms of this rider to apply a charge to all customer bills rendered by the Company to"
+     },
+     {
+      "page": 79,
+      "quote": "The charge is 0.011¢/kWh and is in effect until modified by the T.P.U.C."
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "trp_ms",
+    "label": "Targeted Reliability Plan and Major Storm Rider",
+    "formula": "kwh * 0.0072198",
+    "cites": [
+     {
+      "page": 81,
+      "quote": "TRP & MS RIDER"
+     },
+     {
+      "page": 81,
+      "quote": "Tariff   Energy Rate   Demand Rate"
+     },
+     {
+      "page": 81,
+      "quote": "(¢) / kWh   ($) / KW or *KVA   ($) /Customer"
+     },
+     {
+      "page": 81,
+      "quote": "General Service Time-of-Day (GS-TOD)   0.72198"
+     }
+    ],
+    "part": "rider"
+   }
+  ],
+  "minimum": []
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 20244,
+ "outputTokens": 737,
+ "purpose": "reader.compile",
+ "vendor": "openai",
+ "milliseconds": 23553,
+ "recordedAt": "2026-12-23T13:39:43.422Z"
+}

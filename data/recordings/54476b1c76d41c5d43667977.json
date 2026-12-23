@@ -1,0 +1,15 @@
+{
+ "json": {
+  "page": 60,
+  "quote": "This tariff is subject to a minimum monthly charge equal to the sum of the service charge and the product of the demand charge and the monthly billing demand.",
+  "reason": "Two lines differ. (1) Minimum monthly base charge: Readers add $17.55 ($76.59 + $3.51 × 5 kW = $94.14); Calculator omits it ($0.00 added; base $76.59, total $93.64). Page 60 requires a minimum monthly charge equal to the service charge plus the demand charge times monthly billing demand (5 kW), so Calculator departs from Page 60 by omitting $17.55. (2) TRP & MS Rider: Readers charge $0.00 ($3.41 × 0 excess kW above 30 kW); Calculator charges $17.05 ($3.41 × 5 kW). Page 81 says '**Demand is measured in accordance with tariff,' and Page 60 defines billing demand as metered demand (5 kW), so Calculator follows that reading on TRP & MS, while omitting the required $17.55 minimum charge.",
+  "wrong": "calculator"
+ },
+ "model": "gemini-helium",
+ "inputTokens": 28846,
+ "outputTokens": 2652,
+ "purpose": "arbiter.contradiction",
+ "vendor": "google",
+ "milliseconds": 28087,
+ "recordedAt": "2026-12-23T13:46:43.112Z"
+}

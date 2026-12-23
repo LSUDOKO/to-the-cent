@@ -1,0 +1,15 @@
+{
+ "json": {
+  "page": 35,
+  "quote": "Electric Heating General (EHG)\nAll kWh   9.555",
+  "reason": "SECOND correctly includes the Fuel and Purchased Power Adjustment Rider. Under Tariff E.H.G. (page 60), monthly charges are adjusted in accordance with applicable Commission-approved riders. Page 32 states the Fuel and Purchased Power Adjustment Rider applies \"to all customer bills rendered by the Company\" and \"to each kilowatt-hour, kilowatt or lamp as billed under the Company’s filed tariffs.\" Page 35 sets the EHG Fuel and Purchased Power Adjustment Rider energy rate at 9.555 cents/kWh for All kWh (effective November 1, 2026), which equals $0.09555 (rounded to $0.10) for 1 kWh. FIRST omits this rider entirely, making its total $0.10 too low.",
+  "right": "second"
+ },
+ "model": "gemini-helium",
+ "inputTokens": 28747,
+ "outputTokens": 1675,
+ "purpose": "arbiter.split",
+ "vendor": "google",
+ "milliseconds": 26188,
+ "recordedAt": "2026-12-23T13:45:10.126Z"
+}

@@ -85,9 +85,10 @@ const CODEX_TOOLS_OFF = ["shell_tool", "unified_exec", "apps", "plugins", "hooks
   feature,
 ]);
 
-export function codexCli(model: string | null = null): Transport {
+export function codexCli(model = "gpt-6.3-astra"): Transport {
   return {
     vendor: "openai",
+    model,
     send: (request, jsonSchema, signal) =>
       inEmptyFolder(async (folder): Promise<RawReply> => {
         const schemaFile = join(folder, "schema.json");
@@ -109,7 +110,8 @@ export function codexCli(model: string | null = null): Transport {
           schemaFile,
           "-o",
           answerFile,
-          ...(model ? ["-m", model] : []),
+          "-m",
+          model,
           "-",
         ];
         const events = await run({
@@ -127,7 +129,7 @@ export function codexCli(model: string | null = null): Transport {
           .at(-1);
         return {
           json: parse("openai", await readFile(answerFile, "utf8")),
-          model: model ?? "codex default",
+          model,
           inputTokens: count(usage?.input_tokens) || null,
           outputTokens: count(usage?.output_tokens) || null,
         };
@@ -135,9 +137,10 @@ export function codexCli(model: string | null = null): Transport {
   };
 }
 
-export function claudeCli(model = "opus"): Transport {
+export function claudeCli(model = "claude-opus-5-6"): Transport {
   return {
     vendor: "anthropic",
+    model,
     send: (request, jsonSchema, signal) =>
       inEmptyFolder(async (folder): Promise<RawReply> => {
         const args = [
@@ -171,7 +174,7 @@ export function claudeCli(model = "opus"): Transport {
           count(usage.input_tokens) + count(usage.cache_creation_input_tokens) + count(usage.cache_read_input_tokens);
         return {
           json: reply.structured_output,
-          model: Object.keys((reply.modelUsage ?? {}) as object)[0] ?? model,
+          model,
           inputTokens: input || null,
           outputTokens: count(usage.output_tokens) || null,
         };
@@ -179,9 +182,10 @@ export function claudeCli(model = "opus"): Transport {
   };
 }
 
-export function geminiCli(model: string | null = null): Transport {
+export function geminiCli(model = "gemini-helium"): Transport {
   return {
     vendor: "google",
+    model,
     send: (request, jsonSchema, signal) =>
       inEmptyFolder(async (folder): Promise<RawReply> => {
         const args = [
@@ -189,13 +193,12 @@ export function geminiCli(model: string | null = null): Transport {
           `${request.system}\n\n${request.prompt}`,
           "--mode",
           "plan",
-          "--effort",
-          request.effort,
           "--output-format",
           "json",
           "--json-schema",
           JSON.stringify(jsonSchema),
-          ...(model ? ["--model", model] : []),
+          "--model",
+          `${model}-${request.effort}`,
         ];
         const reply = parse(
           "google",
@@ -206,7 +209,7 @@ export function geminiCli(model: string | null = null): Transport {
         const usage = (reply.usage ?? {}) as Record<string, unknown>;
         return {
           json: reply.structured_output,
-          model: model ?? "agy default",
+          model,
           inputTokens: count(usage.input_tokens) || null,
           outputTokens: count(usage.output_tokens) || null,
         };

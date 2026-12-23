@@ -1,0 +1,41 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 32,
+    "why": "Explains the Fuel and Purchased Power Adjustment Rider and how it applies to monthly charges."
+   },
+   {
+    "page": 33,
+    "why": "Contains the fuel and purchased power adjustment rate table for Small General Service."
+   },
+   {
+    "page": 40,
+    "why": "Contains the Federal Tax Rate Adjustment Rider and its applicability and adjustment provisions."
+   },
+   {
+    "page": 49,
+    "why": "Contains the S.G.S. monthly base rates, demand eligibility threshold, and class-specific billing provisions."
+   },
+   {
+    "page": 79,
+    "why": "Sets the Administrative Cost Rider charge of 0.011¢ per kWh."
+   },
+   {
+    "page": 80,
+    "why": "Explains the TRP & MS Rider and its applicability to all customer bills."
+   },
+   {
+    "page": 81,
+    "why": "Contains the tariff-specific TRP & MS Rider charge table, including S.G.S."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 21317,
+ "outputTokens": 178,
+ "purpose": "reader.locate",
+ "vendor": "openai",
+ "milliseconds": 14852,
+ "recordedAt": "2026-12-23T13:38:40.027Z"
+}

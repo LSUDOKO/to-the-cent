@@ -24,8 +24,21 @@ export interface CitationProblem {
   problem: string;
 }
 
-const quoteExists = (book: PriceBook, cite: Citation): boolean =>
-  normalize(book.pages.get(cite.page) ?? "").includes(normalize(cite.quote));
+/** A quote may skip text with "...", but every piece of it must be on the page, in order. */
+export function quoteExists(book: PriceBook, { page, quote }: Citation): boolean {
+  const text = normalize(book.pages.get(page) ?? "");
+  const pieces = quote
+    .split(/\s*(?:\.{3}|\u2026)\s*/)
+    .map(normalize)
+    .filter(Boolean);
+  let from = 0;
+  for (const piece of pieces) {
+    const at = text.indexOf(piece, from);
+    if (at === -1) return false;
+    from = at + piece.length;
+  }
+  return pieces.length > 0;
+}
 
 const numbersIn = (text: string) =>
   [...normalize(text).matchAll(/\d[\d,]*(?:\.\d+)?|\.\d+/g)].map((match) => new D(match[0].replaceAll(",", "")));

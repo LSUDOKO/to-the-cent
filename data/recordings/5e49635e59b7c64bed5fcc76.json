@@ -1,0 +1,23 @@
+{
+ "json": {
+  "changes": [
+   {
+    "step": "billing_demand",
+    "formula": "round(max(on_peak_kw, 0.60 * max(contract_demand, prior_peak_demand)), 0)",
+    "why": "The calculator omits the 3000 kW floor and rounds billing demand to whole kW. Bill 08 uses 2548 kW, while bills 30, 32, 34 and 36 confirm nearest-integer rounding."
+   },
+   {
+    "step": "excess_reactive_demand",
+    "formula": "max(0, kvar - 0.50 * round(kw, 0))",
+    "why": "The calculator rounds metered demand to whole kW before calculating the reactive allowance. This produces 1662 kVAR for bill 32 and 567 kVAR for bill 38."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 19077,
+ "outputTokens": 185,
+ "purpose": "investigator.test",
+ "vendor": "openai",
+ "milliseconds": 15916,
+ "recordedAt": "2026-12-23T13:50:23.502Z"
+}

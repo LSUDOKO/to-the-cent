@@ -6,7 +6,13 @@ const cites = [{ page: 1, quote: "any" }];
 const program = (charges: string[], quantities: Record<string, string> = {}) =>
   compile("test", {
     quantities: Object.entries(quantities).map(([name, formula]) => ({ name, label: name, formula, cites })),
-    charges: charges.map((formula, index) => ({ name: `line_${index}`, label: "line", formula, cites })),
+    charges: charges.map((formula, index) => ({
+      part: "base" as const,
+      name: `line_${index}`,
+      label: "line",
+      formula,
+      cites,
+    })),
     minimum: [],
   });
 

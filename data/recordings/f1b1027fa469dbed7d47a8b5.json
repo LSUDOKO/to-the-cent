@@ -1,0 +1,45 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 32,
+    "why": "Fuel and Purchased Power Adjustment Rider applicability and calculation provisions."
+   },
+   {
+    "page": 34,
+    "why": "Fuel and Purchased Power Adjustment Rider demand and energy rates for Industrial Power at primary voltage."
+   },
+   {
+    "page": 40,
+    "why": "Federal Tax Rate Adjustment Rider applicability and billing adjustment."
+   },
+   {
+    "page": 58,
+    "why": "Industrial Power base monthly rates for primary voltage and billing demand determination."
+   },
+   {
+    "page": 59,
+    "why": "Continuation of Industrial Power billing provisions, including metered-voltage adjustments and applicable conditions."
+   },
+   {
+    "page": 79,
+    "why": "Administrative Cost Rider charge of 0.011¢ per kWh."
+   },
+   {
+    "page": 80,
+    "why": "TRP & MS Rider applicability and calculation provisions for all customer bills."
+   },
+   {
+    "page": 81,
+    "why": "TRP & MS Rider charge table containing the applicable Industrial Power rate."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 21320,
+ "outputTokens": 181,
+ "purpose": "reader.locate",
+ "vendor": "openai",
+ "milliseconds": 23326,
+ "recordedAt": "2026-12-23T13:47:16.715Z"
+}

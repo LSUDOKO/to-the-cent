@@ -45,7 +45,7 @@ def cases(schedule, low, high):
         if n >= 30:
             kw = round(kw + rng.choice([0.2, 0.4, 0.5, 0.6, 0.8]), 1)
         off = rng.randint(0, max(kwh, 0))
-        # Only Industrial Power bills off-peak demand apart, so elsewhere kw is the month's highest.
+        # Only Industrial Power bills off-peak demand apart, so elsewhere the peak is always on-peak.
         peaks = [0.5, 0.9, 1.2] if schedule.startswith("ip-") else [0.5, 0.9]
         yield dict(kw=kw, off_peak_kw=round(kw * rng.choice(peaks)), on_peak_kwh=kwh - off, off_peak_kwh=off,
                    kvar=round(kw * rng.choice([0, 0.3, 0.7])), kvarh=round(kwh * rng.choice([0, 0.2, 0.5])),
@@ -97,7 +97,8 @@ try:
             lines = [{"label": labels[r], "amount": f"{cell(f'I{r}').Value:.6f}"} for r in range(first_row, total_row)
                      if labels[r] and not labels[r].startswith(("Base Charges", "Riders")) and cell(f"I{r}").String.strip()]
             pf = entry.getCellRangeByName("E26").Value
-            shown = {k: str(v) for k, v in usage.items() if k != "kvarh"} | {"kwh": str(usage["on_peak_kwh"] + usage["off_peak_kwh"]), "power_factor": f"{pf:.3f}"}
+            # The calculator's "metered demand" cell is the on-peak one. Bills state both, by name.
+            shown = {k: str(v) for k, v in usage.items() if k != "kvarh"} | {"kw": str(max(usage["kw"], usage["off_peak_kw"])), "on_peak_kw": str(usage["kw"]), "kwh": str(usage["on_peak_kwh"] + usage["off_peak_kwh"]), "power_factor": f"{pf:.3f}"}
             answers.append({"id": f"{key}-{n:02d}", "usage": shown, "lines": lines, "total": f"{cell(f'I{total_row}').Value:.6f}"})
         result[key] = {"title": title, "sheet": sheet_name.strip(), "cases": answers}
     doc.close(True)

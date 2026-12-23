@@ -1,0 +1,49 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 32,
+    "why": "Explains the Fuel and Purchased Power Adjustment Rider and its application."
+   },
+   {
+    "page": 33,
+    "why": "Contains the fuel and purchased power demand and energy rates for L.G.S. Primary."
+   },
+   {
+    "page": 40,
+    "why": "Provides the Federal Tax Rate Adjustment Rider and its applicable adjustment."
+   },
+   {
+    "page": 55,
+    "why": "Contains the L.G.S. Primary monthly base rates, minimum charges and billing demand provisions."
+   },
+   {
+    "page": 56,
+    "why": "Continues the L.G.S. tariff with metered voltage adjustments and billing provisions."
+   },
+   {
+    "page": 57,
+    "why": "Contains additional L.G.S. demand and contract provisions for customers requiring standby or backup service."
+   },
+   {
+    "page": 79,
+    "why": "Specifies the Administrative Cost Rider charge of 0.011 cents per kWh."
+   },
+   {
+    "page": 80,
+    "why": "Explains the TRP & MS Rider and its applicability to customer bills."
+   },
+   {
+    "page": 81,
+    "why": "Contains the tariff-specific TRP & MS Rider charge applicable to L.G.S."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 21318,
+ "outputTokens": 221,
+ "purpose": "reader.locate",
+ "vendor": "openai",
+ "milliseconds": 24819,
+ "recordedAt": "2026-12-23T13:45:47.265Z"
+}

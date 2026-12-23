@@ -1,0 +1,15 @@
+{
+ "json": {
+  "page": 58,
+  "quote": "The monthly billing demand so established shall in no event be less than 60% of the greater of (a) the customer's contract capacity or (b) the customer's highest previously established monthly billing demand during the past 11 months nor less than 3,000 KW. The off-peak excess demand shall be the amount by which the demand created during the off-peak period exceeds the monthly billing demand.",
+  "reason": "The calculator departs from Tariff I.P. on Page 58 by using 2,500 KW (on-peak demand) instead of the mandatory 3,000 KW minimum billing demand floor, and also applies a negative credit for reactive demand instead of $0.00. This causes five lines to differ (Readers vs. Calculator): (1) Demand Charge: $21,720.00 ($7.24 × 3,000) vs. $18,125.00 (using 2,500 KW and an apparent $7.25 rate instead of $7.24); (2) Off-Peak Excess Demand Charge: $0.00 vs. $2,850.00 ($5.70 × 500 KW above 2,500); (3) Reactive Demand Charge: $0.00 vs. -$1,125.00 (a credit for 0 KVAR being 1,500 KVAR below 50% of 3,000 KW); (4) Fuel and Purchased Power Adjustment Rider demand charge: $41,820.00 ($13.94 × 3,000) vs. $34,850.00 ($13.94 × 2,500); (5) Targeted Reliability Plan & Major Storm Rider: $7,800.00 ($2.60 × 3,000) vs. $6,500.00 ($2.60 × 2,500). Totals: Readers $99,246.46 vs. Calculator $89,106.46.",
+  "wrong": "calculator"
+ },
+ "model": "gemini-helium",
+ "inputTokens": 28706,
+ "outputTokens": 2961,
+ "purpose": "arbiter.contradiction",
+ "vendor": "google",
+ "milliseconds": 54085,
+ "recordedAt": "2026-12-23T13:44:07.602Z"
+}

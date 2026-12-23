@@ -1,0 +1,49 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 55,
+    "why": "L.G.S. tariff: availability and monthly rate by voltage, start of rate and billing provisions"
+   },
+   {
+    "page": 56,
+    "why": "L.G.S. continued: metered voltage adjustment, billing demand determination and related billing terms"
+   },
+   {
+    "page": 57,
+    "why": "L.G.S. continued: contract terms and standby/back-up provisions that can affect billing demand"
+   },
+   {
+    "page": 32,
+    "why": "Fuel and Purchased Power Adjustment Rider: explanation and how it applies"
+   },
+   {
+    "page": 34,
+    "why": "Fuel and Purchased Power Adjustment Rider prices for LGS Subtransmission/Transmission (demand $/kVA and energy per kWh)"
+   },
+   {
+    "page": 40,
+    "why": "Federal Tax Rate Adjustment Rider: applicability and adjustment to bills"
+   },
+   {
+    "page": 79,
+    "why": "Administrative Cost Rider: per-kWh charge"
+   },
+   {
+    "page": 80,
+    "why": "TRP & MS Rider: explanation and applicability to all customer bills"
+   },
+   {
+    "page": 81,
+    "why": "TRP & MS Rider: charge table by tariff"
+   }
+  ]
+ },
+ "model": "claude-opus-5-6",
+ "inputTokens": 10008,
+ "outputTokens": 423,
+ "purpose": "reader.locate",
+ "vendor": "anthropic",
+ "milliseconds": 7033,
+ "recordedAt": "2026-12-23T13:46:23.900Z"
+}

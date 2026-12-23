@@ -1,0 +1,41 @@
+{
+ "json": {
+  "pages": [
+   {
+    "page": 32,
+    "why": "Explains the Fuel and Purchased Power Adjustment Rider and its application."
+   },
+   {
+    "page": 35,
+    "why": "Lists the Church Service fuel and purchased power adjustment of 9.776¢ per kWh."
+   },
+   {
+    "page": 40,
+    "why": "Contains the Federal Tax Rate Adjustment Rider and its applicability and adjustment provisions."
+   },
+   {
+    "page": 62,
+    "why": "Contains the Church Service tariff, monthly base rates, and applicable billing provisions."
+   },
+   {
+    "page": 79,
+    "why": "Specifies the Administrative Cost Rider charge of 0.011¢ per kWh."
+   },
+   {
+    "page": 80,
+    "why": "Establishes the TRP & MS Rider and its applicability to all customer bills."
+   },
+   {
+    "page": 81,
+    "why": "Provides the tariff-specific TRP & MS Rider charge table needed for Church Service."
+   }
+  ]
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 21315,
+ "outputTokens": 175,
+ "purpose": "reader.locate",
+ "vendor": "openai",
+ "milliseconds": 12608,
+ "recordedAt": "2026-12-23T13:45:02.397Z"
+}

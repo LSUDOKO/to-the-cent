@@ -10,10 +10,10 @@ const cites = [{ page: 1, quote: "any" }];
 function reading(vendor: Vendor, demand: string): CheckedReading {
   const raw: Reading = {
     quantities: [{ name: "billing_kw", label: "Billing demand", formula: demand, cites }],
-    charges: [{ name: "demand", label: "Demand", formula: "billing_kw * 3.54", cites }],
+    charges: [{ part: "base", name: "demand", label: "Demand", formula: "billing_kw * 3.54", cites }],
     minimum: [],
   };
-  return { vendor, reading: raw, program: compile("test", raw), pages: [1], calls: [] };
+  return { vendor, firstAnswer: raw, reading: raw, program: compile("test", raw), pages: [1], calls: [] };
 }
 
 /** Answers worked out by hand from the rule in the comment, not by the code under test. */

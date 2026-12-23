@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ModelRequest } from "@/models/types";
 import type { Contradiction } from "@/proof/prove";
 import type { SplittingBill } from "@/proof/split";
+import { ACCOUNT_FACTS } from "@/readers/prompts";
 import type { CheckedReading } from "@/readers/read";
 import type { PriceBook } from "@/tariff/citations";
 import { dollars } from "@/tariff/money";
@@ -32,17 +33,15 @@ const pagesText = (book: PriceBook, readings: readonly CheckedReading[]): string
     .map((page) => `===== PAGE ${page} =====\n${book.pages.get(page) ?? ""}`)
     .join("\n\n");
 
-const inputs = (usage: Usage): string =>
+export const inputs = (usage: Usage): string =>
   Object.entries(usage)
     .map(([name, value]) => `${name} = ${value}`)
     .join(", ");
 
-const workings = ({ program }: CheckedReading, bill: PricedBill): string =>
+const workings = (bill: PricedBill): string =>
   [
-    ...bill.quantities.map(({ name, value }, index) => `  ${name} = ${program.quantities[index]?.formula} = ${value}`),
-    ...bill.lines.map(
-      ({ label, amount }, index) => `  ${label}: ${program.charges[index]?.formula} = ${dollars(amount)}`,
-    ),
+    ...bill.quantities.map(({ name, formula, amount }) => `  ${name} = ${formula} = ${amount}`),
+    ...bill.lines.map(({ label, formula, amount }) => `  ${label}: ${formula} = ${dollars(amount)}`),
     `  Total ${dollars(bill.total)}`,
   ].join("\n");
 
@@ -63,12 +62,13 @@ Customer class: ${schedule}
 
 Two readers worked out the same small bill and got different totals. This is the smallest bill on which they differ.
 Bill: ${inputs(split.usage)}
+${ACCOUNT_FACTS}
 
 FIRST
-${workings(first, price(first.program, split.usage))}
+${workings(price(first.program, split.usage))}
 
 SECOND
-${workings(second, price(second.program, split.usage))}
+${workings(price(second.program, split.usage))}
 
 Which one follows the pages? Quote the words that decide it. The bill leaves out the prompt payment discount and taxes.
 
@@ -91,12 +91,12 @@ export function contradictionRequest(
     prompt: `Price book: ${book.title}
 Customer class: ${schedule}
 
-Two independent readers of this price book agree with each other. The utility's own bill calculator gives a different total for the same bill. Either side can be wrong: readers can apply a clause that does not cover an ordinary customer, and a calculator can hold an old price or a faulty formula.
+Two independent readers of this price book agree with each other. The utility's own bill calculator gives a different total for the same bill. Either side can be wrong.
 Bill: ${inputs(example.usage)}
-This is an ordinary customer of this class with no special arrangements.
+${ACCOUNT_FACTS}
 
 READERS
-${workings(readings[0], ours)}
+${workings(ours)}
 
 CALCULATOR
 ${example.lines.map(({ label, amount }) => `  ${label}: ${dollars(amount)}`).join("\n")}

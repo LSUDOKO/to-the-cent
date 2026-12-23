@@ -1,0 +1,162 @@
+{
+ "json": {
+  "quantities": [
+   {
+    "name": "measured_kva",
+    "label": "Measured monthly demand in kVA",
+    "formula": "round(kw / power_factor, 0)",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Billing\ndemand in KVA shall be taken each month as the single highest 15-minute integrated peak in KW as registered during the month by 15-\nminute integrating demand meter or indicator, or at the Company's option as the highest registration of a thermal type demand meter or\nindicator, divided by the average monthly power factor established during the month, corrected to the nearest KVA."
+     }
+    ]
+   },
+   {
+    "name": "billing_demand",
+    "label": "Monthly billing demand in kVA under the standard 60 percent minimum",
+    "formula": "max(measured_kva, 0.60 * max(contract_demand, max(prior_peak_demand, 100)))",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Monthly billing\ndemand established hereunder shall not be less than 60 percent of the greater of (a) the customer's contract capacity, (b) the customer's\nhighest previously established monthly billing demand during the past 11 months or (c) 100 KVA."
+     }
+    ]
+   }
+  ],
+  "charges": [
+   {
+    "name": "service_charge",
+    "label": "Monthly service charge",
+    "formula": "441.64",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Demand   Energy\n   Tariff   Service   Charge   Charge   Service\n   Code   Voltage   per KVA   per KWH   Charge"
+     },
+     {
+      "page": 55,
+      "quote": "244-246   Primary   $ 7.98   0.851 cents   $441.64"
+     },
+     {
+      "page": 55,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the sum of the service charge and the product of the demand\ncharge and the monthly billing demand."
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "demand_charge",
+    "label": "Primary demand charge",
+    "formula": "7.98 * billing_demand",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Demand   Energy\n   Tariff   Service   Charge   Charge   Service\n   Code   Voltage   per KVA   per KWH   Charge"
+     },
+     {
+      "page": 55,
+      "quote": "244-246   Primary   $ 7.98   0.851 cents   $441.64"
+     },
+     {
+      "page": 55,
+      "quote": "This tariff is subject to a minimum monthly charge equal to the sum of the service charge and the product of the demand\ncharge and the monthly billing demand."
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "energy_charge",
+    "label": "Primary energy charge",
+    "formula": "0.00851 * kwh",
+    "cites": [
+     {
+      "page": 55,
+      "quote": "Demand   Energy\n   Tariff   Service   Charge   Charge   Service\n   Code   Voltage   per KVA   per KWH   Charge"
+     },
+     {
+      "page": 55,
+      "quote": "244-246   Primary   $ 7.98   0.851 cents   $441.64"
+     }
+    ],
+    "part": "base"
+   },
+   {
+    "name": "fuel_purchased_power_demand",
+    "label": "Fuel and Purchased Power Adjustment Rider demand charge",
+    "formula": "6.34 * billing_demand",
+    "cites": [
+     {
+      "page": 32,
+      "quote": "Pursuant to the provisions of this Rider, a Fuel and Purchased Power Adjustment Rider charge will be applied to each\n   kilowatt-hour, kilowatt or lamp as billed under the Company’s filed tariffs."
+     },
+     {
+      "page": 33,
+      "quote": "Large General Service (LGS) Primary\n   Demand - kVA   $6.34"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "fuel_purchased_power_energy",
+    "label": "Fuel and Purchased Power Adjustment Rider energy charge",
+    "formula": "0.05908 * kwh",
+    "cites": [
+     {
+      "page": 33,
+      "quote": "Tariff   Energy Rate   Demand Rate   Lamp Rate\n   (¢) / kWh   ($) / KW   ($) / Lamp"
+     },
+     {
+      "page": 33,
+      "quote": "Large General Service (LGS) Primary\n   Demand - kVA   $6.34\n   All kWh   5.908"
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "administrative_cost",
+    "label": "Administrative Cost Rider",
+    "formula": "0.00011 * kwh",
+    "cites": [
+     {
+      "page": 79,
+      "quote": "ADMINISTRATIVE COST RIDER"
+     },
+     {
+      "page": 79,
+      "quote": "The charge is 0.011¢/kWh and is in effect until modified by the T.P.U.C."
+     }
+    ],
+    "part": "rider"
+   },
+   {
+    "name": "trp_ms_demand",
+    "label": "Targeted Reliability Plan and Major Storm Rider demand charge",
+    "formula": "4.54 * billing_demand",
+    "cites": [
+     {
+      "page": 81,
+      "quote": "TRP & MS RIDER"
+     },
+     {
+      "page": 81,
+      "quote": "Tariff   Energy Rate   Demand Rate\n   Rate\n   (¢) / kWh   ($) / KW or *KVA   ($) /Customer"
+     },
+     {
+      "page": 81,
+      "quote": "Large General Service (LGS) Primary*   $4.54"
+     }
+    ],
+    "part": "rider"
+   }
+  ],
+  "minimum": []
+ },
+ "model": "gpt-6.3-astra",
+ "inputTokens": 20834,
+ "outputTokens": 1062,
+ "purpose": "reader.compile",
+ "vendor": "openai",
+ "milliseconds": 27853,
+ "recordedAt": "2026-12-23T13:46:15.120Z"
+}
