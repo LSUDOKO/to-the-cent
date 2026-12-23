@@ -1,0 +1,87 @@
+# To The Cent
+
+**AI agents that check electricity bills, and may not judge one until they reproduce the utility's own answers to the cent.**
+
+In Banning, California, a rate code was applied wrongly for two years. The city's Public Works Department was [overcharged $1,276,936](https://banningca.gov/DocumentCenter/View/6536/Attachment-1---Internal-Audit-of-City-of-Banning-Electric-Utility-FINAL-93019). In Churchville, New York, auditors found that [all 157 bills they reviewed](https://www.osc.ny.gov/files/local-government/audits/2026/pdf/churchville-village-2026-5.pdf) used the wrong season's price.
+
+The person who pays such bills has a price book of about a hundred pages and no way to work out what a bill should be. One AI model can read the book, but it can also be wrong, and then it sends the customer into a dispute with a false number.
+
+To The Cent makes the agents earn the right to an opinion.
+
+![A bill checked line by line. The billed amount is $1,579.23, the price book gives $590.98, and the digits that differ are marked.](docs/images/check.png)
+
+## How one bill is handled
+
+1. **Codex and Claude read the price book separately.** Each writes a small billing program. Code checks that every quote is on the page named and that every number comes from a quote.
+2. **Code looks for a bill they disagree on** and shrinks it to the smallest one. **Gemini** reads the pages again for that one bill.
+3. **The program must reproduce 20 answers from the utility's own bill calculator**, each within one cent. If it cannot, no bill on that schedule is judged.
+4. A proven program checks the bill. The example bill is $988.25 too high.
+5. Code finds the mistake that gives exactly the billed amount. Here, the wrong rate schedule was applied.
+6. An agent writes the letter, and code rejects any number that is not in the evidence.
+7. A named person approves the letter. The case stays open until the credit arrives.
+
+## Results
+
+Twelve rate schedules from one real price book. The 240 test bills were never shown to an agent. Half of them carry one mistake that we planted.
+
+| Approach        | Wrong bills caught | Right bills accused | No answer |
+| --------------- | ------------------ | ------------------- | --------- |
+| Claude alone    | 120 of 120         | 28 of 120           | 0         |
+| Codex alone     | 120 of 120         | 28 of 120           | 0         |
+| **To The Cent** | 80 of 120          | **0 of 120**        | 80        |
+
+To The Cent proved 8 of the 12 schedules and refused to judge bills on the other 4. That is why it misses 40 wrong bills. On the 8 proven schedules it got all 160 bills right, and a single model accused 4 of 80 right bills.
+
+On the 4 refused schedules the utility's calculator disagrees with both readings. For Industrial Power, Secondary voltage, an agent worked out why without seeing inside the calculator: a price of $7.25 where the price book says $7.24, a missing 3,000 kW minimum, and two other differences. Its explanation predicts 20 of 20 unseen answers, and the [spreadsheet's cells](data/kingsport/ip-secondary-cells.json) agree with it. For Industrial Power, Primary voltage, the explanation predicts only 18 of 20.
+
+On 128,367 real charges from New York City's public housing, 86.4% match the published price to the cent. The checker also found two groups of about 2,000 bills that all agree on a price that differs from the published one, and blames the price list instead of the bills. Nobody has confirmed that.
+
+All numbers: [docs/RESULTS.md](docs/RESULTS.md). The test plan, written first: [docs/BENCHMARK.md](docs/BENCHMARK.md).
+
+## Run it
+
+You need [Bun](https://bun.sh) 1.4.4. No account or API key is needed.
+
+```sh
+bun install
+bun run build && bun run start   # http://localhost:3000
+```
+
+The site replays recorded agent answers and runs every check and all arithmetic again.
+
+| Command                                                 | What it does                                                 | Needs a model login                         |
+| ------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------- |
+| `bun run check`                                         | Types, lint and tests, including all twelve proofs           | No                                          |
+| `bun scripts/benchmark.ts`                              | Rebuilds the results                                         | No                                          |
+| `bun scripts/prove.ts --schedule ip-secondary --replay` | One proof from recorded answers                              | No                                          |
+| `bun scripts/new-york.ts`                               | Checks the real charges                                      | No                                          |
+| `bun scripts/prove.ts --schedule ip-secondary`          | The same proof with live agents. Delete its recordings first | Codex, Claude and Gemini command line tools |
+
+Set `DATABASE_URL` to a Postgres address to keep cases. Without it the site uses a temporary SQLite file.
+
+## More
+
+- [JUDGES.md](JUDGES.md): each claim, and the file or command that proves it
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it is built and what happens when something fails
+- [docs/PLAN.md](docs/PLAN.md): the plan and what changed
+
+## Limits
+
+- One price book from one utility is proven. A new utility needs its price book as text and outside answers for each schedule. We used 20, and the gate refuses fewer than 8. They can come from a calculator or from bills that are known to be right.
+- Discounts, taxes and franchise fees are not checked.
+- The wrong bills in the benchmark are planted. We did not measure how often real bills are wrong.
+- When a calculator disagrees with both readings, we do not know who is right.
+- The website has no user accounts. A visitor is known by a cookie, which is enough for a demo and not for real customers.
+- This project is not connected to Kingsport Power, the New York City Housing Authority or the New York Power Authority.
+
+## Credits
+
+Built during the Zyrelyx Global AI Hackathon, with Claude Code as a coding assistant. The running system uses OpenAI Codex (`gpt-6.3-astra`), Claude (`claude-opus-5-6`) and Gemini (`gemini-helium`).
+
+Libraries: Next.js, React, zod, decimal.js, Bun, Biome and TypeScript. Font: Barlow by Jeremy Tribby, SIL Open Font License.
+
+Data: the [Kingsport Power price book and bill calculator](https://www.appalachianpower.com), New York City Housing Authority electricity bills (NYC Open Data `jr24-e7cr`) and New York Power Authority supply prices (`tj6m-a24c`).
+
+Related work: [Ratebook](https://github.com/cbetz/ratebook) is an open database and engine for electricity prices. [Meibel](https://www.meibel.ai/use-case-utility-tariffs) describes reading tariffs with AI. We found neither one describing a gate that blocks advice until outside answers are reproduced.
+
+Licence: Apache 2.0
