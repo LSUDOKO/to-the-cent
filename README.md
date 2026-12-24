@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="https://to-the-cent.adoranto737.workers.dev"><b>Open the live site</b></a> ·
+  <a href="https://youtu.be/D2EtQkXPSs8"><b>Watch the video (2:31)</b></a> ·
   <a href="JUDGES.md"><b>For judges: three minutes</b></a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/RESULTS.md">All results</a> ·
@@ -28,6 +29,10 @@
 
 <p align="center">
   <img src="docs/brand/banner.png" alt="To The Cent: AI agents that check electricity bills. They may not judge one until they reproduce the utility's own answers to the cent." width="100%">
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/D2EtQkXPSs8"><img src="docs/images/video.jpg" alt="Watch the To The Cent video on YouTube: one bill from the first check to the credit, the exam the agents must pass, and the results. 2 minutes 31 seconds." width="100%"></a>
 </p>
 
 ## In one minute
