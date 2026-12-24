@@ -1,6 +1,6 @@
 # For judges
 
-Each claim, and where to check it. No account or key is needed. The live site is [to-the-cent.adoranto737.workers.dev](https://to-the-cent.adoranto737.workers.dev). For the commands, start with `bun install`.
+Each claim, and where to check it. No account or key is needed. The live site is [to-the-cent.adoranto737.workers.dev](https://to-the-cent.adoranto737.workers.dev). The [video](https://youtu.be/D2EtQkXPSs8) takes 2 minutes 31 seconds. For the commands, start with `bun install`.
 
 ## Three minutes on the site
 
